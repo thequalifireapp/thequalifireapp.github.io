@@ -58,7 +58,7 @@ body.pub #right{display:contents}body.pub #bubble{order:-1}body.pub #sum,body.pu
   <div class="box" id="pzbox" style="display:none"><h3>Puzzles from your own games</h3><div class="chips" id="pzr"></div><p class="note" id="pzn"></p><button class="btn pri" id="pzgo">Next puzzle</button></div>
  </div>
  <div id="mid">
-  <div id="bubble">Pick a drill on the left, then press Start. You play the rules; the computer plays what real players played.</div>
+  <div id="bubble">Pick a drill, then press Start. You play the principles; the computer plays what real players played.</div>
   <div id="tbar"><div id="tfill"></div></div>
   <div id="bw"><div id="evb"><div id="evw"></div><div id="evl"></div></div><div id="board"></div></div>
   <div id="ctl"><button class="btn" id="again" title="Play the same line again">&#x21bb; Again</button><button class="btn" id="nextb" title="A new position"><svg width="18" height="14" viewBox="0 0 18 14" style="vertical-align:-2px;margin-right:5px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7H7L15 2M7 7L15 12"/><path d="M11.5 1.5L15 2L13.6 5.2"/><path d="M11.5 12.5L15 12L13.6 8.8"/></svg>New</button><span style="display:none"><button id="hint"></button><button id="flipb"></button></span><span class="info" id="ci"></span></div>
@@ -1866,8 +1866,8 @@ function tapTo(sq){var p=S.c.get(sq),wait=S.lock||S.c.turn()!==S.me;
     userMove({from:from,to:sq,promotion:'q'});return true;}
   return false;}
 var DRAG=null;
-(function(){var bd=document.getElementById('board');bd.style.touchAction='none';
-  bd.addEventListener('pointerdown',function(e){if(typeof R==='undefined'||!R||R.over)return;var sq=sqFromEv(e);if(!sq)return;
+(function(){var bd=document.getElementById('board');bd.style.touchAction='manipulation';var TP=null;
+  bd.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'){TP={x:e.clientX,y:e.clientY};return;}if(typeof R==='undefined'||!R||R.over)return;var sq=sqFromEv(e);if(!sq)return;
     if(tapTo(sq))return;var p=S.c.get(sq);
     if(!(p&&p.color===S.me)){S.pre=null;S.sel=null;draw();return;}
     e.preventDefault();var was=S.sel===sq;S.pre=null;S.sel=sq;draw();
@@ -1879,7 +1879,7 @@ var DRAG=null;
   function end(e,cancel){if(!DRAG)return;var d=DRAG;DRAG=null;d.gh.remove();var to=cancel?null:sqFromEv(e);
     if(to&&to!==d.from){if(!tapTo(to)){S.sel=null;draw();}return;}
     if(to===d.from&&d.was)S.sel=null;draw();}
-  bd.addEventListener('pointerup',function(e){end(e,false);});bd.addEventListener('pointercancel',function(e){end(e,true);});})();
+  bd.addEventListener('pointerup',function(e){if(e.pointerType==='touch'){var tp=TP;TP=null;if(!tp||Math.abs(e.clientX-tp.x)+Math.abs(e.clientY-tp.y)>=12||typeof R==='undefined'||!R||R.over)return;var sq=sqFromEv(e);if(!sq||tapTo(sq))return;var p=S.c.get(sq);if(!(p&&p.color===S.me)){S.pre=null;S.sel=null;draw();return;}S.pre=null;S.sel=S.sel===sq?null:sq;draw();return;}end(e,false);});bd.addEventListener('pointercancel',function(e){TP=null;end(e,true);});})();
 // ---------------- eval bar (White's view in the fill, your view in the label)
 var evTok=0;function showEval(){var tok=++evTok,fen=S.c.fen();analyse(fen,12).then(function(a){if(tok!==evTok||a.sc==null)return;var w=S.c.turn()==='w'?a.sc:-a.sc;var mineCp=S.me==='w'?w:-w;var pct=50+50*(2/(1+Math.exp(-0.00368*mineCp))-1);
   var evw=document.getElementById('evw');evw.style.height=Math.max(3,Math.min(97,pct))+'%';evw.style.background=S.me==='w'?'#f2f2f2':'#111';document.getElementById('evb').style.background=S.me==='w'?'#333':'#d8d8d8';
@@ -1904,47 +1904,47 @@ function policy0(c){var me=S.me,op=me==='w'?'b':'w',hist=c.history({verbose:true
   var mirror=function(s){return me==='w'?s:s.replace(/[1-8]/g,function(d){return 9-+d;});};
   // R1
   if(mine.length<2){var want=me==='w'?['c3','d4']:['c6','d5'];var rem=want.filter(function(x){return !mine.some(function(m){return m.san===x;});});var ok=me==='b'&&rem.length===2?L('c6'):L.apply(null,rem);if(!ok.length&&rem.length)ok=L.apply(null,rem);
-    if(ok.length)return {ok:ok,rule:'R1',why:'Bulletproof: '+want.join(' + ')+(me==='b'?' (c6 first, so e4 cannot take on d5).':', either order.')};}
+    if(ok.length)return {ok:ok,rule:'S1',why:'Bulletproof: '+want.join(' + ')+(me==='b'?' (c6 first, so e4 cannot take on d5).':', either order.')};}
   if(last&&last.color===op){
     // they just took something: take back first, the plan waits one move
     if(last.captured){var rc=c.moves({verbose:true}).filter(function(x){return x.to===last.to&&x.captured;}).sort(function(p,q){return (VAL[p.piece]-VAL[q.piece])||((q.from[0]==='h')-(p.from[0]==='h'));}).map(function(x){return x.san;});if(rc.length)return {ok:rc,rule:'Take back',why:'They took on '+last.to+': take back first ('+rc[0]+'). The plan waits one move.'};}
     // R3 bishop meets bishop
-    if(last.piece==='b'&&last.to===M('d6')&&is(M('f4'),'b',me)){var o3=L(mirror('Bg3'));if(o3.length)return {ok:o3,rule:'R3',why:'Their bishop came opposite yours: drop back. If they take, recapture with the h-pawn.'};}
+    if(last.piece==='b'&&last.to===M('d6')&&is(M('f4'),'b',me)){var o3=L(mirror('Bg3'));if(o3.length)return {ok:o3,rule:'Bishop meets bishop',why:'Their bishop came opposite yours: drop back. If they take, recapture with the h-pawn.'};}
     // kicks on the pinning bishop (g5 / ...g4)
     // their bishop attacks your pinning bishop (they moved the knight away from in front of it): take it, it is the trade you want
-    if(is(M('g5'),'b',me)&&is(M('e7'),'b',op)&&!c.get(M('f6'))&&last.from===M('f6')){var ob=L(mirror('Bxe7'));if(ob.length)return {ok:ob,rule:'Pin',why:'Their bishop now attacks yours: take it. That trade is exactly what you want.'};}
-    if(is(M('g5'),'b',me)&&last.piece==='p'&&last.to===M('h6')&&is(M('f6'),'n',op)){var o4=L(mirror('Bxf6'));if(o4.length)return {ok:o4,rule:'R4',why:'The h-pawn kicked your bishop with the knight still there: take the knight.'};}
+    if(is(M('g5'),'b',me)&&is(M('e7'),'b',op)&&!c.get(M('f6'))&&last.from===M('f6')){var ob=L(mirror('Bxe7'));if(ob.length)return {ok:ob,rule:'Trade bishop',why:'Their bishop now attacks yours: take it. That trade is exactly what you want.'};}
+    if(is(M('g5'),'b',me)&&last.piece==='p'&&last.to===M('h6')&&is(M('f6'),'n',op)){var o4=L(mirror('Bxf6'));if(o4.length)return {ok:o4,rule:'Trade bishop',why:'The h-pawn kicked your bishop with the knight still there: take the knight.'};}
     // kicks on the f-bishop (Advance / R12)
-    if(me==='b'&&is('e5','p','w')&&is(M('f4'),'b',me)&&last.piece==='p'&&last.to===M('g5')){var tk=L('Bxg4').filter(function(x){return !hangs(c.fen(),x);});if(tk.length)return {ok:tk,rule:'R12',why:'g-pawn kick, but the pawn is free: take it.'};var o6=L('Bg6');if(o6.length)return {ok:o6,rule:'R12',why:'g-pawn kick on your bishop: straight back, ...Bg6.'};}
-    if(me==='b'&&is('e5','p','w')&&(is(M('f4'),'b',me)||is(M('g3'),'b',me))&&last.piece==='p'&&last.to===M('h5')&&is(M('h2'),'p',me)){var o7=L(mirror('h4'),mirror('h3'));if(o7.length)return {ok:o7,rule:'R12',why:'Their h-pawn is running: stop it now with '+(me==='b'?'...h5 (or ...h6).':'h4 (or h3).')};}
+    if(me==='b'&&is('e5','p','w')&&is(M('f4'),'b',me)&&last.piece==='p'&&last.to===M('g5')){var tk=L('Bxg4').filter(function(x){return !hangs(c.fen(),x);});if(tk.length)return {ok:tk,rule:'O3.2',why:'g-pawn kick, but the pawn is free: take it.'};var o6=L('Bg6');if(o6.length)return {ok:o6,rule:'O3.2',why:'g-pawn kick on your bishop: straight back, ...Bg6.'};}
+    if(me==='b'&&is('e5','p','w')&&(is(M('f4'),'b',me)||is(M('g3'),'b',me))&&last.piece==='p'&&last.to===M('h5')&&is(M('h2'),'p',me)){var o7=L(mirror('h4'),mirror('h3'));if(o7.length)return {ok:o7,rule:'O3.2',why:'Their h-pawn is running: stop it now with '+(me==='b'?'...h5 (or ...h6).':'h4 (or h3).')};}
   }
   if(enPrise(c,me,false).length)return null;
   // R5-T1 watch-out: their queen on b6 (b3) hits b2 (b7) and my queen is still home: Qc2 / Qb3 (...Qc7 / ...Qb6)
-  if(is(M('b6'),'q',op)&&is(M('b2'),'p',me)&&is(M('d1'),'q',me)&&!c.get(M('b5'))&&!c.get(M('b4'))&&!c.get(M('b3'))){var t1=L(mirror('Qb3'),mirror('Qc2'));if(t1.length)return {ok:t1,rule:'R5-T1',why:'Their queen came out early and hits '+M('b2')+': block with your queen ('+t1[0]+') or guard the pawn. No need to calculate.'};}
+  if(is(M('b6'),'q',op)&&is(M('b2'),'p',me)&&is(M('d1'),'q',me)&&!c.get(M('b5'))&&!c.get(M('b4'))&&!c.get(M('b3'))){var t1=L(mirror('Qb3'),mirror('Qc2'));if(t1.length)return {ok:t1,rule:'Their queen comes out early',why:'Their queen came out early and hits '+M('b2')+': block with your queen ('+t1[0]+') or guard the pawn. No need to calculate.'};}
   // R8
-  if(me==='b'&&is('e4','p','w')&&is('d3','p','w')&&is('f3','n','w')&&is('d5','p','b')&&is('c6','p','b')){var o8=L('dxe4');if(o8.length)return {ok:o8,rule:'R8',why:'e4 + d3 + Nf3: take on e4 at once. ...Nf6 would be kicked by e5.'};}
+  if(me==='b'&&is('e4','p','w')&&is('d3','p','w')&&is('f3','n','w')&&is('d5','p','b')&&is('c6','p','b')){var o8=L('dxe4');if(o8.length)return {ok:o8,rule:'O3.3',why:'e4 + d3 + Nf3: take on e4 at once. ...Nf6 would be kicked by e5.'};}
   // R4: the pinning bishop stays
-  var r4=null;if(is(M('g5'),'b',me)&&is(M('f6'),'n',op))r4={stay:M('g5'),rule:'R4',why:'Your bishop is at their knight and no pawn attacks it: it stays. Keep developing.'};
+  var r4=null;if(is(M('g5'),'b',me)&&is(M('f6'),'n',op))r4={stay:M('g5'),rule:'Trade bishop',why:'Your bishop is at their knight and no pawn attacks it: it stays. Keep developing.'};
   // R15: White, ...d5 + ...e5 hits d4: take first
-  if(me==='w'&&is('d4','p','w')&&is('c3','p','w')&&is('d5','p','b')&&is('e5','p','b')){var o15=L('dxe5');if(o15.length)return {ok:o15,rule:'R15',why:'...d5 + ...e5 against your c3 + d4: take on e5 first.'};}
+  if(me==='w'&&is('d4','p','w')&&is('c3','p','w')&&is('d5','p','b')&&is('e5','p','b')){var o15=L('dxe5');if(o15.length)return {ok:o15,rule:'O3.1',why:'...d5 + ...e5 against your c3 + d4: take on e5 first.'};}
   // R5 (public): they hit your centre pawn with their c-pawn: knight out first, don't take (Nathan, 22 Dec)
   if(me==='w'&&is('d4','p','w')&&(is('c3','p','w')&&is('c5','p','b')||!c.get('c2')&&!c.get('c3')&&!is('c7','p','b')&&!is('c6','p','b')&&!is('c5','p','b'))&&is('g1','n','w')&&is('c1','b','w')){  /* also after the c-pawns were traded: d4 is then guarded by the queen only (Nathan, 22 Dec) */
-  var o16=L('Nf3');if(o16.length)return {ok:o16,rule:'R5',why:'Their c-pawn hits your centre pawn: don\'t take, bring your knight out first (Nf3).'};}
+  var o16=L('Nf3');if(o16.length)return {ok:o16,rule:'O2',why:'Their c-pawn hits your centre pawn: don\'t take, bring your knight out first (Nf3).'};}
   if(me==='b'&&is('d5','p','b')&&(is('c6','p','b')&&is('c4','p','w')||!c.get('c7')&&!c.get('c6')&&!is('c2','p','w')&&!is('c3','p','w')&&!is('c4','p','w'))&&is('g8','n','b')&&is('c8','b','b')){
-  var o17=L('Nf6');if(o17.length)return {ok:o17,rule:'R5',why:'Their c-pawn hits your centre pawn: don\'t take, bring your knight out first (...Nf6).'};}
+  var o17=L('Nf6');if(o17.length)return {ok:o17,rule:'O2',why:'Their c-pawn hits your centre pawn: don\'t take, bring your knight out first (...Nf6).'};}
   // R2 bishop out
   if(is(M('c1'),'b',me)&&is(M('e2'),'p',me)){var pin=is(M('f6'),'n',op);var o9=L(mirror(pin?'Bg5':'Bf4'));if(me==='b'&&pin&&!is('c2','p','w')&&!is('c3','p','w'))o9=o9.concat(L('Bf5'));
     // both bishop squares attacked (their queen came out early): knight first, bishop later (Nathan, 22 Dec)
     var safe=o9.filter(function(x){return !hangs(c.fen(),x);});
-    if(o9.length&&!safe.length&&is(M('g1'),'n',me)){var kn=L(mirror('Nf3')).filter(function(x){return !hangs(c.fen(),x);});if(kn.length)return {ok:kn,rule:'R2',why:'Both bishop squares are attacked: bring the knight out first, the bishop comes later.'};}if(o9.length)return {ok:o9,rule:'R2',why:pin?'Their knight is on '+M('f6')+': bishop goes at it ('+o9[0]+').':'No knight on '+M('f6')+': bishop to '+M('f4')+'.'};}
+    if(o9.length&&!safe.length&&is(M('g1'),'n',me)){var kn=L(mirror('Nf3')).filter(function(x){return !hangs(c.fen(),x);});if(kn.length)return {ok:kn,rule:'O1',why:'Both bishop squares are attacked: bring the knight out first, the bishop comes later.'};}if(o9.length)return {ok:o9,rule:'O1',why:pin?'Their knight is on '+M('f6')+': bishop goes at it ('+o9[0]+').':'No knight on '+M('f6')+': bishop to '+M('f4')+'.'};}
   // R2 door
-  if(!is(M('c1'),'b',me)&&is(M('e2'),'p',me)){var o10=L(mirror('e3'));if(o10.length)return {ok:o10,rule:'R2',why:'Bishop is out: now close the door with '+o10[0]+'.',stay:r4&&r4.stay};}
+  if(!is(M('c1'),'b',me)&&is(M('e2'),'p',me)){var o10=L(mirror('e3'));if(o10.length)return {ok:o10,rule:'O1',why:'Bishop is out: now close the door with '+o10[0]+'.',stay:r4&&r4.stay};}
   // R12 Advance plan (Black)
   if(me==='b'&&is('e5','p','w')&&is('d5','p','b')&&is('e6','p','b')){
-    if((is('c6','p','b')||is('c7','p','b'))){var o11=L('c5');if(o11.length)return {ok:o11,rule:'R12',why:'Advance plan: strike at d4 with ...c5 now.',stay:r4&&r4.stay};}
-    if(is('c5','p','b')&&!is('c6','n','b')&&!is('b6','q','b')){var o12=L('Nc6','Qb6');if(o12.length)return {ok:o12,rule:'R12',why:'Advance plan: pile up on d4 with ...Nc6 or ...Qb6.',stay:r4&&r4.stay};}
+    if((is('c6','p','b')||is('c7','p','b'))){var o11=L('c5');if(o11.length)return {ok:o11,rule:'O3.2',why:'Advance plan: strike at d4 with ...c5 now.',stay:r4&&r4.stay};}
+    if(is('c5','p','b')&&!is('c6','n','b')&&!is('b6','q','b')){var o12=L('Nc6','Qb6');if(o12.length)return {ok:o12,rule:'O3.2',why:'Advance plan: pile up on d4 with ...Nc6 or ...Qb6.',stay:r4&&r4.stay};}
     var wLong=c.history({verbose:true}).some(function(m){return m.color==='w'&&m.san==='O-O-O';});var storm=is('h4','p','w')||is('h5','p','w')||is('g4','p','w');
-    if(wLong&&storm&&L('O-O').length)return {bad:L('O-O'),rule:'R12',why:'They castled long and are pushing pawns: do not castle short into it. Keep hitting with ...c5 / ...Qb6.'};
+    if(wLong&&storm&&L('O-O').length)return {bad:L('O-O'),rule:'O3.2',why:'They castled long and are pushing pawns: do not castle short into it. Keep hitting with ...c5 / ...Qb6.'};
     if(L('O-O').length&&(is('c6','n','b')||is('b6','q','b'))&&!is('e7','n','b')&&!is('f6','n','b')){/* knight still home: develop first */}
   }
   if(r4)return r4;
@@ -2043,7 +2043,7 @@ function oppMove(){S.lock=true;var c=S.c,h=c.history();var s=null;R.opp=R.opp||[
   var done=function(san){var m=san?c.move(san):null;if(!m){var mv=c.moves();m=c.move(mv[Math.floor(rnd()*mv.length)]);}if(R&&R.opp)R.opp.push(m.san);S.last=m;S.arrows=[];draw();showEval();if(c.game_over()){finish();return;}S.lock=false;startClock();firePre();};
   if(s){setTimeout(function(){done(s);},350);}else enginePlay(c.fen(),5).then(function(u){var t=new Chess(c.fen());var m=t.move({from:u.slice(0,2),to:u.slice(2,4),promotion:'q'});done(m?m.san:null);});}
 function logRow(san,v,why,t){var d=document.createElement('div');d.className='lg';var cls=v==='ok'?'ok':v==='bad'?'bad':'fr';
-  d.innerHTML='<span class="mv"></span><span class="v '+cls+'"></span><span class="t'+(t>3?' slow':'')+'"></span><span class="why"></span>';d.querySelector('.mv').textContent=san;d.querySelector('.v').textContent=v==='ok'?'\u2713 rule':v==='bad'?'\u2717 rule':v==='eok'?'\u2713 engine':'\u2717 engine';
+  d.innerHTML='<span class="mv"></span><span class="v '+cls+'"></span><span class="t'+(t>3?' slow':'')+'"></span><span class="why"></span>';d.querySelector('.mv').textContent=san;d.querySelector('.v').textContent=v==='ok'?'\u2713 principle':v==='bad'?'\u2717 principle':v==='eok'?'\u2713 engine':'\u2717 engine';
   d.querySelector('.t').textContent=t.toFixed(1)+'s';d.querySelector('.why').textContent=why;document.getElementById('log').appendChild(d);}
 function userMove(mv){S.lock=true;var t=stopClock();var c=S.c,fenB=c.fen();var pol=policy(c);var m=c.move(mv);if(!m){S.lock=false;return;}S.last=m;S.arrows=[];draw();
   if(R.mode==='puzzle'){gradePuzzle(m,fenB,t);return;}
@@ -2107,12 +2107,12 @@ document.getElementById('mPz').onclick=function(){this.className='on';document.g
 document.getElementById('pzgo').onclick=nextPuzzle;
 document.getElementById('again').onclick=function(){if(R&&R.mode==='puzzle'){startPuzzle();}else if(R){var sc=(R.opp||[]).slice();startDrill(R.d);R.script=sc;}else if(PICK){var d=PICK;PICK=null;startDrill(d);}};
 document.getElementById('nextb').onclick=function(){if(R&&R.mode==='puzzle'){nextPuzzle();}else if(MIX)startDrill(mixPick());else if(R)startDrill(R.d);else if(PICK){var d=PICK;PICK=null;startDrill(d);}};
-document.getElementById('hint').onclick=function(){if(!R||S.c.turn()!==S.me)return;if(R.mode==='puzzle'){var t=new Chess(PZ.fen).move(PZ.best);S.arrows=[[t.from,t.from,'g']];bubble('','Hint','Look at the piece on '+t.from+'.');draw();return;}var p=policy(S.c);bubble('','Hint',p?(p.rule+': '+p.why):'No rule for this position: play a sound developing move.');};
+document.getElementById('hint').onclick=function(){if(!R||S.c.turn()!==S.me)return;if(R.mode==='puzzle'){var t=new Chess(PZ.fen).move(PZ.best);S.arrows=[[t.from,t.from,'g']];bubble('','Hint','Look at the piece on '+t.from+'.');draw();return;}var p=policy(S.c);bubble('','Hint',p?(p.rule+': '+p.why):'No principle for this position: play a sound developing move.');};
 document.getElementById('flipb').onclick=function(){S.flip=!S.flip;setFlip();draw();};
 document.getElementById('hs').textContent=DR.length+' drills · opponent moves from real games · built '+BUILT;
 sesLoad();sesInfo();document.getElementById('sesSave').onclick=sesSave;document.getElementById('sesNew').onclick=sesNew;
 if(document.body.classList.contains('pub')){var rt=document.getElementById('right');rt.insertBefore(document.getElementById('bubble'),rt.firstChild);}  /* public: instructions and feedback sit beside the board, not above it */
-listDrills();draw();engStart();
+listDrills();draw();engStart();try{var qd=new URLSearchParams(location.search).get('d'),dd=DR.filter(function(x){return x.id===qd;})[0];if(dd)introDrill(dd);}catch(e){}
 window.__T={policy:policy,S:S,DR:DR,analyse:analyse,pickBook:pickBook};
 })();
 </script></body></html>

@@ -1985,17 +1985,20 @@ function slim(g){if(g.time_class!=='bullet'||g.rules!=='chess')return null;var w
   return {t:g.end_time,url:g.url,w:w,r:me.rating,res:res,op:op.username,or:op.rating,bp:want.every(function(x){return mine.indexOf(x)>=0;}),rated:g.rated};}
 function month(url,current){var k='tqg2:'+url;if(!current){try{var c=localStorage.getItem(k);if(c)return Promise.resolve(JSON.parse(c));}catch(e){}}
   return getJSON(url).then(function(j){var s=j.games.map(slim).filter(Boolean);if(!current){try{localStorage.setItem(k,JSON.stringify(s));}catch(e){}}return s;});}
+try{where(+localStorage.getItem('tqgNow')||1623,true);}catch(e){}   /* 1623 = rating on 25 Dec 2026, until a live value is stored */
 Promise.all([getJSON(API+'/stats'),getJSON(API+'/games/archives')]).then(function(a){
   var st=a[0].chess_bullet||{},now=st.last&&st.last.rating,arch=a[1].archives||[];
   if(now)where(now);
   var l2=arch.slice(-2);return Promise.all(l2.map(function(u,i){return month(u,i===l2.length-1);})).then(function(ms){live([].concat.apply([],ms).sort(function(x,y){return x.t-y.t;}),now);});
 }).catch(function(e){$('err').style.display='block';$('err').textContent='Could not reach chess.com right now ('+e.message+'). Try again in a minute.';});
-function where(now){var p=pct(now);$('hPct').textContent=ord(p);$('hRating').textContent=now;
+var QBRAF=0;   /* ladder: still final frame from the last known rating, live animation once chess.com answers (25 Dec) */
+function where(now,still){var p=pct(now);$('hPct').textContent=ord(p);$('hRating').textContent=now;
   var r1=function(v){return Math.round(v*10)/10;},SP=r1(pct(START)),GP=99.0,NP=Math.min(r1(p),GP),TOT=Math.round((GP-SP)*10),steps=[];
   $('qnS').textContent=START;$('qnN').textContent=now;$('qnG').textContent=GOAL;
   var PH=matchMedia('(max-width:640px)').matches,ST=PH?Math.max(1,Math.ceil(TOT/26)):1,N=Math.ceil(TOT/ST)+1;  /* phone: at most ~27 wider bars */
   for(var i=0;i<N;i++)steps.push(i===N-1?GP:r1(SP+i*ST/10));
   var cur=Math.max(0,Math.min(N-1,Math.round((NP-SP)*10/ST))),bars=$('qbBars'),labs=$('qbLabs'),B=[],ball=$('qbBall'),R=(ball.offsetWidth||15)/2;
+  cancelAnimationFrame(QBRAF);[].slice.call(bars.querySelectorAll('.qb-col')).forEach(function(e){e.remove();});labs.innerHTML='';
   steps.forEach(function(q,i){var h=PH?18+105*i/Math.max(1,N-1):18+i*1.6,c=document.createElement('div');c.className='qb-col';
     var b=document.createElement('div');b.className='qb-bar';b.style.height=h+'px';if(i===N-1)b.style.background='#f2c14e';c.appendChild(b);B.push(b);
     if(i===0||i===cur||i===N-1){var col=i===cur?'#81b64c':i===N-1?'#f2c14e':'#9b9ba8',vc=i===cur?'#81b64c':i===N-1?'#f2c14e':'#b4b4c0';
@@ -2017,7 +2020,9 @@ function where(now){var p=pct(now);$('hPct').textContent=ord(p);$('hRating').tex
       else{var g=(f-CONTACT)/(1-CONTACT);x=a.x+(b.x-a.x)*g;y=a.y+(b.y-a.y)*g-4*AIR*g*(1-g);var v=Math.abs(1-2*g);sq(1-0.12*v,1+0.16*v);}}
     else{var tp=t-cur*HOP;x=a.x;var hh=12,d=0.42,tt=tp;while(tt>d&&hh>0.6){tt-=d;hh*=0.45;d*=0.67;}y=a.y-(hh>0.6?4*hh*(tt/d)*(1-tt/d):0);sq(1,1);op=tp>PAUSE?Math.max(0,1-(tp-PAUSE)/FADE):1;}
     ball.style.left=(x-R)+'px';ball.style.top=(y-2*R)+'px';ball.style.opacity=op;}
-  var t0=performance.now();(function loop(){render((performance.now()-t0)/1000);requestAnimationFrame(loop);})();}
+  if(still){render(cur*HOP);return;}
+  try{localStorage.setItem('tqgNow',now);}catch(e){}
+  var t0=performance.now()-cur*HOP*1000;(function loop(){render((performance.now()-t0)/1000);QBRAF=requestAnimationFrame(loop);})();}   /* starts on the final frame */
 function live(G,now){var tNow=Date.now()/1000,rated=G.filter(function(g){return g.rated;});
   function ago(d){var c=tNow-d*86400,b=null;rated.forEach(function(g){if(g.t<c)b=g;});return b;}
   var today=dayKey(tNow),gt=G.filter(function(g){return dayKey(g.t)===today;}),f=rated.filter(function(g){return dayKey(g.t)===today;})[0],before=f?rated[rated.indexOf(f)-1]:null;
