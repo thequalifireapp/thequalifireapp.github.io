@@ -1,88 +1,2057 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qualifire | Same route. New meaning.</title>
-<meta name="description" content="Same route. New meaning. Android. Closed test on Google Play.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=20261121b">
-<link rel="stylesheet" href="built.css?v=20261026a">
-<link rel="stylesheet" href="key-features.css?v=20261119e">
-<link rel="stylesheet" href="sections-base.css?v=20261121d">
-<link rel="stylesheet" href="testers.css?v=20261111b">
-<link rel="stylesheet" href="coming-soon.css?v=20261111b">
-<link rel="stylesheet" href="about.css?v=20261111b">
-<script src="theme.js?v=20261119a"></script>
-<style id="bigscreen">/* Nathan 25 Dec 2026: scale the whole page up on big screens instead of leaving wide empty margins */@media (min-width:1600px){html{zoom:1.15}}@media (min-width:1900px){html{zoom:1.3}}@media (min-width:2300px){html{zoom:1.5}}@media (min-width:3000px){html{zoom:1.9}}</style></head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TheQualifireGuy: top 1% in 1-minute chess</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="One opening every game, a fixed list of rules, every game checked. Follow a 1500 bullet player's live climb to the top 1% on chess.com, and practise the same rules yourself.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121216;--bg2:#18181e;--panel:#1f1f26;--line:#30303a;--ink:#ececf1;--mut:#9b9ba8;--acc:#81b64c;--acc2:#f2c14e;--bad:#e5534b;--draw:#c9a227;--light:#ebecd0;--dark:#739552}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc);text-decoration:none}
+h1,h2{font-family:Poppins,system-ui,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:50;background:rgba(18,18,22,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.05)}
+.top .wrap{display:flex;align-items:center;height:58px;gap:18px}
+.logo{font-family:Poppins,sans-serif;font-weight:800;font-size:17px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.logo i{width:22px;height:22px;border-radius:5px;background:conic-gradient(var(--light) 0 25%,var(--dark) 0 50%,var(--light) 0 75%,var(--dark) 0);background-size:11px 11px;display:inline-block}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a{color:var(--mut);padding:7px 12px;border-radius:8px;font-size:14px}
+.top nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.top nav a.on{color:var(--acc);background:rgba(129,182,76,.12)}
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 58px);display:flex;align-items:center;background:radial-gradient(1200px 600px at 75% 40%,rgba(129,182,76,.12),transparent 60%),url(map-bg.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,22,.96) 0%,rgba(18,18,22,.75) 45%,rgba(18,18,22,.35) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:40px;padding-bottom:60px;width:100%}
+.kick{color:var(--acc);font-weight:700;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,6.2vw,78px);line-height:1.02;margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:var(--acc);display:block;font-size:.6em;line-height:1.15;margin-top:10px}
+.hero p.lead{font-size:19px;color:#c9c9d2;max-width:520px;margin:0 0 26px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(31,31,38,.9);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px}
+.chip b{font-size:17px}
+.chip.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.boardcard{position:relative;justify-self:center;width:min(460px,100%)}
+.boardcard .frame{border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.tag{position:absolute;z-index:3;background:#fff;color:#1b1b20;border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
+.tag small{display:block;font-weight:500;color:#5b5b66;font-size:12px}
+.tag.ok:before{content:"✓ ";color:#4f8a1c}
+.boardcard .cap{margin-top:12px;color:var(--mut);font-size:13px;text-align:center}
+.scroll{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:var(--mut);font-size:13px}
+section.s{padding:90px 0}
+section.alt{background:var(--bg2)}
+.s h2{font-size:clamp(30px,3.6vw,44px);margin:10px 0 12px;line-height:1.1}
+.s p.sub{color:var(--mut);font-size:18px;max-width:640px;margin:0 0 36px}
+.ladder{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 34px 26px}
+.qg{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:end}
+.qax{color:var(--mut);font-size:11px;letter-spacing:.12em}
+#qbBars,#qbLabs{display:flex;gap:2px;position:relative;min-width:0}
+.qb-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:150px;position:relative;min-width:0}
+.qb-bar{width:72%;border-radius:3px 3px 0 0;background:#2f2f39}
+.qb-tag{position:absolute;white-space:nowrap;text-align:center}
+.qb-tag .nm{font-size:10px;letter-spacing:.1em}.qb-tag .v{font-family:Poppins,system-ui,sans-serif;font-weight:800}
+.qb-lab{flex:1;text-align:center;font-size:11px;color:#6c6c78;white-space:nowrap;margin-top:6px;min-width:0}
+.qleg{display:none;margin-top:10px;font-size:11px;color:var(--mut)}
+.qnums{display:none;justify-content:space-between;margin-bottom:14px}.qnums div{font-size:10px;letter-spacing:.1em;color:#9b9ba8}.qnums b{display:block;font:800 20px Poppins,system-ui,sans-serif;letter-spacing:0;margin-top:2px}
+#qbBall{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e4e4ec 45%,#a9a9b8);box-shadow:0 3px 8px rgba(0,0,0,.55);pointer-events:none;z-index:2}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .ill{background:linear-gradient(160deg,#25252e,#1b1b22);padding:22px;display:flex;justify-content:center;align-items:center;min-height:290px;position:relative}
+.card .txt{padding:18px 20px 22px}
+.card .txt b{font-family:Poppins,sans-serif;font-size:19px;display:block;margin-bottom:4px}
+.card .txt span{color:var(--mut)}
+.mini{border-radius:8px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.badge{position:absolute;background:#fff;color:#1b1b20;border-radius:999px;padding:5px 11px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.review{width:100%;max-width:290px;background:#16161b;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.review .r{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #26262e}
+.review .r:last-child{border:0}
+.review .ic{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#fff;flex:none}
+.review .c{margin-left:auto;color:var(--mut);font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile .v{font-family:Poppins,sans-serif;font-weight:800;font-size:30px;line-height:1.1}
+.tile .k{color:var(--mut);font-size:13px;margin-top:3px}
+.up{color:var(--acc)}.down{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600}
+.streak{display:grid;grid-template-columns:repeat(15,15px);gap:4px}
+.streak span{width:15px;height:15px;border-radius:4px}
+.w{background:var(--acc)}.l{background:var(--bad)}.d{background:var(--draw)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 4px;border-top:1px solid var(--line)}
+td.r{text-align:right;color:var(--mut)}
+.res{display:inline-block;width:22px;text-align:center;border-radius:4px;font-weight:700;font-size:12px;color:#111}
+svg text{fill:var(--mut);font-size:11px}
+.note{color:var(--mut);font-size:13px}
+#err{display:none;color:var(--bad);margin-bottom:12px}
+.join{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.join a.card{color:var(--ink);transition:transform .2s,border-color .2s}
+.join a.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.go2{display:inline-block;margin-top:10px;color:var(--acc);font-weight:600}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:13px}
+@media(max-width:640px){
+/* phone: navigation moves to a bottom tab bar within thumb reach (Nathan, 22 Dec) */
+.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#121216}  /* a blurred parent would trap the fixed tab bar inside it */
+.top nav{position:fixed;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#121216;border-top:1px solid rgba(255,255,255,.08);padding-bottom:env(safe-area-inset-bottom);z-index:60}  /* solid: page text no longer shows through (Nathan, 23 Dec) */
+.top nav a{display:flex;align-items:center;justify-content:center;height:58px;border-radius:0;font-size:15px;border-top:2px solid transparent}
+.top nav a.on{background:none;border-top-color:var(--acc)}
+body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+.qb-lab.mid{visibility:hidden}
+/* phone Progress card (Nathan, 23 Dec): no axis column, fewer and wider bars, smaller ball and labels, less empty space */
+section.s{padding:48px 0}.ladder{padding:18px 14px 12px!important}
+.qg{grid-template-columns:minmax(0,1fr)!important}.qax{display:none}
+#qbBars,#qbLabs{gap:2px!important}.qb-bar{width:100%;border-radius:2px 2px 0 0}
+#qbBall{width:10px;height:10px}
+.qb-tag{display:none}.qb-lab{font-size:10px!important}
+.qleg,.qnums{display:flex}
+#games td .note{display:none}#games td.r{white-space:nowrap;font-size:13px}
+}
+@media(max-width:900px){.hero .wrap,.cards,.grid2,.join{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.qg{grid-template-columns:58px minmax(0,1fr)}.qax{font-size:9px}#qbBars,#qbLabs{gap:1px}.qb-lab{font-size:9px}.qb-tag .v{font-size:14px!important}.hero{min-height:auto}.ladder{padding:24px 18px}}
+</style>
+<style id="bigscreen">/* Nathan 25 Dec 2026: scale the whole page up on big screens instead of leaving wide empty margins */@media (min-width:1600px){html{zoom:1.15}}@media (min-width:1900px){html{zoom:1.3}}@media (min-width:2300px){html{zoom:1.5}}@media (min-width:3000px){html{zoom:1.9}}@media (min-width:1600px){.hero{min-height:calc(100vh/1.15 - 58px)}}@media (min-width:1900px){.hero{min-height:calc(100vh/1.3 - 58px)}}@media (min-width:2300px){.hero{min-height:calc(100vh/1.5 - 58px)}}@media (min-width:3000px){.hero{min-height:calc(100vh/1.9 - 58px)}}</style><style>/* Nathan 25 Dec 2026: link back to the Qualifire app site; on phones it stays in the top bar (the menu moves to the bottom) */a.bk:hover{color:#ececf1!important;background:rgba(255,255,255,.05)}@media(max-width:640px){a.bk{margin-left:auto;padding:7px 4px!important}}</style><style id="skeleton">/* Nathan 25 Dec 2026: placeholders while the chess.com numbers load, so the page never looks empty */@keyframes qsk{0%{background-position:100% 0}100%{background-position:-100% 0}}#chart:empty,#days:empty,#last20:empty,#think:empty,#games:empty{display:block;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.04) 75%);background-size:200% 100%;animation:qsk 1.4s linear infinite}#chart:empty{height:240px}#days:empty{height:110px;margin-top:8px}#last20:empty{height:26px;margin-top:8px}#think:empty{height:200px;margin-top:10px}#games:empty{height:260px;width:100%}#err:empty{display:none}</style></head>
 <body>
-<header class="top"><a class="brand wm" href="./" aria-label="Qualifire"><svg class="qh" viewBox="116 78 294 294" aria-hidden="true"><circle cx="256" cy="218" r="118" fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="round"/><line x1="291.355" y1="253.355" x2="387.5206" y2="349.5206" stroke="#F5C542" stroke-width="30" stroke-linecap="round"/></svg><span aria-hidden="true">UALIFIRE</span></a><button class="toggle" id="theme" type="button">Day</button></header>
-<main>
-<div class="h2wrap"><section class="hero2" id="hero" aria-label="Qualifire"><div class="sw" id="sw"><div class="sm n"></div><div class="sm d"></div><svg class="sr" id="sr" viewBox="0 0 3200 1800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div><div class="txt"><h1>Qualifire</h1><p><span>Same route.</span> <span class="l2">New meaning.</span></p></div></section></div>
+<div class="top"><div class="wrap"><a class="logo" href="index.html"><img src="favicon.svg" alt="" width="24" height="24" style="display:block;border-radius:5px">Bulletproof</a>
+  <nav><a class="on" href="index.html">Journey</a><a href="principles.html">Principles</a><a href="practice.html">Practice</a></nav><a class="bk" href="https://thequalifireapp.github.io/" title="Back to the Qualifire app website" style="color:#9b9ba8;font-size:14px;text-decoration:none;padding:7px 12px;border-radius:8px;white-space:nowrap">&larr; Qualifire</a></div></div>
 
-<section class="block" id="ranking"><div class="wrap">
-<div class="rk" id="rk"><div class="rk-card" id="rk-card" role="img" aria-label="Ranking"><div class="rk-hdr">Home <i>&rsaquo;</i> Work</div><div class="rk-rows"><div class="rk-n" style="--i:0">P1</div><div class="rk-n" style="--i:1">P2</div><div class="rk-n" style="--i:2">P3</div><div class="rk-n" style="--i:3">P4</div><div class="rk-n" style="--i:4">P5</div><div class="rk-n" style="--i:5">P6</div><div class="rk-n" style="--i:6">P7</div><div class="rk-n" style="--i:7">P8</div><div class="rk-n" style="--i:8">P9</div><div class="rk-n" style="--i:9">P10</div><div class="rk-row" id="rk-r1"><span class="rk-who">Mon</span><span class="rk-time">17:02</span></div><div class="rk-row" id="rk-r2"><span class="rk-who">Sat</span><span class="rk-time">17:15</span></div><div class="rk-row" id="rk-r3"><span class="rk-who">3 Sep</span><span class="rk-time">17:24</span></div><div class="rk-row" id="rk-r4"><span class="rk-who">31 Aug</span><span class="rk-time">17:31</span></div><div class="rk-row" id="rk-r5"><span class="rk-who">29 Aug</span><span class="rk-time">17:48</span></div><div class="rk-row" id="rk-r6"><span class="rk-who">26 Aug</span><span class="rk-time">17:55</span></div><div class="rk-row" id="rk-r7"><span class="rk-who">24 Aug</span><span class="rk-time">18:07</span></div><div class="rk-row" id="rk-r8"><span class="rk-who">21 Aug</span><span class="rk-time">18:20</span></div><div class="rk-row" id="rk-r9"><span class="rk-who">19 Aug</span><span class="rk-time">18:33</span></div><div class="rk-row" id="rk-r10"><span class="rk-who">12 Aug</span><span class="rk-time">18:48</span></div><div class="rk-avg" id="rk-avg"></div><div class="rk-row today" id="rk-today"><span class="rk-who">Today</span><span class="rk-time rk-stack"><span class="tv1">18:01</span><span class="tv2">17:19</span><span class="tv3">16:58</span></span></div></div></div><div class="rk-side"><div class="rk-caps" aria-live="off"><div class="rk-cap t1" id="rk-cy"><b>Yellow.</b><span>Below your average.</span></div><div class="rk-cap t2" id="rk-cg"><b>Green.</b><span>Above your average.</span></div><div class="rk-cap t3" id="rk-cp"><b>Purple.</b><span>Best recent performance.</span></div></div></div></div>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kick">Follow my journey</div>
+    <h1>Top 1% in<br>bullet chess.<em>With the same opening, every game.</em></h1>
+    <p class="lead">Chess doesn't have to be complicated. With one solid opening and a short set of principles, you can climb higher than you think. Practice makes perfect.</p>
+    <div class="chips">
+      <div class="chip live">Now: <b id="hPct">…</b> percentile</div>
+      <div class="chip">Rating <b id="hRating">…</b></div>
+      <div class="chip">Goal: <b style="color:var(--acc2)">top 1%</b></div>
+    </div>
+  </div>
+  <div class="boardcard"><div class="frame" id="heroBoard"></div><div id="heroTags"></div><div class="cap" id="heroCap">Example games: the principle behind each of my moves.</div></div>
+</div><div class="scroll">↓</div></section>
+
+<section class="s" id="where"><div class="wrap">
+  <div class="kick" style="margin-bottom:16px">Elo progress</div>
+  <div class="ladder">
+    <div class="qnums"><div>START<b id="qnS" style="color:#b4b4c0"></b></div><div style="text-align:center;color:#81b64c">NOW<b id="qnN" style="color:#81b64c"></b></div><div style="text-align:right;color:#f2c14e">GOAL<b id="qnG" style="color:#f2c14e"></b></div></div>
+    <div class="qg"><div class="qax">RATING</div><div id="qbBars"><div id="qbBall"></div></div><div class="qax" style="margin-top:6px">PERCENTILE</div><div id="qbLabs"></div></div>
+    
+  </div>
 </div></section>
 
-<section class="block" id="screens"><div class="wrap"><div class="phrow"><figure class="ph"><img loading="lazy" decoding="async" src="assets/cards/01_race-yourself.jpg" width="720" height="1280" alt="Illustration: Race yourself on your daily routes"></figure><figure class="ph"><img loading="lazy" decoding="async" src="assets/cards/02_ranking.jpg" width="720" height="1280" alt="Illustration: See where you rank weekly"></figure><figure class="ph"><img loading="lazy" decoding="async" src="assets/cards/03_day-night-split.jpg" width="720" height="1280" alt="Illustration: Day and night themes"></figure><figure class="ph"><img loading="lazy" decoding="async" src="assets/cards/04_privacy.jpg" width="720" height="1280" alt="Illustration: Protect your privacy"></figure><figure class="ph"><img loading="lazy" decoding="async" src="assets/cards/05_routes.jpg" width="720" height="1280" alt="Illustration: Your routes. Your map."></figure></div></div></section>
 
-<section class="block" id="built-in"><div class="wrap"><h2 class="label">Key features</h2><ul class="sp-grid">
-<li class="sp-card fc" data-f="1"><a class="fc-btn" href="feature.html?f=1"><span class="sp-vis"><img class="bi-n" src="assets/kf-route-night.webp" width="1120" height="625" loading="lazy" decoding="async" alt=""><img class="bi-d" src="assets/kf-route-day.webp" width="1120" height="625" loading="lazy" decoding="async" alt=""><svg class="sp-ov kf-live" viewBox="0 0 1120 625" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration"><path class="r-c" d="M63.8 656.4 L69.6 654.9 L75.5 653.4 L81.3 651.9 L87.1 650.4 L92.9 648.9 L98.7 647.4 L104.5 645.8 L110.3 644.3 L116.1 642.8 L121.9 641.3 L127.7 639.8 L133.4 637.8 L138.9 635.4 L144.4 633.1 L149.9 630.7 L155.4 628.3 L160.9 626.0 L166.3 623.3 L171.6 620.4 L176.8 617.5 L182.1 614.7 L187.4 611.8 L192.6 608.9 L197.9 606.1 L203.1 603.1 L208.2 599.9 L213.3 596.7 L218.4 593.5 L223.4 590.3 L228.5 587.1 L233.6 584.0 L238.7 580.8 L243.8 577.6 L248.8 574.3 L253.7 570.8 L258.6 567.4 L263.6 564.0 L268.5 560.6 L273.4 557.2 L278.4 553.8 L283.3 550.4 L288.2 546.9 L293.2 543.5 L298.1 540.1 L303.0 536.6 L307.8 533.1 L312.7 529.6 L317.6 526.1 L322.4 522.6 L327.3 519.1 L332.2 515.5 L337.0 512.0 L341.8 508.4 L346.6 504.8 L351.3 501.1 L356.1 497.5 L360.9 493.8 L365.6 490.2 L370.3 486.4 L374.9 482.5 L379.4 478.6 L384.0 474.7 L388.5 470.8 L392.7 466.5 L396.7 462.0 L400.7 457.5 L404.1 452.6 L407.6 447.7 L411.0 442.8 L414.4 437.8 L417.8 432.9 L421.2 428.0 L424.5 423.0 L427.8 417.9 L431.0 412.9 L434.3 407.8 L437.5 402.8 L440.7 397.7 L444.0 392.7 L447.2 387.6 L450.5 382.6 L453.7 377.5 L456.9 372.4 L460.0 367.3 L463.2 362.2 L466.3 357.1 L469.5 352.0 L472.6 346.9 L475.8 341.8 L478.9 336.7 L482.1 331.6 L485.3 326.5 L488.4 321.4 L491.6 316.3 L494.7 311.2 L497.8 306.1 L501.0 300.9 L504.1 295.8 L507.2 290.7 L510.3 285.5 L513.4 280.4 L516.5 275.3 L519.6 270.1 L522.7 265.0 L525.8 259.9 L528.9 254.7 L532.0 249.6 L535.1 244.5 L538.2 239.3 L541.3 234.2 L544.4 229.1 L547.5 223.9 L550.8 218.9 L554.0 213.8 L557.2 208.7 L560.4 203.7 L563.6 198.6 L566.9 193.6 L570.1 188.5 L573.3 183.4 L576.5 178.4 L579.8 173.3 L583.0 168.2 L586.2 163.2 L589.4 158.1 L592.6 153.1 L595.9 148.0 L599.1 142.9 L602.4 138.0 L605.8 133.0 L609.1 128.0 L612.5 123.0 L615.8 118.0 L619.2 113.1 L622.5 108.1 L625.9 103.1 L629.2 98.1 L632.6 93.1 L635.9 88.2 L639.3 83.2 L642.6 78.2 L645.9 73.2 L649.3 68.2 L652.8 63.4 L656.3 58.5 L659.8 53.6 L663.2 48.7 L666.7 43.8 L670.2 38.9 L673.7 34.1 L677.2 29.2 L680.7 24.3 L684.1 19.4 L687.6 14.5 L691.1 9.6 L694.6 4.7 L698.1 -0.1 L701.7 -4.9 L705.3 -9.7 L709.0 -14.5 L712.6 -19.3 L716.2 -24.0 L719.9 -28.8 L723.5 -33.6 L727.1 -38.3 L730.8 -43.1 L734.4 -47.9 L738.0 -52.7 L741.7 -57.4 L745.3 -62.2 L749.0 -66.9 L752.8 -71.6 L756.6 -76.3 L760.4 -80.9 L764.2 -85.6 L767.9 -90.2 L771.7 -94.9 L775.5 -99.5 L779.3 -104.2 L783.1 -108.8 L786.9 -113.5 L790.9 -117.9 L795.0 -122.3 L799.1 -126.7 L803.1 -131.1 L807.2 -135.6 L811.3 -140.0 L815.3 -144.4 L819.9 -148.3 L824.5 -152.0 L829.2 -155.8 L833.9 -159.6 L839.4 -160.9 L845.4 -160.7 L851.3 -160.5 L857.3 -160.3 L859.3 -160.2"/><path class="r-g" data-kf-route d="M63.8 656.4 L69.6 654.9 L75.5 653.4 L81.3 651.9 L87.1 650.4 L92.9 648.9 L98.7 647.4 L104.5 645.8 L110.3 644.3 L116.1 642.8 L121.9 641.3 L127.7 639.8 L133.4 637.8 L138.9 635.4 L144.4 633.1 L149.9 630.7 L155.4 628.3 L160.9 626.0 L166.3 623.3 L171.6 620.4 L176.8 617.5 L182.1 614.7 L187.4 611.8 L192.6 608.9 L197.9 606.1 L203.1 603.1 L208.2 599.9 L213.3 596.7 L218.4 593.5 L223.4 590.3 L228.5 587.1 L233.6 584.0 L238.7 580.8 L243.8 577.6 L248.8 574.3 L253.7 570.8 L258.6 567.4 L263.6 564.0 L268.5 560.6 L273.4 557.2 L278.4 553.8 L283.3 550.4 L288.2 546.9 L293.2 543.5 L298.1 540.1 L303.0 536.6 L307.8 533.1 L312.7 529.6 L317.6 526.1 L322.4 522.6 L327.3 519.1 L332.2 515.5 L337.0 512.0 L341.8 508.4 L346.6 504.8 L351.3 501.1 L356.1 497.5 L360.9 493.8 L365.6 490.2 L370.3 486.4 L374.9 482.5 L379.4 478.6 L384.0 474.7 L388.5 470.8 L392.7 466.5 L396.7 462.0 L400.7 457.5 L404.1 452.6 L407.6 447.7 L411.0 442.8 L414.4 437.8 L417.8 432.9 L421.2 428.0 L424.5 423.0 L427.8 417.9 L431.0 412.9 L434.3 407.8 L437.5 402.8 L440.7 397.7 L444.0 392.7 L447.2 387.6 L450.5 382.6 L453.7 377.5 L456.9 372.4 L460.0 367.3 L463.2 362.2 L466.3 357.1 L469.5 352.0 L472.6 346.9 L475.8 341.8 L478.9 336.7 L482.1 331.6 L485.3 326.5 L488.4 321.4 L491.6 316.3 L494.7 311.2 L497.8 306.1 L501.0 300.9 L504.1 295.8 L507.2 290.7 L510.3 285.5 L513.4 280.4 L516.5 275.3 L519.6 270.1 L522.7 265.0 L525.8 259.9 L528.9 254.7 L532.0 249.6 L535.1 244.5 L538.2 239.3 L541.3 234.2 L544.4 229.1 L547.5 223.9 L550.8 218.9 L554.0 213.8 L557.2 208.7 L560.4 203.7 L563.6 198.6 L566.9 193.6 L570.1 188.5 L573.3 183.4 L576.5 178.4 L579.8 173.3 L583.0 168.2 L586.2 163.2 L589.4 158.1 L592.6 153.1 L595.9 148.0 L599.1 142.9 L602.4 138.0 L605.8 133.0 L609.1 128.0 L612.5 123.0 L615.8 118.0 L619.2 113.1 L622.5 108.1 L625.9 103.1 L629.2 98.1 L632.6 93.1 L635.9 88.2 L639.3 83.2 L642.6 78.2 L645.9 73.2 L649.3 68.2 L652.8 63.4 L656.3 58.5 L659.8 53.6 L663.2 48.7 L666.7 43.8 L670.2 38.9 L673.7 34.1 L677.2 29.2 L680.7 24.3 L684.1 19.4 L687.6 14.5 L691.1 9.6 L694.6 4.7 L698.1 -0.1 L701.7 -4.9 L705.3 -9.7 L709.0 -14.5 L712.6 -19.3 L716.2 -24.0 L719.9 -28.8 L723.5 -33.6 L727.1 -38.3 L730.8 -43.1 L734.4 -47.9 L738.0 -52.7 L741.7 -57.4 L745.3 -62.2 L749.0 -66.9 L752.8 -71.6 L756.6 -76.3 L760.4 -80.9 L764.2 -85.6 L767.9 -90.2 L771.7 -94.9 L775.5 -99.5 L779.3 -104.2 L783.1 -108.8 L786.9 -113.5 L790.9 -117.9 L795.0 -122.3 L799.1 -126.7 L803.1 -131.1 L807.2 -135.6 L811.3 -140.0 L815.3 -144.4 L819.9 -148.3 L824.5 -152.0 L829.2 -155.8 L833.9 -159.6 L839.4 -160.9 L845.4 -160.7 L851.3 -160.5 L857.3 -160.3 L859.3 -160.2"/><path class="gt-c" d="M417.8 402.0 L446.4 420.4"/><path class="gt-c" d="M512.3 249.3 L541.4 266.9"/><path class="gt" d="M417.8 402.0 L446.4 420.4"/><path class="gt" d="M512.3 249.3 L541.4 266.9"/><g class="kf-dots"></g></svg><span class="fc-ov" aria-hidden="true"><span class="fc-lines"><span class="fc-p">Your earlier activities appear as dots that move at their real pace.</span><span class="fc-p">You see live whether you are ahead or behind.</span><span class="fc-p">Chase individual sectors or whole route bests.</span></span><span class="fc-more-l">More</span></span></span><span class="sp-body"><span class="fc-t">Live racing</span><span class="fc-s">Race your earlier rides in real time on the map.</span><svg class="fc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></li>
-<li class="sp-card fc" data-f="2"><a class="fc-btn" href="feature.html?f=2"><span class="sp-vis sp-vis2"><span class="sp-pills"><span style="left:43%;top:15%" class="sp-pill">Bike</span><span style="left:50%;top:50%" class="sp-pill">Run</span><span style="left:21%;top:33%" class="sp-pill">Walk</span><span style="left:79%;top:65%" class="sp-pill">E-bike</span><span style="left:54%;top:86%" class="sp-pill on">Fast walk</span><span style="left:78%;top:29%" class="sp-pill">Scooter</span><span style="left:21%;top:73%" class="sp-pill">Skating</span></span><span class="fc-ov" aria-hidden="true"><span class="fc-lines"><span class="fc-p">Bike, run, walk, e-bike, fast walk, or type your own.</span><span class="fc-p">Whatever gets you moving can be logged in the app.</span></span><span class="fc-more-l">More</span></span></span><span class="sp-body"><span class="fc-t">An app for everyone</span><span class="fc-s">All activities allowed.</span><svg class="fc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></li>
-<li class="sp-card fc" data-f="3"><a class="fc-btn" href="feature.html?f=3"><span class="sp-vis sp-vis2"><svg class="sp-art lA" viewBox="0 0 400 300" role="img" aria-label="Illustration"><g class="lph"><rect class="a-st" x="140" y="30" width="120" height="240" rx="26"/><rect class="a-st" x="172" y="44" width="56" height="8" rx="4"/><g class="lk"><path class="a-y sh" d="M176 148 V132 a24 24 0 0 1 48 0 V148"/><rect class="a-yf bd" x="162" y="148" width="76" height="62" rx="10"/><circle class="a-bg" cx="200" cy="174" r="8"/><rect class="a-bg" x="197" y="174" width="6" height="18" rx="3"/></g></g></svg><span class="fc-ov" aria-hidden="true"><span class="fc-lines"><span class="fc-p">Your rides and results are stored only on your phone.</span><span class="fc-p">No account, no ads, no location tracking.</span></span><span class="fc-more-l">More</span></span></span><span class="sp-body"><span class="fc-t">Privacy</span><span class="fc-s">All routes and places are stored on your phone.</span><svg class="fc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></li>
-<li class="sp-card fc" data-f="4"><a class="fc-btn" href="feature.html?f=4"><span class="sp-vis sp-vis2"><svg class="sp-art rw-art" viewBox="0 0 480 256" role="img" aria-label="Illustration"><g class="roll"><rect class="rw-out" x="20" y="110" width="28" height="70" rx="3"/><rect class="rw-bar" x="60" y="80" width="28" height="100" rx="3"/><rect class="rw-bar" x="100" y="120" width="28" height="60" rx="3"/><rect class="rw-bar" x="140" y="50" width="28" height="130" rx="3"/><rect class="rw-bar" x="180" y="90" width="28" height="90" rx="3"/><rect class="rw-bar" x="220" y="65" width="28" height="115" rx="3"/><rect class="rw-bar" x="260" y="105" width="28" height="75" rx="3"/><rect class="rw-bar" x="300" y="75" width="28" height="105" rx="3"/><rect class="rw-bar" x="340" y="95" width="28" height="85" rx="3"/><rect class="rw-bar-y" x="380" y="30" width="28" height="150" rx="3"/></g><rect class="rw-in" x="420" y="75" width="28" height="105" rx="3"/><line class="rw-base" x1="12" y1="180" x2="468" y2="180"/><text class="rw-t" x="394" y="212" text-anchor="middle">Today</text><path class="rw-arr" d="M40 232 H430"/><path class="rw-arr" d="M418 224 L432 232 L418 240"/></svg><span class="fc-ov" aria-hidden="true"><span class="fc-lines"><span class="fc-p">You are compared only to your most recent activities.</span><span class="fc-p">Old activities roll out as new ones come in.</span><span class="fc-p">So you race your current form, not an old record.</span></span><span class="fc-more-l">More</span></span></span><span class="sp-body"><span class="fc-t">Recent you, not peak you.</span><span class="fc-s">Compare with your current form.</span><svg class="fc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></li>
-<li class="sp-card fc" data-f="5"><a class="fc-btn" href="feature.html?f=5"><span class="sp-vis sp-vis2"><svg class="sp-art" viewBox="0 0 400 300" role="img" aria-label="Illustration"><path style="fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;opacity:1" d="M56.0 54.0 L56.0 102.0 M56.0 102.0 L56.0 150.0 M56.0 150.0 L56.0 198.0 M104.0 150.0 L104.0 198.0 M200.0 102.0 L200.0 150.0 M296.0 150.0 L296.0 198.0 M344.0 102.0 L344.0 150.0 M344.0 150.0 L344.0 198.0 M344.0 198.0 L344.0 246.0 M56.0 54.0 L104.0 54.0 M104.0 54.0 L152.0 54.0 M152.0 54.0 L200.0 54.0 M200.0 54.0 L248.0 54.0 M248.0 54.0 L296.0 54.0 M296.0 54.0 L344.0 54.0 M56.0 102.0 L104.0 102.0 M152.0 102.0 L200.0 102.0 M200.0 102.0 L248.0 102.0 M248.0 102.0 L296.0 102.0 M104.0 150.0 L152.0 150.0 M248.0 150.0 L296.0 150.0 M296.0 150.0 L344.0 150.0 M152.0 198.0 L200.0 198.0 M200.0 198.0 L248.0 198.0 M56.0 246.0 L104.0 246.0 M104.0 246.0 L152.0 246.0 M152.0 246.0 L200.0 246.0 M200.0 246.0 L248.0 246.0 M248.0 246.0 L296.0 246.0 M296.0 246.0 L344.0 246.0"/><path style="fill:none;stroke:var(--dim);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.55" d="M30.0 222.0 L30.8 222.0 L32.3 222.0 L34.7 222.0 L37.8 222.0 L41.7 222.0 L46.4 222.0 L51.9 222.0 L58.1 222.0 L63.6 221.2 L68.3 219.8 L72.2 217.5 L75.3 214.5 L77.7 210.8 L79.2 206.2 L80.0 201.0 L80.0 195.0 L80.0 189.0 L80.0 183.0 L80.0 177.0 L80.0 171.0 L80.0 165.0 L80.0 159.0 L80.0 153.0 L80.0 147.0 L80.8 141.8 L82.2 137.2 L84.5 133.5 L87.5 130.5 L91.2 128.2 L95.8 126.8 L101.0 126.0 L107.0 126.0 L112.2 125.2 L116.8 123.8 L120.5 121.5 L123.5 118.5 L125.8 114.8 L127.2 110.2 L128.0 105.0 L128.0 99.0 L128.8 93.8 L130.2 89.2 L132.5 85.5 L135.5 82.5 L139.2 80.2 L143.8 78.8 L149.0 78.0 L155.0 78.0 L161.0 78.0 L167.0 78.0 L173.0 78.0 L179.0 78.0 L185.0 78.0 L191.0 78.0 L197.0 78.0 L203.0 78.0 L209.0 78.0 L215.0 78.0 L221.0 78.0 L227.0 78.0 L233.0 78.0 L239.0 78.0 L245.0 78.0 L251.0 78.0 L257.0 78.0 L263.0 78.0 L269.0 78.0 L275.0 78.0 L281.0 78.0 L287.0 78.0 L293.0 78.0 L299.0 78.0 L305.0 78.0 L311.1 78.0 L317.2 78.0 L323.3 78.0 L329.5 78.0 L335.7 78.0 L341.9 78.0 L348.1 78.0 L353.6 78.0 L358.3 78.0 L362.2 78.0 L365.3 78.0 L367.7 78.0 L369.2 78.0 L370.0 78.0"/><path style="fill:none;stroke:var(--yellow);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.55" d="M30.0 222.0 L30.8 222.0 L32.3 222.0 L34.7 222.0 L37.8 222.0 L41.7 222.0 L46.4 222.0 L51.9 222.0 L58.1 222.0 L64.3 222.0 L70.5 222.0 L76.7 222.0 L82.8 222.0 L88.9 222.0 L95.0 222.0 L101.0 222.0 L107.0 222.0 L112.2 221.2 L116.8 219.8 L120.5 217.5 L123.5 214.5 L125.8 210.8 L127.2 206.2 L128.0 201.0 L128.0 195.0 L128.8 189.8 L130.2 185.2 L132.5 181.5 L135.5 178.5 L139.2 176.2 L143.8 174.8 L149.0 174.0 L155.0 174.0 L161.0 174.0 L167.0 174.0 L173.0 174.0 L179.0 174.0 L185.0 174.0 L191.0 174.0 L197.0 174.0 L203.0 174.0 L208.2 173.2 L212.8 171.8 L216.5 169.5 L219.5 166.5 L221.8 162.8 L223.2 158.2 L224.0 153.0 L224.0 147.0 L224.8 141.8 L226.2 137.2 L228.5 133.5 L231.5 130.5 L235.2 128.2 L239.8 126.8 L245.0 126.0 L251.0 126.0 L257.0 126.0 L263.0 126.0 L269.0 126.0 L275.0 126.0 L281.0 126.0 L287.0 126.0 L293.0 126.0 L299.0 126.0 L304.2 125.2 L308.8 123.8 L312.5 121.5 L315.5 118.5 L317.8 114.8 L319.2 110.2 L320.0 105.0 L320.0 99.0 L320.8 93.8 L322.3 89.2 L324.7 85.5 L327.8 82.5 L331.7 80.2 L336.4 78.8 L341.9 78.0 L348.1 78.0 L353.6 78.0 L358.3 78.0 L362.2 78.0 L365.3 78.0 L367.7 78.0 L369.2 78.0 L370.0 78.0"/><circle r="11" style="fill:var(--dim);stroke:#fff;stroke-width:3"><animateMotion path="M30.0 222.0 L30.8 222.0 L32.3 222.0 L34.7 222.0 L37.8 222.0 L41.7 222.0 L46.4 222.0 L51.9 222.0 L58.1 222.0 L63.6 221.2 L68.3 219.8 L72.2 217.5 L75.3 214.5 L77.7 210.8 L79.2 206.2 L80.0 201.0 L80.0 195.0 L80.0 189.0 L80.0 183.0 L80.0 177.0 L80.0 171.0 L80.0 165.0 L80.0 159.0 L80.0 153.0 L80.0 147.0 L80.8 141.8 L82.2 137.2 L84.5 133.5 L87.5 130.5 L91.2 128.2 L95.8 126.8 L101.0 126.0 L107.0 126.0 L112.2 125.2 L116.8 123.8 L120.5 121.5 L123.5 118.5 L125.8 114.8 L127.2 110.2 L128.0 105.0 L128.0 99.0 L128.8 93.8 L130.2 89.2 L132.5 85.5 L135.5 82.5 L139.2 80.2 L143.8 78.8 L149.0 78.0 L155.0 78.0 L161.0 78.0 L167.0 78.0 L173.0 78.0 L179.0 78.0 L185.0 78.0 L191.0 78.0 L197.0 78.0 L203.0 78.0 L209.0 78.0 L215.0 78.0 L221.0 78.0 L227.0 78.0 L233.0 78.0 L239.0 78.0 L245.0 78.0 L251.0 78.0 L257.0 78.0 L263.0 78.0 L269.0 78.0 L275.0 78.0 L281.0 78.0 L287.0 78.0 L293.0 78.0 L299.0 78.0 L305.0 78.0 L311.1 78.0 L317.2 78.0 L323.3 78.0 L329.5 78.0 L335.7 78.0 L341.9 78.0 L348.1 78.0 L353.6 78.0 L358.3 78.0 L362.2 78.0 L365.3 78.0 L367.7 78.0 L369.2 78.0 L370.0 78.0" dur="6s" repeatCount="indefinite" calcMode="linear"/></circle><circle r="11" style="fill:var(--rider);stroke:#fff;stroke-width:3"><animateMotion path="M30.0 222.0 L30.8 222.0 L32.3 222.0 L34.7 222.0 L37.8 222.0 L41.7 222.0 L46.4 222.0 L51.9 222.0 L58.1 222.0 L64.3 222.0 L70.5 222.0 L76.7 222.0 L82.8 222.0 L88.9 222.0 L95.0 222.0 L101.0 222.0 L107.0 222.0 L112.2 221.2 L116.8 219.8 L120.5 217.5 L123.5 214.5 L125.8 210.8 L127.2 206.2 L128.0 201.0 L128.0 195.0 L128.8 189.8 L130.2 185.2 L132.5 181.5 L135.5 178.5 L139.2 176.2 L143.8 174.8 L149.0 174.0 L155.0 174.0 L161.0 174.0 L167.0 174.0 L173.0 174.0 L179.0 174.0 L185.0 174.0 L191.0 174.0 L197.0 174.0 L203.0 174.0 L208.2 173.2 L212.8 171.8 L216.5 169.5 L219.5 166.5 L221.8 162.8 L223.2 158.2 L224.0 153.0 L224.0 147.0 L224.8 141.8 L226.2 137.2 L228.5 133.5 L231.5 130.5 L235.2 128.2 L239.8 126.8 L245.0 126.0 L251.0 126.0 L257.0 126.0 L263.0 126.0 L269.0 126.0 L275.0 126.0 L281.0 126.0 L287.0 126.0 L293.0 126.0 L299.0 126.0 L304.2 125.2 L308.8 123.8 L312.5 121.5 L315.5 118.5 L317.8 114.8 L319.2 110.2 L320.0 105.0 L320.0 99.0 L320.8 93.8 L322.3 89.2 L324.7 85.5 L327.8 82.5 L331.7 80.2 L336.4 78.8 L341.9 78.0 L348.1 78.0 L353.6 78.0 L358.3 78.0 L362.2 78.0 L365.3 78.0 L367.7 78.0 L369.2 78.0 L370.0 78.0" dur="6s" repeatCount="indefinite" calcMode="linear"/></circle></svg><span class="fc-ov" aria-hidden="true"><span class="fc-lines"><span class="fc-p">Qualifire is a personal app designed to make your daily routes more fun.</span><span class="fc-p">You always compare yourself to your past <em>selfs</em>, without outside distraction.</span></span><span class="fc-more-l">More</span></span></span><span class="sp-body"><span class="fc-t">Find your own path</span><span class="fc-s">No comparing with other people.</span><svg class="fc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></li>
-<li class="sp-card fc" data-f="6"><a class="fc-btn" href="feature.html?f=6"><span class="sp-vis sp-vis2"><svg class="sp-art cyc cE" viewBox="0 0 400 300" role="img" aria-label="Illustration"><path class="a-line w0" d="M60 220 C120 120 220 120 340 80"/><path class="a-line w1 on" d="M60 220 C140 230 240 170 340 80"/><path class="a-line w2" d="M60 220 C100 260 260 250 340 80"/><circle class="a-ring2" cx="60" cy="220" r="16"/><circle class="a-yf" cx="340" cy="80" r="16"/><g class="a-chip"><rect class="w0" x="127" y="108" width="112" height="44" rx="22"/><rect class="w1 on" x="167" y="178" width="112" height="44" rx="22"/><rect class="w2" x="147" y="230" width="112" height="44" rx="22"/></g><g class="a-ct"><text class="w0" x="183" y="140" text-anchor="middle">Sunny</text><text class="w1 on" x="223" y="210" text-anchor="middle">Calm</text><text class="w2" x="203" y="262" text-anchor="middle">Fast</text></g></svg><span class="fc-ov" aria-hidden="true"><span class="fc-lines"><span class="fc-p">Life is not always a straight line, and neither are your routes.</span><span class="fc-p">Dry or wet, day or night, the short cut or the long way round: Qualifire keeps up with you.</span></span><span class="fc-more-l">More</span></span></span><span class="sp-body"><span class="fc-t">By you, for you</span><span class="fc-s">One route, many ways.</span><svg class="fc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a></li></ul>
-</div>
-</section>
 
-<section class="block ns" id="t7"><div class="wrap">
-<div class="label">status</div><h2 style="font-size:clamp(1.6rem,4vw,2.3rem)">Help me get ready for public release.</h2><p class="sub tsub"><span class="n14" data-stat="testers">14</span><span class="cap"><em>verified</em> testers so far.</span><span class="tbody">Qualifire has been approved for a soft launch on the Play Store, and I am looking for testers to test the app before public release.&nbsp;</span></p>
-<div class="tg"><div class="card"><p style="margin:0 0 18px"><span style="color: var(--ed-white);">How often testers use Qualifire</span></p><div class="bars"><div class="bar"><div class="l"><span>5 or more times a week</span><span>6</span></div><div class="t"><i style="--w:100%"></i></div></div><div class="bar"><div class="l"><span>3 to 4 times a week</span><span>5</span></div><div class="t"><i style="--w:83%"></i></div></div><div class="bar"><div class="l"><span>1 to 2 times a week</span><span>1</span></div><div class="t"><i style="--w:17%"></i></div></div><div class="bar"><div class="l"><span>Less than once a week</span><span>2</span></div><div class="t"><i style="--w:33%"></i></div></div></div></div><div class="card rc"><p style="margin:0 0 14px;font-weight:800"><span style="color: var(--ed-white);">What testers use Qualifire for</span></p><div class="lanes"><div class="lane"><span class="pill2">Get back into sports.</span><span class="pill2">Walking.</span><span class="pill2">Daily commute to work.</span><span class="pill2">Track my progress.</span><span class="pill2">Beating past me.</span><span class="pill2">Challenge myself.</span><span class="pill2">Race myself.</span><span class="pill2">Measure walking statistics.</span><span class="pill2">Daily life walks.</span><span class="pill2">Prepare for a race.</span><span class="pill2">Get back into sports.</span><span class="pill2">Walking.</span><span class="pill2">Daily commute to work.</span><span class="pill2">Track my progress.</span><span class="pill2">Beating past me.</span><span class="pill2">Challenge myself.</span><span class="pill2">Race myself.</span><span class="pill2">Measure walking statistics.</span><span class="pill2">Daily life walks.</span><span class="pill2">Prepare for a race.</span></div><div class="lane r s2"><span class="pill2">Challenge myself.</span><span class="pill2">Race myself.</span><span class="pill2">Measure walking statistics.</span><span class="pill2">Daily life walks.</span><span class="pill2">Prepare for a race.</span><span class="pill2">Get back into sports.</span><span class="pill2">Walking.</span><span class="pill2">Daily commute to work.</span><span class="pill2">Track my progress.</span><span class="pill2">Beating past me.</span><span class="pill2">Challenge myself.</span><span class="pill2">Race myself.</span><span class="pill2">Measure walking statistics.</span><span class="pill2">Daily life walks.</span><span class="pill2">Prepare for a race.</span><span class="pill2">Get back into sports.</span><span class="pill2">Walking.</span><span class="pill2">Daily commute to work.</span><span class="pill2">Track my progress.</span><span class="pill2">Beating past me.</span></div><div class="lane s3"><span class="pill2">Track my progress.</span><span class="pill2">Get back into sports.</span><span class="pill2">Daily life walks.</span><span class="pill2">Race myself.</span><span class="pill2">Daily commute to work.</span><span class="pill2">Prepare for a race.</span><span class="pill2">Walking.</span><span class="pill2">Measure walking statistics.</span><span class="pill2">Challenge myself.</span><span class="pill2">Beating past me.</span><span class="pill2">Track my progress.</span><span class="pill2">Get back into sports.</span><span class="pill2">Daily life walks.</span><span class="pill2">Race myself.</span><span class="pill2">Daily commute to work.</span><span class="pill2">Prepare for a race.</span><span class="pill2">Walking.</span><span class="pill2">Measure walking statistics.</span><span class="pill2">Challenge myself.</span><span class="pill2">Beating past me.</span></div></div></div></div>
-<div class="recruit"><div><strong>Become part of the Qualifire community.</strong><p>Open for <span data-stat="total">100</span> testers on Google Play, <b data-stat="left">86 places left</b>.</p></div><button type="button" class="btn" id="apply-btn" aria-expanded="false" aria-controls="apply-form">Join the testing</button></div>
-<div id="status" class="ns-form"><form class="st-form" id="apply-form" data-endpoint="https://script.google.com/macros/s/AKfycbwCrIKi8K1EWKfp8PsiWikagBOG5JpcITMp7Ny53pOhzdne70lJHXgQ5ppt4hfw7h87og/exec" hidden>
-<div class="st-q"><label for="ap-use">What would you use Qualifire for?</label>
-<textarea id="ap-use" name="use" rows="3" maxlength="1000" required></textarea></div>
-<fieldset class="st-q"><legend>How often would you use it?</legend>
-<div class="st-chips">
-<label class="st-chip"><input type="radio" name="freq" value="less than once a week" required><span>Less than once a week</span></label>
-<label class="st-chip"><input type="radio" name="freq" value="1-2 times a week"><span>1 to 2 times a week</span></label>
-<label class="st-chip"><input type="radio" name="freq" value="3-4 times a week"><span>3 to 4 times a week</span></label>
-<label class="st-chip"><input type="radio" name="freq" value="5 or more times a week"><span>5 or more times a week</span></label>
-</div></fieldset>
-<div class="st-q"><label for="ap-email">Your email</label>
-<input id="ap-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
-<div class="st-hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" readonly></label></div>
-<button type="submit" class="st-btn" id="apply-send">Send application</button>
-<p class="st-msg" id="apply-msg" role="status" aria-live="polite"></p>
-</form></div>
+<section class="s alt" id="join"><div class="wrap">
+  <div class="kick">Join the challenge</div>
+  <h2>Bulletproof your game.</h2>
+  <p class="sub">Join the challenge and see if you can improve your rating by playing the Bulletproof opening.</p>
+  <div class="join">
+    <a class="card" href="principles.html"><div class="ill"><div class="mini" id="m3"></div></div>
+      <div class="txt"><b>Principles</b><span>In bullet, every second counts. Simple opening rules mean you blunder less and never have to guess in the opening. Learn my principles here.</span><br><span class="go2">Read the principles →</span></div></a>
+    <a class="card" href="practice.html"><div class="ill"><div class="mini" id="m4"></div></div>
+      <div class="txt"><b>Practice</b><span>Once you know the principles, practise them here before you try them in your own games.</span><br><span class="go2">Start practising →</span></div></a>
+  </div>
 </div></section>
-<section class="block ns" id="soon-na"><div class="wrap">
-<div class="label">Coming soon</div><h2 style="font-size:clamp(1.6rem,4vw,2.3rem)">What I am building next.</h2>
-<div class="cs" data-endpoint="https://script.google.com/macros/s/AKfycbwCrIKi8K1EWKfp8PsiWikagBOG5JpcITMp7Ny53pOhzdne70lJHXgQ5ppt4hfw7h87og/exec"><div class="card" data-k="iPhone"><svg class="ico" viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="5"/><path d="M21 38h6"/></svg><h3>iPhone</h3><p>Qualifire is Android only today. The iOS version is in development.</p><button type="button" class="nb">Tell me when it is ready</button><form class="inl" data-k="iPhone" data-kind="iphone"><input type="text" name="hp_check" tabindex="-1" autocomplete="off" readonly aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" name="email" placeholder="Your email" autocomplete="email" maxlength="200" required aria-label="Your email"><button type="submit" class="go">Send</button></form></div><div class="card" data-k="Garmin"><svg class="ico" viewBox="0 0 48 48"><rect x="13" y="12" width="22" height="24" rx="7"/><path d="M18 12l1.500-7h9l1.500 7M18 36l1.500 7h9l1.500-7"/><path d="M24 19v5l3 2"/></svg><h3>Garmin</h3><p>See your gates and sector colours on your wrist. In development.</p><button type="button" class="nb">Tell me when it is ready</button><form class="inl" data-k="Garmin" data-kind="garmin"><input type="text" name="hp_check" tabindex="-1" autocomplete="off" readonly aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" name="email" placeholder="Your email" autocomplete="email" maxlength="200" required aria-label="Your email"><button type="submit" class="go">Send</button></form></div><div class="card mys"><svg class="ico" viewBox="0 0 48 48"><path d="M24 7l3.500 9.500L37 20l-9.500 3.500L24 33l-3.500-9.500L11 20l9.500-3.500z"/><path d="M38 31l1.500 4 4 1.500-4 1.500L38 42l-1.500-4-4-1.500 4-1.500z"/></svg><h3>More ideas</h3><p>A few more things are on the list. Got one of your own?</p><button type="button" class="nb">Tell me</button><form class="inl" data-k="Idea" data-kind="idea"><input type="text" name="hp_check" tabindex="-1" autocomplete="off" readonly aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="text" name="idea" placeholder="Your idea" maxlength="1000" required aria-label="Your idea"><input type="email" name="email" placeholder="Email (optional)" autocomplete="email" maxlength="200" aria-label="Your email, optional"><button type="submit" class="go">Send</button></form></div></div>
+
+<section class="s" id="live"><div class="wrap">
+  <div class="kick">Live from chess.com</div>
+  <h2>Some interesting numbers.</h2>
+  <div id="err"></div>
+  <div class="grid2">
+    <div class="box"><h3>Rating over the last 30 days</h3><div id="chart"></div></div>
+    <div class="box"><h3>Games per day</h3><div id="days"></div><h3 style="margin-top:14px">Last 30 games</h3><div class="streak" id="last20"></div></div>
+  </div>
+  <div class="box"><h3>The longer I think, the more I blunder</h3><div id="think"></div>
+    <div class="note" style="margin-top:8px">Share of my bullet moves that were blunders, by how long I thought. That is why I try to never spend more than 3 seconds on a move.</div></div>
 </div></section>
-<section class="block ns" id="about-m1"><div class="wrap">
-<div class="label">Behind Qualifire</div>
-<div class="ab"><div class="vis"><svg class="qa" id="qm1" viewBox="116 78 294 294" aria-hidden="true"><g id="qm1g"><circle class="ring" cx="256" cy="218" r="118"/><line class="tail" x1="291.355" y1="253.355" x2="387.5206" y2="349.5206"/></g></svg></div><div><h2 style="font-size:clamp(1.6rem,4vw,2.3rem)">A solo project, built by me: <span style="color: var(--ytier);">Nathan</span></h2><p class="sub" style="margin-bottom:0">Qualifire started as a way to make my daily bike commute from work to home more fun.&nbsp;<span style="font-size: 1.05rem;">I then realised the app could be used for all types of sports and people, and wanted to make it freely accessible for everyone to use.</span></p><div class="fl">about me</div><ul class="facts"><li><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><span>I am doing a <b>PhD in bioscience engineering</b> at KU Leuven.</span></li><li><svg viewBox="0 0 24 24"><path d="M8 20h8M9 20c0-3 1-4 1-6-1.5-.5-2.5-2-2.5-3.5A4.5 4.5 0 0112 6a4.5 4.5 0 014.5 4.5c0 1.5-1 3-2.5 3.5 0 2 1 3 1 6M10 4l2-2 2 2"/></svg><span>I like fast <b>chess</b>. I am aiming for the <b>top 1% in bullet</b>. <a href="chess/index.html" style="color:var(--ytier);font-weight:700;text-decoration:underline;text-underline-offset:3px">Follow my journey</a></span></li></ul></div></div>
+
+<section class="s alt" id="games-sec"><div class="wrap">
+  <h2>Don't believe me? Check out my latest games.</h2>
+  <div class="box"><table id="games"></table></div>
 </div></section>
-<section class="block" id="socials"><div class="wrap">
-<div class="label">Socials</div>
-<div class="soc">
-<a href="https://www.instagram.com/thequalifireapp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg><span>Instagram</span></a>
-<a href="https://www.youtube.com/@Qualifire-app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" class="fill"/></svg><span>YouTube</span></a>
-<a href="https://www.tiktok.com/@thequalifireapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v10.2a3.6 3.6 0 1 1-3.6-3.6M14 3.5c.3 2.5 2 4.3 4.6 4.5"/></svg><span>TikTok</span></a>
-</div></div></section>
-<script type="application/json" id="route-data">{"viewBox":[1920,1080],"points":[[660.6,923.9],[681.1,905.4],[682.5,905.3],[686.2,909.8],[687.3,909.5],[756.1,858.3],[782.7,851.9],[830.8,830.8],[835.8,833.8],[843.7,835.4],[855.7,836.1],[859.1,834.4],[932.8,755.3],[959.5,732.7],[969.9,726.5],[988.1,706.7],[989.4,696.9],[988.5,693.0],[977.8,684.6],[959.0,677.6],[954.9,679.7],[950.7,679.5],[915.9,667.4],[914.6,663.5],[921.1,648.8],[922.1,642.9],[925.2,640.3],[926.5,640.7],[978.3,661.6],[986.8,656.2],[1060.8,595.2],[1064.7,589.7],[1088.6,537.8],[1099.0,520.6],[1123.0,490.1],[1131.4,476.9],[1148.9,456.1],[1160.5,436.7],[1164.0,434.7],[1190.6,431.8],[1195.4,428.9],[1243.7,377.2],[1250.9,359.6],[1268.0,338.3]],"gates":[0,0.25,0.5,0.75,1]}</script>
-<script src="hero.js?v=20261111b" defer></script>
-<script src="tower.js?v=20261107a" defer></script>
-<script src="key-features.js?v=20261119e" defer></script>
-<script src="live-loop.js?v=20261107a" defer></script>
-<script src="apply.js?v=20261121d" defer></script>
-<script src="testers.js?v=20261111c" defer></script>
-<script src="coming-soon.js?v=20261121d" defer></script>
-<script src="about.js?v=20261111b" defer></script>
-</main>
-<footer class="ft"><div class="wrap"><nav><a href="privacy.html">Privacy policy</a><a href="delete-data.html">Delete your data</a><a href="mailto:thequalifireapp@gmail.com">Contact</a></nav>
-<p>Map data &copy; OpenStreetMap contributors, tiles by OpenFreeMap.</p></div></footer>
+
+
+
+
+<footer><div class="wrap">TheQualifireGuy · numbers load live from the public chess.com API · not affiliated with chess.com</div></footer>
+
+<script>/*
+ * Copyright (c) 2020, Jeff Hlywa (jhlywa@gmail.com)
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ *
+ *----------------------------------------------------------------------------*/
+
+/* minified license below  */
+
+/* @license
+ * Copyright (c) 2018, Jeff Hlywa (jhlywa@gmail.com)
+ * Released under the BSD license
+ * https://github.com/jhlywa/chess.js/blob/master/LICENSE
+ */
+
+var Chess = function(fen) {
+  var BLACK = 'b'
+  var WHITE = 'w'
+
+  var EMPTY = -1
+
+  var PAWN = 'p'
+  var KNIGHT = 'n'
+  var BISHOP = 'b'
+  var ROOK = 'r'
+  var QUEEN = 'q'
+  var KING = 'k'
+
+  var SYMBOLS = 'pnbrqkPNBRQK'
+
+  var DEFAULT_POSITION =
+    'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+
+  var POSSIBLE_RESULTS = ['1-0', '0-1', '1/2-1/2', '*']
+
+  var PAWN_OFFSETS = {
+    b: [16, 32, 17, 15],
+    w: [-16, -32, -17, -15]
+  }
+
+  var PIECE_OFFSETS = {
+    n: [-18, -33, -31, -14, 18, 33, 31, 14],
+    b: [-17, -15, 17, 15],
+    r: [-16, 1, 16, -1],
+    q: [-17, -16, -15, 1, 17, 16, 15, -1],
+    k: [-17, -16, -15, 1, 17, 16, 15, -1]
+  }
+
+  // prettier-ignore
+  var ATTACKS = [
+    20, 0, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0, 0,20, 0,
+     0,20, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0,20, 0, 0,
+     0, 0,20, 0, 0, 0, 0, 24,  0, 0, 0, 0,20, 0, 0, 0,
+     0, 0, 0,20, 0, 0, 0, 24,  0, 0, 0,20, 0, 0, 0, 0,
+     0, 0, 0, 0,20, 0, 0, 24,  0, 0,20, 0, 0, 0, 0, 0,
+     0, 0, 0, 0, 0,20, 2, 24,  2,20, 0, 0, 0, 0, 0, 0,
+     0, 0, 0, 0, 0, 2,53, 56, 53, 2, 0, 0, 0, 0, 0, 0,
+    24,24,24,24,24,24,56,  0, 56,24,24,24,24,24,24, 0,
+     0, 0, 0, 0, 0, 2,53, 56, 53, 2, 0, 0, 0, 0, 0, 0,
+     0, 0, 0, 0, 0,20, 2, 24,  2,20, 0, 0, 0, 0, 0, 0,
+     0, 0, 0, 0,20, 0, 0, 24,  0, 0,20, 0, 0, 0, 0, 0,
+     0, 0, 0,20, 0, 0, 0, 24,  0, 0, 0,20, 0, 0, 0, 0,
+     0, 0,20, 0, 0, 0, 0, 24,  0, 0, 0, 0,20, 0, 0, 0,
+     0,20, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0,20, 0, 0,
+    20, 0, 0, 0, 0, 0, 0, 24,  0, 0, 0, 0, 0, 0,20
+  ];
+
+  // prettier-ignore
+  var RAYS = [
+     17,  0,  0,  0,  0,  0,  0, 16,  0,  0,  0,  0,  0,  0, 15, 0,
+      0, 17,  0,  0,  0,  0,  0, 16,  0,  0,  0,  0,  0, 15,  0, 0,
+      0,  0, 17,  0,  0,  0,  0, 16,  0,  0,  0,  0, 15,  0,  0, 0,
+      0,  0,  0, 17,  0,  0,  0, 16,  0,  0,  0, 15,  0,  0,  0, 0,
+      0,  0,  0,  0, 17,  0,  0, 16,  0,  0, 15,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,  0, 17,  0, 16,  0, 15,  0,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,  0,  0, 17, 16, 15,  0,  0,  0,  0,  0,  0, 0,
+      1,  1,  1,  1,  1,  1,  1,  0, -1, -1,  -1,-1, -1, -1, -1, 0,
+      0,  0,  0,  0,  0,  0,-15,-16,-17,  0,  0,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,  0,-15,  0,-16,  0,-17,  0,  0,  0,  0,  0, 0,
+      0,  0,  0,  0,-15,  0,  0,-16,  0,  0,-17,  0,  0,  0,  0, 0,
+      0,  0,  0,-15,  0,  0,  0,-16,  0,  0,  0,-17,  0,  0,  0, 0,
+      0,  0,-15,  0,  0,  0,  0,-16,  0,  0,  0,  0,-17,  0,  0, 0,
+      0,-15,  0,  0,  0,  0,  0,-16,  0,  0,  0,  0,  0,-17,  0, 0,
+    -15,  0,  0,  0,  0,  0,  0,-16,  0,  0,  0,  0,  0,  0,-17
+  ];
+
+  var SHIFTS = { p: 0, n: 1, b: 2, r: 3, q: 4, k: 5 }
+
+  var FLAGS = {
+    NORMAL: 'n',
+    CAPTURE: 'c',
+    BIG_PAWN: 'b',
+    EP_CAPTURE: 'e',
+    PROMOTION: 'p',
+    KSIDE_CASTLE: 'k',
+    QSIDE_CASTLE: 'q'
+  }
+
+  var BITS = {
+    NORMAL: 1,
+    CAPTURE: 2,
+    BIG_PAWN: 4,
+    EP_CAPTURE: 8,
+    PROMOTION: 16,
+    KSIDE_CASTLE: 32,
+    QSIDE_CASTLE: 64
+  }
+
+  var RANK_1 = 7
+  var RANK_2 = 6
+  var RANK_3 = 5
+  var RANK_4 = 4
+  var RANK_5 = 3
+  var RANK_6 = 2
+  var RANK_7 = 1
+  var RANK_8 = 0
+
+  // prettier-ignore
+  var SQUARES = {
+    a8:   0, b8:   1, c8:   2, d8:   3, e8:   4, f8:   5, g8:   6, h8:   7,
+    a7:  16, b7:  17, c7:  18, d7:  19, e7:  20, f7:  21, g7:  22, h7:  23,
+    a6:  32, b6:  33, c6:  34, d6:  35, e6:  36, f6:  37, g6:  38, h6:  39,
+    a5:  48, b5:  49, c5:  50, d5:  51, e5:  52, f5:  53, g5:  54, h5:  55,
+    a4:  64, b4:  65, c4:  66, d4:  67, e4:  68, f4:  69, g4:  70, h4:  71,
+    a3:  80, b3:  81, c3:  82, d3:  83, e3:  84, f3:  85, g3:  86, h3:  87,
+    a2:  96, b2:  97, c2:  98, d2:  99, e2: 100, f2: 101, g2: 102, h2: 103,
+    a1: 112, b1: 113, c1: 114, d1: 115, e1: 116, f1: 117, g1: 118, h1: 119
+  };
+
+  var ROOKS = {
+    w: [
+      { square: SQUARES.a1, flag: BITS.QSIDE_CASTLE },
+      { square: SQUARES.h1, flag: BITS.KSIDE_CASTLE }
+    ],
+    b: [
+      { square: SQUARES.a8, flag: BITS.QSIDE_CASTLE },
+      { square: SQUARES.h8, flag: BITS.KSIDE_CASTLE }
+    ]
+  }
+
+  var board = new Array(128)
+  var kings = { w: EMPTY, b: EMPTY }
+  var turn = WHITE
+  var castling = { w: 0, b: 0 }
+  var ep_square = EMPTY
+  var half_moves = 0
+  var move_number = 1
+  var history = []
+  var header = {}
+
+  /* if the user passes in a fen string, load it, else default to
+   * starting position
+   */
+  if (typeof fen === 'undefined') {
+    load(DEFAULT_POSITION)
+  } else {
+    load(fen)
+  }
+
+  function clear(keep_headers) {
+    if (typeof keep_headers === 'undefined') {
+      keep_headers = false
+    }
+
+    board = new Array(128)
+    kings = { w: EMPTY, b: EMPTY }
+    turn = WHITE
+    castling = { w: 0, b: 0 }
+    ep_square = EMPTY
+    half_moves = 0
+    move_number = 1
+    history = []
+    if (!keep_headers) header = {}
+    update_setup(generate_fen())
+  }
+
+  function reset() {
+    load(DEFAULT_POSITION)
+  }
+
+  function load(fen, keep_headers) {
+    if (typeof keep_headers === 'undefined') {
+      keep_headers = false
+    }
+
+    var tokens = fen.split(/\s+/)
+    var position = tokens[0]
+    var square = 0
+
+    if (!validate_fen(fen).valid) {
+      return false
+    }
+
+    clear(keep_headers)
+
+    for (var i = 0; i < position.length; i++) {
+      var piece = position.charAt(i)
+
+      if (piece === '/') {
+        square += 8
+      } else if (is_digit(piece)) {
+        square += parseInt(piece, 10)
+      } else {
+        var color = piece < 'a' ? WHITE : BLACK
+        put({ type: piece.toLowerCase(), color: color }, algebraic(square))
+        square++
+      }
+    }
+
+    turn = tokens[1]
+
+    if (tokens[2].indexOf('K') > -1) {
+      castling.w |= BITS.KSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('Q') > -1) {
+      castling.w |= BITS.QSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('k') > -1) {
+      castling.b |= BITS.KSIDE_CASTLE
+    }
+    if (tokens[2].indexOf('q') > -1) {
+      castling.b |= BITS.QSIDE_CASTLE
+    }
+
+    ep_square = tokens[3] === '-' ? EMPTY : SQUARES[tokens[3]]
+    half_moves = parseInt(tokens[4], 10)
+    move_number = parseInt(tokens[5], 10)
+
+    update_setup(generate_fen())
+
+    return true
+  }
+
+  /* TODO: this function is pretty much crap - it validates structure but
+   * completely ignores content (e.g. doesn't verify that each side has a king)
+   * ... we should rewrite this, and ditch the silly error_number field while
+   * we're at it
+   */
+  function validate_fen(fen) {
+    var errors = {
+      0: 'No errors.',
+      1: 'FEN string must contain six space-delimited fields.',
+      2: '6th field (move number) must be a positive integer.',
+      3: '5th field (half move counter) must be a non-negative integer.',
+      4: '4th field (en-passant square) is invalid.',
+      5: '3rd field (castling availability) is invalid.',
+      6: '2nd field (side to move) is invalid.',
+      7: "1st field (piece positions) does not contain 8 '/'-delimited rows.",
+      8: '1st field (piece positions) is invalid [consecutive numbers].',
+      9: '1st field (piece positions) is invalid [invalid piece].',
+      10: '1st field (piece positions) is invalid [row too large].',
+      11: 'Illegal en-passant square'
+    }
+
+    /* 1st criterion: 6 space-seperated fields? */
+    var tokens = fen.split(/\s+/)
+    if (tokens.length !== 6) {
+      return { valid: false, error_number: 1, error: errors[1] }
+    }
+
+    /* 2nd criterion: move number field is a integer value > 0? */
+    if (isNaN(tokens[5]) || parseInt(tokens[5], 10) <= 0) {
+      return { valid: false, error_number: 2, error: errors[2] }
+    }
+
+    /* 3rd criterion: half move counter is an integer >= 0? */
+    if (isNaN(tokens[4]) || parseInt(tokens[4], 10) < 0) {
+      return { valid: false, error_number: 3, error: errors[3] }
+    }
+
+    /* 4th criterion: 4th field is a valid e.p.-string? */
+    if (!/^(-|[abcdefgh][36])$/.test(tokens[3])) {
+      return { valid: false, error_number: 4, error: errors[4] }
+    }
+
+    /* 5th criterion: 3th field is a valid castle-string? */
+    if (!/^(KQ?k?q?|Qk?q?|kq?|q|-)$/.test(tokens[2])) {
+      return { valid: false, error_number: 5, error: errors[5] }
+    }
+
+    /* 6th criterion: 2nd field is "w" (white) or "b" (black)? */
+    if (!/^(w|b)$/.test(tokens[1])) {
+      return { valid: false, error_number: 6, error: errors[6] }
+    }
+
+    /* 7th criterion: 1st field contains 8 rows? */
+    var rows = tokens[0].split('/')
+    if (rows.length !== 8) {
+      return { valid: false, error_number: 7, error: errors[7] }
+    }
+
+    /* 8th criterion: every row is valid? */
+    for (var i = 0; i < rows.length; i++) {
+      /* check for right sum of fields AND not two numbers in succession */
+      var sum_fields = 0
+      var previous_was_number = false
+
+      for (var k = 0; k < rows[i].length; k++) {
+        if (!isNaN(rows[i][k])) {
+          if (previous_was_number) {
+            return { valid: false, error_number: 8, error: errors[8] }
+          }
+          sum_fields += parseInt(rows[i][k], 10)
+          previous_was_number = true
+        } else {
+          if (!/^[prnbqkPRNBQK]$/.test(rows[i][k])) {
+            return { valid: false, error_number: 9, error: errors[9] }
+          }
+          sum_fields += 1
+          previous_was_number = false
+        }
+      }
+      if (sum_fields !== 8) {
+        return { valid: false, error_number: 10, error: errors[10] }
+      }
+    }
+
+    if (
+      (tokens[3][1] == '3' && tokens[1] == 'w') ||
+      (tokens[3][1] == '6' && tokens[1] == 'b')
+    ) {
+      return { valid: false, error_number: 11, error: errors[11] }
+    }
+
+    /* everything's okay! */
+    return { valid: true, error_number: 0, error: errors[0] }
+  }
+
+  function generate_fen() {
+    var empty = 0
+    var fen = ''
+
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      if (board[i] == null) {
+        empty++
+      } else {
+        if (empty > 0) {
+          fen += empty
+          empty = 0
+        }
+        var color = board[i].color
+        var piece = board[i].type
+
+        fen += color === WHITE ? piece.toUpperCase() : piece.toLowerCase()
+      }
+
+      if ((i + 1) & 0x88) {
+        if (empty > 0) {
+          fen += empty
+        }
+
+        if (i !== SQUARES.h1) {
+          fen += '/'
+        }
+
+        empty = 0
+        i += 8
+      }
+    }
+
+    var cflags = ''
+    if (castling[WHITE] & BITS.KSIDE_CASTLE) {
+      cflags += 'K'
+    }
+    if (castling[WHITE] & BITS.QSIDE_CASTLE) {
+      cflags += 'Q'
+    }
+    if (castling[BLACK] & BITS.KSIDE_CASTLE) {
+      cflags += 'k'
+    }
+    if (castling[BLACK] & BITS.QSIDE_CASTLE) {
+      cflags += 'q'
+    }
+
+    /* do we have an empty castling flag? */
+    cflags = cflags || '-'
+    var epflags = ep_square === EMPTY ? '-' : algebraic(ep_square)
+
+    return [fen, turn, cflags, epflags, half_moves, move_number].join(' ')
+  }
+
+  function set_header(args) {
+    for (var i = 0; i < args.length; i += 2) {
+      if (typeof args[i] === 'string' && typeof args[i + 1] === 'string') {
+        header[args[i]] = args[i + 1]
+      }
+    }
+    return header
+  }
+
+  /* called when the initial board setup is changed with put() or remove().
+   * modifies the SetUp and FEN properties of the header object.  if the FEN is
+   * equal to the default position, the SetUp and FEN are deleted
+   * the setup is only updated if history.length is zero, ie moves haven't been
+   * made.
+   */
+  function update_setup(fen) {
+    if (history.length > 0) return
+
+    if (fen !== DEFAULT_POSITION) {
+      header['SetUp'] = '1'
+      header['FEN'] = fen
+    } else {
+      delete header['SetUp']
+      delete header['FEN']
+    }
+  }
+
+  function get(square) {
+    var piece = board[SQUARES[square]]
+    return piece ? { type: piece.type, color: piece.color } : null
+  }
+
+  function put(piece, square) {
+    /* check for valid piece object */
+    if (!('type' in piece && 'color' in piece)) {
+      return false
+    }
+
+    /* check for piece */
+    if (SYMBOLS.indexOf(piece.type.toLowerCase()) === -1) {
+      return false
+    }
+
+    /* check for valid square */
+    if (!(square in SQUARES)) {
+      return false
+    }
+
+    var sq = SQUARES[square]
+
+    /* don't let the user place more than one king */
+    if (
+      piece.type == KING &&
+      !(kings[piece.color] == EMPTY || kings[piece.color] == sq)
+    ) {
+      return false
+    }
+
+    board[sq] = { type: piece.type, color: piece.color }
+    if (piece.type === KING) {
+      kings[piece.color] = sq
+    }
+
+    update_setup(generate_fen())
+
+    return true
+  }
+
+  function remove(square) {
+    var piece = get(square)
+    board[SQUARES[square]] = null
+    if (piece && piece.type === KING) {
+      kings[piece.color] = EMPTY
+    }
+
+    update_setup(generate_fen())
+
+    return piece
+  }
+
+  function build_move(board, from, to, flags, promotion) {
+    var move = {
+      color: turn,
+      from: from,
+      to: to,
+      flags: flags,
+      piece: board[from].type
+    }
+
+    if (promotion) {
+      move.flags |= BITS.PROMOTION
+      move.promotion = promotion
+    }
+
+    if (board[to]) {
+      move.captured = board[to].type
+    } else if (flags & BITS.EP_CAPTURE) {
+      move.captured = PAWN
+    }
+    return move
+  }
+
+  function generate_moves(options) {
+    function add_move(board, moves, from, to, flags) {
+      /* if pawn promotion */
+      if (
+        board[from].type === PAWN &&
+        (rank(to) === RANK_8 || rank(to) === RANK_1)
+      ) {
+        var pieces = [QUEEN, ROOK, BISHOP, KNIGHT]
+        for (var i = 0, len = pieces.length; i < len; i++) {
+          moves.push(build_move(board, from, to, flags, pieces[i]))
+        }
+      } else {
+        moves.push(build_move(board, from, to, flags))
+      }
+    }
+
+    var moves = []
+    var us = turn
+    var them = swap_color(us)
+    var second_rank = { b: RANK_7, w: RANK_2 }
+
+    var first_sq = SQUARES.a8
+    var last_sq = SQUARES.h1
+    var single_square = false
+
+    /* do we want legal moves? */
+    var legal =
+      typeof options !== 'undefined' && 'legal' in options
+        ? options.legal
+        : true
+
+    /* are we generating moves for a single square? */
+    if (typeof options !== 'undefined' && 'square' in options) {
+      if (options.square in SQUARES) {
+        first_sq = last_sq = SQUARES[options.square]
+        single_square = true
+      } else {
+        /* invalid square */
+        return []
+      }
+    }
+
+    for (var i = first_sq; i <= last_sq; i++) {
+      /* did we run off the end of the board */
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      var piece = board[i]
+      if (piece == null || piece.color !== us) {
+        continue
+      }
+
+      if (piece.type === PAWN) {
+        /* single square, non-capturing */
+        var square = i + PAWN_OFFSETS[us][0]
+        if (board[square] == null) {
+          add_move(board, moves, i, square, BITS.NORMAL)
+
+          /* double square */
+          var square = i + PAWN_OFFSETS[us][1]
+          if (second_rank[us] === rank(i) && board[square] == null) {
+            add_move(board, moves, i, square, BITS.BIG_PAWN)
+          }
+        }
+
+        /* pawn captures */
+        for (j = 2; j < 4; j++) {
+          var square = i + PAWN_OFFSETS[us][j]
+          if (square & 0x88) continue
+
+          if (board[square] != null && board[square].color === them) {
+            add_move(board, moves, i, square, BITS.CAPTURE)
+          } else if (square === ep_square) {
+            add_move(board, moves, i, ep_square, BITS.EP_CAPTURE)
+          }
+        }
+      } else {
+        for (var j = 0, len = PIECE_OFFSETS[piece.type].length; j < len; j++) {
+          var offset = PIECE_OFFSETS[piece.type][j]
+          var square = i
+
+          while (true) {
+            square += offset
+            if (square & 0x88) break
+
+            if (board[square] == null) {
+              add_move(board, moves, i, square, BITS.NORMAL)
+            } else {
+              if (board[square].color === us) break
+              add_move(board, moves, i, square, BITS.CAPTURE)
+              break
+            }
+
+            /* break, if knight or king */
+            if (piece.type === 'n' || piece.type === 'k') break
+          }
+        }
+      }
+    }
+
+    /* check for castling if: a) we're generating all moves, or b) we're doing
+     * single square move generation on the king's square
+     */
+    if (!single_square || last_sq === kings[us]) {
+      /* king-side castling */
+      if (castling[us] & BITS.KSIDE_CASTLE) {
+        var castling_from = kings[us]
+        var castling_to = castling_from + 2
+
+        if (
+          board[castling_from + 1] == null &&
+          board[castling_to] == null &&
+          !attacked(them, kings[us]) &&
+          !attacked(them, castling_from + 1) &&
+          !attacked(them, castling_to)
+        ) {
+          add_move(board, moves, kings[us], castling_to, BITS.KSIDE_CASTLE)
+        }
+      }
+
+      /* queen-side castling */
+      if (castling[us] & BITS.QSIDE_CASTLE) {
+        var castling_from = kings[us]
+        var castling_to = castling_from - 2
+
+        if (
+          board[castling_from - 1] == null &&
+          board[castling_from - 2] == null &&
+          board[castling_from - 3] == null &&
+          !attacked(them, kings[us]) &&
+          !attacked(them, castling_from - 1) &&
+          !attacked(them, castling_to)
+        ) {
+          add_move(board, moves, kings[us], castling_to, BITS.QSIDE_CASTLE)
+        }
+      }
+    }
+
+    /* return all pseudo-legal moves (this includes moves that allow the king
+     * to be captured)
+     */
+    if (!legal) {
+      return moves
+    }
+
+    /* filter out illegal moves */
+    var legal_moves = []
+    for (var i = 0, len = moves.length; i < len; i++) {
+      make_move(moves[i])
+      if (!king_attacked(us)) {
+        legal_moves.push(moves[i])
+      }
+      undo_move()
+    }
+
+    return legal_moves
+  }
+
+  /* convert a move from 0x88 coordinates to Standard Algebraic Notation
+   * (SAN)
+   *
+   * @param {boolean} sloppy Use the sloppy SAN generator to work around over
+   * disambiguation bugs in Fritz and Chessbase.  See below:
+   *
+   * r1bqkbnr/ppp2ppp/2n5/1B1pP3/4P3/8/PPPP2PP/RNBQK1NR b KQkq - 2 4
+   * 4. ... Nge7 is overly disambiguated because the knight on c6 is pinned
+   * 4. ... Ne7 is technically the valid SAN
+   */
+  function move_to_san(move, sloppy) {
+    var output = ''
+
+    if (move.flags & BITS.KSIDE_CASTLE) {
+      output = 'O-O'
+    } else if (move.flags & BITS.QSIDE_CASTLE) {
+      output = 'O-O-O'
+    } else {
+      var disambiguator = get_disambiguator(move, sloppy)
+
+      if (move.piece !== PAWN) {
+        output += move.piece.toUpperCase() + disambiguator
+      }
+
+      if (move.flags & (BITS.CAPTURE | BITS.EP_CAPTURE)) {
+        if (move.piece === PAWN) {
+          output += algebraic(move.from)[0]
+        }
+        output += 'x'
+      }
+
+      output += algebraic(move.to)
+
+      if (move.flags & BITS.PROMOTION) {
+        output += '=' + move.promotion.toUpperCase()
+      }
+    }
+
+    make_move(move)
+    if (in_check()) {
+      if (in_checkmate()) {
+        output += '#'
+      } else {
+        output += '+'
+      }
+    }
+    undo_move()
+
+    return output
+  }
+
+  // parses all of the decorators out of a SAN string
+  function stripped_san(move) {
+    return move.replace(/=/, '').replace(/[+#]?[?!]*$/, '')
+  }
+
+  function attacked(color, square) {
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      /* did we run off the end of the board */
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      /* if empty square or wrong color */
+      if (board[i] == null || board[i].color !== color) continue
+
+      var piece = board[i]
+      var difference = i - square
+      var index = difference + 119
+
+      if (ATTACKS[index] & (1 << SHIFTS[piece.type])) {
+        if (piece.type === PAWN) {
+          if (difference > 0) {
+            if (piece.color === WHITE) return true
+          } else {
+            if (piece.color === BLACK) return true
+          }
+          continue
+        }
+
+        /* if the piece is a knight or a king */
+        if (piece.type === 'n' || piece.type === 'k') return true
+
+        var offset = RAYS[index]
+        var j = i + offset
+
+        var blocked = false
+        while (j !== square) {
+          if (board[j] != null) {
+            blocked = true
+            break
+          }
+          j += offset
+        }
+
+        if (!blocked) return true
+      }
+    }
+
+    return false
+  }
+
+  function king_attacked(color) {
+    return attacked(swap_color(color), kings[color])
+  }
+
+  function in_check() {
+    return king_attacked(turn)
+  }
+
+  function in_checkmate() {
+    return in_check() && generate_moves().length === 0
+  }
+
+  function in_stalemate() {
+    return !in_check() && generate_moves().length === 0
+  }
+
+  function insufficient_material() {
+    var pieces = {}
+    var bishops = []
+    var num_pieces = 0
+    var sq_color = 0
+
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      sq_color = (sq_color + 1) % 2
+      if (i & 0x88) {
+        i += 7
+        continue
+      }
+
+      var piece = board[i]
+      if (piece) {
+        pieces[piece.type] = piece.type in pieces ? pieces[piece.type] + 1 : 1
+        if (piece.type === BISHOP) {
+          bishops.push(sq_color)
+        }
+        num_pieces++
+      }
+    }
+
+    /* k vs. k */
+    if (num_pieces === 2) {
+      return true
+    } else if (
+      /* k vs. kn .... or .... k vs. kb */
+      num_pieces === 3 &&
+      (pieces[BISHOP] === 1 || pieces[KNIGHT] === 1)
+    ) {
+      return true
+    } else if (num_pieces === pieces[BISHOP] + 2) {
+      /* kb vs. kb where any number of bishops are all on the same color */
+      var sum = 0
+      var len = bishops.length
+      for (var i = 0; i < len; i++) {
+        sum += bishops[i]
+      }
+      if (sum === 0 || sum === len) {
+        return true
+      }
+    }
+
+    return false
+  }
+
+  function in_threefold_repetition() {
+    /* TODO: while this function is fine for casual use, a better
+     * implementation would use a Zobrist key (instead of FEN). the
+     * Zobrist key would be maintained in the make_move/undo_move functions,
+     * avoiding the costly that we do below.
+     */
+    var moves = []
+    var positions = {}
+    var repetition = false
+
+    while (true) {
+      var move = undo_move()
+      if (!move) break
+      moves.push(move)
+    }
+
+    while (true) {
+      /* remove the last two fields in the FEN string, they're not needed
+       * when checking for draw by rep */
+      var fen = generate_fen()
+        .split(' ')
+        .slice(0, 4)
+        .join(' ')
+
+      /* has the position occurred three or move times */
+      positions[fen] = fen in positions ? positions[fen] + 1 : 1
+      if (positions[fen] >= 3) {
+        repetition = true
+      }
+
+      if (!moves.length) {
+        break
+      }
+      make_move(moves.pop())
+    }
+
+    return repetition
+  }
+
+  function push(move) {
+    history.push({
+      move: move,
+      kings: { b: kings.b, w: kings.w },
+      turn: turn,
+      castling: { b: castling.b, w: castling.w },
+      ep_square: ep_square,
+      half_moves: half_moves,
+      move_number: move_number
+    })
+  }
+
+  function make_move(move) {
+    var us = turn
+    var them = swap_color(us)
+    push(move)
+
+    board[move.to] = board[move.from]
+    board[move.from] = null
+
+    /* if ep capture, remove the captured pawn */
+    if (move.flags & BITS.EP_CAPTURE) {
+      if (turn === BLACK) {
+        board[move.to - 16] = null
+      } else {
+        board[move.to + 16] = null
+      }
+    }
+
+    /* if pawn promotion, replace with new piece */
+    if (move.flags & BITS.PROMOTION) {
+      board[move.to] = { type: move.promotion, color: us }
+    }
+
+    /* if we moved the king */
+    if (board[move.to].type === KING) {
+      kings[board[move.to].color] = move.to
+
+      /* if we castled, move the rook next to the king */
+      if (move.flags & BITS.KSIDE_CASTLE) {
+        var castling_to = move.to - 1
+        var castling_from = move.to + 1
+        board[castling_to] = board[castling_from]
+        board[castling_from] = null
+      } else if (move.flags & BITS.QSIDE_CASTLE) {
+        var castling_to = move.to + 1
+        var castling_from = move.to - 2
+        board[castling_to] = board[castling_from]
+        board[castling_from] = null
+      }
+
+      /* turn off castling */
+      castling[us] = ''
+    }
+
+    /* turn off castling if we move a rook */
+    if (castling[us]) {
+      for (var i = 0, len = ROOKS[us].length; i < len; i++) {
+        if (
+          move.from === ROOKS[us][i].square &&
+          castling[us] & ROOKS[us][i].flag
+        ) {
+          castling[us] ^= ROOKS[us][i].flag
+          break
+        }
+      }
+    }
+
+    /* turn off castling if we capture a rook */
+    if (castling[them]) {
+      for (var i = 0, len = ROOKS[them].length; i < len; i++) {
+        if (
+          move.to === ROOKS[them][i].square &&
+          castling[them] & ROOKS[them][i].flag
+        ) {
+          castling[them] ^= ROOKS[them][i].flag
+          break
+        }
+      }
+    }
+
+    /* if big pawn move, update the en passant square */
+    if (move.flags & BITS.BIG_PAWN) {
+      if (turn === 'b') {
+        ep_square = move.to - 16
+      } else {
+        ep_square = move.to + 16
+      }
+    } else {
+      ep_square = EMPTY
+    }
+
+    /* reset the 50 move counter if a pawn is moved or a piece is captured */
+    if (move.piece === PAWN) {
+      half_moves = 0
+    } else if (move.flags & (BITS.CAPTURE | BITS.EP_CAPTURE)) {
+      half_moves = 0
+    } else {
+      half_moves++
+    }
+
+    if (turn === BLACK) {
+      move_number++
+    }
+    turn = swap_color(turn)
+  }
+
+  function undo_move() {
+    var old = history.pop()
+    if (old == null) {
+      return null
+    }
+
+    var move = old.move
+    kings = old.kings
+    turn = old.turn
+    castling = old.castling
+    ep_square = old.ep_square
+    half_moves = old.half_moves
+    move_number = old.move_number
+
+    var us = turn
+    var them = swap_color(turn)
+
+    board[move.from] = board[move.to]
+    board[move.from].type = move.piece // to undo any promotions
+    board[move.to] = null
+
+    if (move.flags & BITS.CAPTURE) {
+      board[move.to] = { type: move.captured, color: them }
+    } else if (move.flags & BITS.EP_CAPTURE) {
+      var index
+      if (us === BLACK) {
+        index = move.to - 16
+      } else {
+        index = move.to + 16
+      }
+      board[index] = { type: PAWN, color: them }
+    }
+
+    if (move.flags & (BITS.KSIDE_CASTLE | BITS.QSIDE_CASTLE)) {
+      var castling_to, castling_from
+      if (move.flags & BITS.KSIDE_CASTLE) {
+        castling_to = move.to + 1
+        castling_from = move.to - 1
+      } else if (move.flags & BITS.QSIDE_CASTLE) {
+        castling_to = move.to - 2
+        castling_from = move.to + 1
+      }
+
+      board[castling_to] = board[castling_from]
+      board[castling_from] = null
+    }
+
+    return move
+  }
+
+  /* this function is used to uniquely identify ambiguous moves */
+  function get_disambiguator(move, sloppy) {
+    var moves = generate_moves({ legal: !sloppy })
+
+    var from = move.from
+    var to = move.to
+    var piece = move.piece
+
+    var ambiguities = 0
+    var same_rank = 0
+    var same_file = 0
+
+    for (var i = 0, len = moves.length; i < len; i++) {
+      var ambig_from = moves[i].from
+      var ambig_to = moves[i].to
+      var ambig_piece = moves[i].piece
+
+      /* if a move of the same piece type ends on the same to square, we'll
+       * need to add a disambiguator to the algebraic notation
+       */
+      if (piece === ambig_piece && from !== ambig_from && to === ambig_to) {
+        ambiguities++
+
+        if (rank(from) === rank(ambig_from)) {
+          same_rank++
+        }
+
+        if (file(from) === file(ambig_from)) {
+          same_file++
+        }
+      }
+    }
+
+    if (ambiguities > 0) {
+      /* if there exists a similar moving piece on the same rank and file as
+       * the move in question, use the square as the disambiguator
+       */
+      if (same_rank > 0 && same_file > 0) {
+        return algebraic(from)
+      } else if (same_file > 0) {
+        /* if the moving piece rests on the same file, use the rank symbol as the
+         * disambiguator
+         */
+        return algebraic(from).charAt(1)
+      } else {
+        /* else use the file symbol */
+        return algebraic(from).charAt(0)
+      }
+    }
+
+    return ''
+  }
+
+  function ascii() {
+    var s = '   +------------------------+\n'
+    for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+      /* display the rank */
+      if (file(i) === 0) {
+        s += ' ' + '87654321'[rank(i)] + ' |'
+      }
+
+      /* empty piece */
+      if (board[i] == null) {
+        s += ' . '
+      } else {
+        var piece = board[i].type
+        var color = board[i].color
+        var symbol = color === WHITE ? piece.toUpperCase() : piece.toLowerCase()
+        s += ' ' + symbol + ' '
+      }
+
+      if ((i + 1) & 0x88) {
+        s += '|\n'
+        i += 8
+      }
+    }
+    s += '   +------------------------+\n'
+    s += '     a  b  c  d  e  f  g  h\n'
+
+    return s
+  }
+
+  // convert a move from Standard Algebraic Notation (SAN) to 0x88 coordinates
+  function move_from_san(move, sloppy) {
+    // strip off any move decorations: e.g Nf3+?!
+    var clean_move = stripped_san(move)
+
+    // if we're using the sloppy parser run a regex to grab piece, to, and from
+    // this should parse invalid SAN like: Pe2-e4, Rc1c4, Qf3xf7
+    if (sloppy) {
+      var matches = clean_move.match(
+        /([pnbrqkPNBRQK])?([a-h][1-8])x?-?([a-h][1-8])([qrbnQRBN])?/
+      )
+      if (matches) {
+        var piece = matches[1]
+        var from = matches[2]
+        var to = matches[3]
+        var promotion = matches[4]
+      }
+    }
+
+    var moves = generate_moves()
+    for (var i = 0, len = moves.length; i < len; i++) {
+      // try the strict parser first, then the sloppy parser if requested
+      // by the user
+      if (
+        clean_move === stripped_san(move_to_san(moves[i])) ||
+        (sloppy && clean_move === stripped_san(move_to_san(moves[i], true)))
+      ) {
+        return moves[i]
+      } else {
+        if (
+          matches &&
+          (!piece || piece.toLowerCase() == moves[i].piece) &&
+          SQUARES[from] == moves[i].from &&
+          SQUARES[to] == moves[i].to &&
+          (!promotion || promotion.toLowerCase() == moves[i].promotion)
+        ) {
+          return moves[i]
+        }
+      }
+    }
+
+    return null
+  }
+
+  /*****************************************************************************
+   * UTILITY FUNCTIONS
+   ****************************************************************************/
+  function rank(i) {
+    return i >> 4
+  }
+
+  function file(i) {
+    return i & 15
+  }
+
+  function algebraic(i) {
+    var f = file(i),
+      r = rank(i)
+    return 'abcdefgh'.substring(f, f + 1) + '87654321'.substring(r, r + 1)
+  }
+
+  function swap_color(c) {
+    return c === WHITE ? BLACK : WHITE
+  }
+
+  function is_digit(c) {
+    return '0123456789'.indexOf(c) !== -1
+  }
+
+  /* pretty = external move object */
+  function make_pretty(ugly_move) {
+    var move = clone(ugly_move)
+    move.san = move_to_san(move, false)
+    move.to = algebraic(move.to)
+    move.from = algebraic(move.from)
+
+    var flags = ''
+
+    for (var flag in BITS) {
+      if (BITS[flag] & move.flags) {
+        flags += FLAGS[flag]
+      }
+    }
+    move.flags = flags
+
+    return move
+  }
+
+  function clone(obj) {
+    var dupe = obj instanceof Array ? [] : {}
+
+    for (var property in obj) {
+      if (typeof property === 'object') {
+        dupe[property] = clone(obj[property])
+      } else {
+        dupe[property] = obj[property]
+      }
+    }
+
+    return dupe
+  }
+
+  function trim(str) {
+    return str.replace(/^\s+|\s+$/g, '')
+  }
+
+  /*****************************************************************************
+   * DEBUGGING UTILITIES
+   ****************************************************************************/
+  function perft(depth) {
+    var moves = generate_moves({ legal: false })
+    var nodes = 0
+    var color = turn
+
+    for (var i = 0, len = moves.length; i < len; i++) {
+      make_move(moves[i])
+      if (!king_attacked(color)) {
+        if (depth - 1 > 0) {
+          var child_nodes = perft(depth - 1)
+          nodes += child_nodes
+        } else {
+          nodes++
+        }
+      }
+      undo_move()
+    }
+
+    return nodes
+  }
+
+  return {
+    /***************************************************************************
+     * PUBLIC CONSTANTS (is there a better way to do this?)
+     **************************************************************************/
+    WHITE: WHITE,
+    BLACK: BLACK,
+    PAWN: PAWN,
+    KNIGHT: KNIGHT,
+    BISHOP: BISHOP,
+    ROOK: ROOK,
+    QUEEN: QUEEN,
+    KING: KING,
+    SQUARES: (function() {
+      /* from the ECMA-262 spec (section 12.6.4):
+       * "The mechanics of enumerating the properties ... is
+       * implementation dependent"
+       * so: for (var sq in SQUARES) { keys.push(sq); } might not be
+       * ordered correctly
+       */
+      var keys = []
+      for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+        if (i & 0x88) {
+          i += 7
+          continue
+        }
+        keys.push(algebraic(i))
+      }
+      return keys
+    })(),
+    FLAGS: FLAGS,
+
+    /***************************************************************************
+     * PUBLIC API
+     **************************************************************************/
+    load: function(fen) {
+      return load(fen)
+    },
+
+    reset: function() {
+      return reset()
+    },
+
+    moves: function(options) {
+      /* The internal representation of a chess move is in 0x88 format, and
+       * not meant to be human-readable.  The code below converts the 0x88
+       * square coordinates to algebraic coordinates.  It also prunes an
+       * unnecessary move keys resulting from a verbose call.
+       */
+
+      var ugly_moves = generate_moves(options)
+      var moves = []
+
+      for (var i = 0, len = ugly_moves.length; i < len; i++) {
+        /* does the user want a full move object (most likely not), or just
+         * SAN
+         */
+        if (
+          typeof options !== 'undefined' &&
+          'verbose' in options &&
+          options.verbose
+        ) {
+          moves.push(make_pretty(ugly_moves[i]))
+        } else {
+          moves.push(move_to_san(ugly_moves[i], false))
+        }
+      }
+
+      return moves
+    },
+
+    in_check: function() {
+      return in_check()
+    },
+
+    in_checkmate: function() {
+      return in_checkmate()
+    },
+
+    in_stalemate: function() {
+      return in_stalemate()
+    },
+
+    in_draw: function() {
+      return (
+        half_moves >= 100 ||
+        in_stalemate() ||
+        insufficient_material() ||
+        in_threefold_repetition()
+      )
+    },
+
+    insufficient_material: function() {
+      return insufficient_material()
+    },
+
+    in_threefold_repetition: function() {
+      return in_threefold_repetition()
+    },
+
+    game_over: function() {
+      return (
+        half_moves >= 100 ||
+        in_checkmate() ||
+        in_stalemate() ||
+        insufficient_material() ||
+        in_threefold_repetition()
+      )
+    },
+
+    validate_fen: function(fen) {
+      return validate_fen(fen)
+    },
+
+    fen: function() {
+      return generate_fen()
+    },
+
+    board: function() {
+      var output = [],
+        row = []
+
+      for (var i = SQUARES.a8; i <= SQUARES.h1; i++) {
+        if (board[i] == null) {
+          row.push(null)
+        } else {
+          row.push({ type: board[i].type, color: board[i].color })
+        }
+        if ((i + 1) & 0x88) {
+          output.push(row)
+          row = []
+          i += 8
+        }
+      }
+
+      return output
+    },
+
+    pgn: function(options) {
+      /* using the specification from http://www.chessclub.com/help/PGN-spec
+       * example for html usage: .pgn({ max_width: 72, newline_char: "<br />" })
+       */
+      var newline =
+        typeof options === 'object' && typeof options.newline_char === 'string'
+          ? options.newline_char
+          : '\n'
+      var max_width =
+        typeof options === 'object' && typeof options.max_width === 'number'
+          ? options.max_width
+          : 0
+      var result = []
+      var header_exists = false
+
+      /* add the PGN header headerrmation */
+      for (var i in header) {
+        /* TODO: order of enumerated properties in header object is not
+         * guaranteed, see ECMA-262 spec (section 12.6.4)
+         */
+        result.push('[' + i + ' "' + header[i] + '"]' + newline)
+        header_exists = true
+      }
+
+      if (header_exists && history.length) {
+        result.push(newline)
+      }
+
+      /* pop all of history onto reversed_history */
+      var reversed_history = []
+      while (history.length > 0) {
+        reversed_history.push(undo_move())
+      }
+
+      var moves = []
+      var move_string = ''
+
+      /* build the list of moves.  a move_string looks like: "3. e3 e6" */
+      while (reversed_history.length > 0) {
+        var move = reversed_history.pop()
+
+        /* if the position started with black to move, start PGN with 1. ... */
+        if (!history.length && move.color === 'b') {
+          move_string = move_number + '. ...'
+        } else if (move.color === 'w') {
+          /* store the previous generated move_string if we have one */
+          if (move_string.length) {
+            moves.push(move_string)
+          }
+          move_string = move_number + '.'
+        }
+
+        move_string = move_string + ' ' + move_to_san(move, false)
+        make_move(move)
+      }
+
+      /* are there any other leftover moves? */
+      if (move_string.length) {
+        moves.push(move_string)
+      }
+
+      /* is there a result? */
+      if (typeof header.Result !== 'undefined') {
+        moves.push(header.Result)
+      }
+
+      /* history should be back to what is was before we started generating PGN,
+       * so join together moves
+       */
+      if (max_width === 0) {
+        return result.join('') + moves.join(' ')
+      }
+
+      /* wrap the PGN output at max_width */
+      var current_width = 0
+      for (var i = 0; i < moves.length; i++) {
+        /* if the current move will push past max_width */
+        if (current_width + moves[i].length > max_width && i !== 0) {
+          /* don't end the line with whitespace */
+          if (result[result.length - 1] === ' ') {
+            result.pop()
+          }
+
+          result.push(newline)
+          current_width = 0
+        } else if (i !== 0) {
+          result.push(' ')
+          current_width++
+        }
+        result.push(moves[i])
+        current_width += moves[i].length
+      }
+
+      return result.join('')
+    },
+
+    load_pgn: function(pgn, options) {
+      // allow the user to specify the sloppy move parser to work around over
+      // disambiguation bugs in Fritz and Chessbase
+      var sloppy =
+        typeof options !== 'undefined' && 'sloppy' in options
+          ? options.sloppy
+          : false
+
+      function mask(str) {
+        return str.replace(/\\/g, '\\')
+      }
+
+      function has_keys(object) {
+        for (var key in object) {
+          return true
+        }
+        return false
+      }
+
+      function parse_pgn_header(header, options) {
+        var newline_char =
+          typeof options === 'object' &&
+          typeof options.newline_char === 'string'
+            ? options.newline_char
+            : '\r?\n'
+        var header_obj = {}
+        var headers = header.split(new RegExp(mask(newline_char)))
+        var key = ''
+        var value = ''
+
+        for (var i = 0; i < headers.length; i++) {
+          key = headers[i].replace(/^\[([A-Z][A-Za-z]*)\s.*\]$/, '$1')
+          value = headers[i].replace(/^\[[A-Za-z]+\s"(.*)"\]$/, '$1')
+          if (trim(key).length > 0) {
+            header_obj[key] = value
+          }
+        }
+
+        return header_obj
+      }
+
+      var newline_char =
+        typeof options === 'object' && typeof options.newline_char === 'string'
+          ? options.newline_char
+          : '\r?\n'
+
+      // RegExp to split header. Takes advantage of the fact that header and movetext
+      // will always have a blank line between them (ie, two newline_char's).
+      // With default newline_char, will equal: /^(\[((?:\r?\n)|.)*\])(?:\r?\n){2}/
+      var header_regex = new RegExp(
+        '^(\\[((?:' +
+          mask(newline_char) +
+          ')|.)*\\])' +
+          '(?:' +
+          mask(newline_char) +
+          '){2}'
+      )
+
+      // If no header given, begin with moves.
+      var header_string = header_regex.test(pgn)
+        ? header_regex.exec(pgn)[1]
+        : ''
+
+      // Put the board in the starting position
+      reset()
+
+      /* parse PGN header */
+      var headers = parse_pgn_header(header_string, options)
+      for (var key in headers) {
+        set_header([key, headers[key]])
+      }
+
+      /* load the starting position indicated by [Setup '1'] and
+       * [FEN position] */
+      if (headers['SetUp'] === '1') {
+        if (!('FEN' in headers && load(headers['FEN'], true))) {
+          // second argument to load: don't clear the headers
+          return false
+        }
+      }
+
+      /* delete header to get the moves */
+      var ms = pgn
+        .replace(header_string, '')
+        .replace(new RegExp(mask(newline_char), 'g'), ' ')
+
+      /* delete comments */
+      ms = ms.replace(/(\{[^}]+\})+?/g, '')
+
+      /* delete recursive annotation variations */
+      var rav_regex = /(\([^\(\)]+\))+?/g
+      while (rav_regex.test(ms)) {
+        ms = ms.replace(rav_regex, '')
+      }
+
+      /* delete move numbers */
+      ms = ms.replace(/\d+\.(\.\.)?/g, '')
+
+      /* delete ... indicating black to move */
+      ms = ms.replace(/\.\.\./g, '')
+
+      /* delete numeric annotation glyphs */
+      ms = ms.replace(/\$\d+/g, '')
+
+      /* trim and get array of moves */
+      var moves = trim(ms).split(new RegExp(/\s+/))
+
+      /* delete empty entries */
+      moves = moves
+        .join(',')
+        .replace(/,,+/g, ',')
+        .split(',')
+      var move = ''
+
+      for (var half_move = 0; half_move < moves.length - 1; half_move++) {
+        move = move_from_san(moves[half_move], sloppy)
+
+        /* move not possible! (don't clear the board to examine to show the
+         * latest valid position)
+         */
+        if (move == null) {
+          return false
+        } else {
+          make_move(move)
+        }
+      }
+
+      /* examine last move */
+      move = moves[moves.length - 1]
+      if (POSSIBLE_RESULTS.indexOf(move) > -1) {
+        if (has_keys(header) && typeof header.Result === 'undefined') {
+          set_header(['Result', move])
+        }
+      } else {
+        move = move_from_san(move, sloppy)
+        if (move == null) {
+          return false
+        } else {
+          make_move(move)
+        }
+      }
+      return true
+    },
+
+    header: function() {
+      return set_header(arguments)
+    },
+
+    ascii: function() {
+      return ascii()
+    },
+
+    turn: function() {
+      return turn
+    },
+
+    move: function(move, options) {
+      /* The move function can be called with in the following parameters:
+       *
+       * .move('Nxb7')      <- where 'move' is a case-sensitive SAN string
+       *
+       * .move({ from: 'h7', <- where the 'move' is a move object (additional
+       *         to :'h8',      fields are ignored)
+       *         promotion: 'q',
+       *      })
+       */
+
+      // allow the user to specify the sloppy move parser to work around over
+      // disambiguation bugs in Fritz and Chessbase
+      var sloppy =
+        typeof options !== 'undefined' && 'sloppy' in options
+          ? options.sloppy
+          : false
+
+      var move_obj = null
+
+      if (typeof move === 'string') {
+        move_obj = move_from_san(move, sloppy)
+      } else if (typeof move === 'object') {
+        var moves = generate_moves()
+
+        /* convert the pretty move object to an ugly move object */
+        for (var i = 0, len = moves.length; i < len; i++) {
+          if (
+            move.from === algebraic(moves[i].from) &&
+            move.to === algebraic(moves[i].to) &&
+            (!('promotion' in moves[i]) ||
+              move.promotion === moves[i].promotion)
+          ) {
+            move_obj = moves[i]
+            break
+          }
+        }
+      }
+
+      /* failed to find move */
+      if (!move_obj) {
+        return null
+      }
+
+      /* need to make a copy of move because we can't generate SAN after the
+       * move is made
+       */
+      var pretty_move = make_pretty(move_obj)
+
+      make_move(move_obj)
+
+      return pretty_move
+    },
+
+    undo: function() {
+      var move = undo_move()
+      return move ? make_pretty(move) : null
+    },
+
+    clear: function() {
+      return clear()
+    },
+
+    put: function(piece, square) {
+      return put(piece, square)
+    },
+
+    get: function(square) {
+      return get(square)
+    },
+
+    remove: function(square) {
+      return remove(square)
+    },
+
+    perft: function(depth) {
+      return perft(depth)
+    },
+
+    square_color: function(square) {
+      if (square in SQUARES) {
+        var sq_0x88 = SQUARES[square]
+        return (rank(sq_0x88) + file(sq_0x88)) % 2 === 0 ? 'light' : 'dark'
+      }
+
+      return null
+    },
+
+    history: function(options) {
+      var reversed_history = []
+      var move_history = []
+      var verbose =
+        typeof options !== 'undefined' &&
+        'verbose' in options &&
+        options.verbose
+
+      while (history.length > 0) {
+        reversed_history.push(undo_move())
+      }
+
+      while (reversed_history.length > 0) {
+        var move = reversed_history.pop()
+        if (verbose) {
+          move_history.push(make_pretty(move))
+        } else {
+          move_history.push(move_to_san(move))
+        }
+        make_move(move)
+      }
+
+      return move_history
+    }
+  }
+}
+
+/* export Chess object if using node or any other CommonJS compatible
+ * environment */
+if (typeof exports !== 'undefined') exports.Chess = Chess
+/* export Chess object for any RequireJS compatible environment */
+if (typeof define !== 'undefined')
+  define(function() {
+    return Chess
+  })
+</script>
+<script>const PIECES={"wk": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 viewBox=%220 0 45 45%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cpath stroke-linejoin=%22miter%22 d=%22M22.5 11.63V6M20 8h5%22/%3E%3Cpath fill=%22%23fff%22 stroke-linecap=%22butt%22 stroke-linejoin=%22miter%22 d=%22M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5%22/%3E%3Cpath fill=%22%23fff%22 d=%22M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10z%22/%3E%3Cpath d=%22M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0%22/%3E%3C/g%3E%3C/svg%3E", "wq": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cg fill=%22%23fff%22 fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cpath d=%22M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0m16.5-4.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0%22/%3E%3Cpath stroke-linecap=%22butt%22 d=%22M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14z%22/%3E%3Cpath stroke-linecap=%22butt%22 d=%22M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z%22/%3E%3Cpath fill=%22none%22 d=%22M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0%22/%3E%3C/g%3E%3C/svg%3E", "wr": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cg fill=%22%23fff%22 fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cpath stroke-linecap=%22butt%22 d=%22M9 39h27v-3H9zm3-3v-4h21v4zm-1-22V9h4v2h5V9h5v2h5V9h4v5%22/%3E%3Cpath d=%22m34 14-3 3H14l-3-3%22/%3E%3Cpath stroke-linecap=%22butt%22 stroke-linejoin=%22miter%22 d=%22M31 17v12.5H14V17%22/%3E%3Cpath d=%22m31 29.5 1.5 2.5h-20l1.5-2.5%22/%3E%3Cpath fill=%22none%22 stroke-linejoin=%22miter%22 d=%22M11 14h23%22/%3E%3C/g%3E%3C/svg%3E", "wb": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cg fill=%22%23fff%22 stroke-linecap=%22butt%22%3E%3Cpath d=%22M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.35.49-2.32.47-3-.5 1.35-1.94 3-2 3-2z%22/%3E%3Cpath d=%22M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z%22/%3E%3Cpath d=%22M25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z%22/%3E%3C/g%3E%3Cpath stroke-linejoin=%22miter%22 d=%22M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5%22/%3E%3C/g%3E%3C/svg%3E", "wn": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cpath fill=%22%23fff%22 d=%22M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21%22/%3E%3Cpath fill=%22%23fff%22 d=%22M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3%22/%3E%3Cpath fill=%22%23000%22 d=%22M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0m5.433-9.75a.5 1.5 30 1 1-.866-.5.5 1.5 30 1 1 .866.5%22/%3E%3C/g%3E%3C/svg%3E", "wp": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cpath fill=%22%23fff%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-width=%221.5%22 d=%22M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z%22/%3E%3C/svg%3E", "bk": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 viewBox=%220 0 45 45%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cpath stroke-linejoin=%22miter%22 d=%22M22.5 11.6V6%22/%3E%3Cpath fill=%22%23000%22 stroke-linecap=%22butt%22 stroke-linejoin=%22miter%22 d=%22M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5%22/%3E%3Cpath fill=%22%23000%22 d=%22M11.5 37a22.3 22.3 0 0 0 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10z%22/%3E%3Cpath stroke-linejoin=%22miter%22 d=%22M20 8h5%22/%3E%3Cpath stroke=%22%23ececec%22 d=%22M32 29.5s8.5-4 6-9.7C34.1 14 25 18 22.5 24.6v2.1-2.1C20 18 9.9 14 7 19.9c-2.5 5.6 4.8 9 4.8 9%22/%3E%3Cpath stroke=%22%23ececec%22 d=%22M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0%22/%3E%3C/g%3E%3C/svg%3E", "bq": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cg fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cg stroke=%22none%22%3E%3Ccircle cx=%226%22 cy=%2212%22 r=%222.75%22/%3E%3Ccircle cx=%2214%22 cy=%229%22 r=%222.75%22/%3E%3Ccircle cx=%2222.5%22 cy=%228%22 r=%222.75%22/%3E%3Ccircle cx=%2231%22 cy=%229%22 r=%222.75%22/%3E%3Ccircle cx=%2239%22 cy=%2212%22 r=%222.75%22/%3E%3C/g%3E%3Cpath stroke-linecap=%22butt%22 d=%22M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5z%22/%3E%3Cpath stroke-linecap=%22butt%22 d=%22M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z%22/%3E%3Cpath fill=%22none%22 stroke-linecap=%22butt%22 d=%22M11 38.5a35 35 1 0 0 23 0%22/%3E%3Cpath fill=%22none%22 stroke=%22%23ececec%22 d=%22M11 29a35 35 1 0 1 23 0m-21.5 2.5h20m-21 3a35 35 1 0 0 22 0m-23 3a35 35 1 0 0 24 0%22/%3E%3C/g%3E%3C/svg%3E", "br": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cg fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cpath stroke-linecap=%22butt%22 d=%22M9 39h27v-3H9zm3.5-7 1.5-2.5h17l1.5 2.5zm-.5 4v-4h21v4z%22/%3E%3Cpath stroke-linecap=%22butt%22 stroke-linejoin=%22miter%22 d=%22M14 29.5v-13h17v13z%22/%3E%3Cpath stroke-linecap=%22butt%22 d=%22M14 16.5 11 14h23l-3 2.5zM11 14V9h4v2h5V9h5v2h5V9h4v5z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23ececec%22 stroke-linejoin=%22miter%22 stroke-width=%221%22 d=%22M12 35.5h21m-20-4h19m-18-2h17m-17-13h17M11 14h23%22/%3E%3C/g%3E%3C/svg%3E", "bb": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cg fill=%22%23000%22 stroke-linecap=%22butt%22%3E%3Cpath d=%22M9 36c3.4-1 10.1.4 13.5-2 3.4 2.4 10.1 1 13.5 2 0 0 1.6.5 3 2-.7 1-1.6 1-3 .5-3.4-1-10.1.5-13.5-1-3.4 1.5-10.1 0-13.5 1-1.4.5-2.3.5-3-.5 1.4-2 3-2 3-2z%22/%3E%3Cpath d=%22M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z%22/%3E%3Cpath d=%22M25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z%22/%3E%3C/g%3E%3Cpath stroke=%22%23ececec%22 stroke-linejoin=%22miter%22 d=%22M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5%22/%3E%3C/g%3E%3C/svg%3E", "bn": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22 stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.5%22%3E%3Cpath fill=%22%23000%22 d=%22M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21%22/%3E%3Cpath fill=%22%23000%22 d=%22M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.04-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-1-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-2 2.5-3c1 0 1 3 1 3%22/%3E%3Cpath fill=%22%23ececec%22 stroke=%22%23ececec%22 d=%22M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0m5.43-9.75a.5 1.5 30 1 1-.86-.5.5 1.5 30 1 1 .86.5%22/%3E%3Cpath fill=%22%23ececec%22 stroke=%22none%22 d=%22m24.55 10.4-.45 1.45.5.15c3.15 1 5.65 2.49 7.9 6.75S35.75 29.06 35.25 39l-.05.5h2.25l.05-.5c.5-10.06-.88-16.85-3.25-21.34s-5.79-6.64-9.19-7.16z%22/%3E%3C/g%3E%3C/svg%3E", "bp": "data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 style=%22color-scheme:light only%22 width=%2245%22 height=%2245%22 viewBox=%220 0 45 45%22%3E%3Cpath stroke=%22%23000%22 stroke-linecap=%22round%22 stroke-width=%221.5%22 d=%22M22.5 9a4 4 0 0 0-3.22 6.38 6.48 6.48 0 0 0-.87 10.65c-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47a6.46 6.46 0 0 0-.87-10.65A4.01 4.01 0 0 0 22.5 9z%22/%3E%3C/svg%3E"};
+</script>
+<script>
+(function(){
+var USER='thequalifireguy',START=1254,TZ='Europe/Brussels',API='https://api.chess.com/pub/player/'+USER;
+// chess.com bullet percentile by rating: 70 chess.com stats pages read 21-22 Dec 2026 (incl. thequalifireguy 1618 = 98.1), stale points that broke the order dropped
+var PCT=[[931,85.9],[1251,93.9],[1292,94.6],[1314,94.9],[1324,95.1],[1326,95.1],[1344,95.3],[1353,95.5],[1401,96],[1447,96.6],[1463,96.7],[1478,96.9],[1482,96.9],[1496,97],[1497,97],[1499,97],[1500,97],[1504,97.1],[1509,97.2],[1520,97.3],[1535,97.4],[1544,97.5],[1545,97.5],[1547,97.5],[1560,97.6],[1561,97.6],[1568,97.7],[1570,97.7],[1576,97.7],[1592,97.8],[1604,97.9],[1605,97.9],[1609,98],[1613,98],[1618,98.1],[1628,98.1],[1629,98.1],[1631,98.1],[1632,98.1],[1639,98.2],[1642,98.2],[1650,98.3],[1651,98.3],[1664,98.3],[1673,98.4],[1686,98.5],[1701,98.5],[1703,98.6],[1726,98.7],[1732,98.7],[1752,98.8],[1754,98.8],[1767,98.9],[1771,98.9],[1800,99],[1815,99.1],[1835,99.1],[1839,99.1],[1842,99.2],[1855,99.2],[1887,99.3],[1915,99.4],[1952,99.5],[1953,99.5],[2016,99.6],[2091,99.7],[2156,99.7],[2270,99.8],[2424,99.9],[2526,99.9]];
+function pct(r){if(r<=PCT[0][0])return PCT[0][1];for(var i=1;i<PCT.length;i++){if(r<=PCT[i][0]){var a=PCT[i-1],b=PCT[i];return a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0]);}}return PCT[PCT.length-1][1];}
+function ratingAt(p){for(var i=1;i<PCT.length;i++){if(p<=PCT[i][1]){var a=PCT[i-1],b=PCT[i];return Math.round(a[0]+(b[0]-a[0])*(p-a[1])/(b[1]-a[1]));}}return PCT[PCT.length-1][0];}
+var GOAL=ratingAt(99.0);
+function $(i){return document.getElementById(i);}
+function ord(p){return p.toFixed(1);}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function sq(s,flip){var f='abcdefgh'.indexOf(s[0]),r=+s[1]-1;if(flip){f=7-f;r=7-r;}return [f*60+30,(7-r)*60+30];}
+function board(fen,opt){opt=opt||{};var flip=!!opt.flip,s=el('svg',{viewBox:'0 0 480 480',width:'100%',style:'display:block'});
+  for(var i=0;i<64;i++){var f=i%8,rk=i>>3;el('rect',{x:f*60,y:rk*60,width:60,height:60,fill:(f+rk)%2?'#739552':'#ebecd0'},s);}
+  (opt.hl||[]).forEach(function(q){var p=sq(q,flip);el('rect',{x:p[0]-30,y:p[1]-30,width:60,height:60,fill:'#f7e463','fill-opacity':.5},s);});
+  fen.split(' ')[0].split('/').forEach(function(row,ri){var fi=0;row.split('').forEach(function(c){if(/\d/.test(c)){fi+=+c;return;}var col=c===c.toUpperCase()?'w':'b',t=c.toLowerCase(),p=sq('abcdefgh'[fi]+(8-ri),flip);el('image',{href:PIECES[col+t],x:p[0]-30,y:p[1]-30,width:60,height:60},s);fi++;});});
+  (opt.arrows||[]).forEach(function(a){arrow(s,a[0],a[1],a[2]==='r'?'#e5534b':a[2]==='y'?'#f2c14e':'#81b64c',flip);});
+  return s;}
+function arrow(s,a,b,col,flip){var p=sq(a,flip),q=sq(b,flip),dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,e=[q[0]-ux*16,q[1]-uy*16];
+  el('line',{x1:p[0]+ux*8,y1:p[1]+uy*8,x2:e[0]-ux*8,y2:e[1]-uy*8,stroke:col,'stroke-width':11,'stroke-linecap':'round',opacity:.85},s);
+  el('polygon',{points:[e[0]+ux*14,e[1]+uy*14,e[0]-uy*14-ux*6,e[1]+ux*14-uy*6,e[0]+uy*14-ux*6,e[1]-ux*14-uy*6].join(','),fill:col,opacity:.85},s);}
+function fenAfter(moves){var c=new Chess();moves.split(' ').forEach(function(m){if(m&&!c.move(m))console.warn('bad move',m);});return c.fen();}
+function put(id,fen,opt){var n=$(id);n.innerHTML='';n.appendChild(board(fen,opt));}
+(function(){var w=Math.min(250,window.innerWidth-120);['m3','m4'].forEach(function(id){$(id).style.width=w+'px';});
+  put('m3',fenAfter('c3 d5 d4 e6 Bf4 Bd6'),{arrows:[['d6','f4','r'],['f4','g3']],hl:['d6']});
+  put('m4',fenAfter('e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2'),{flip:true,arrows:[['c6','c5','y']],hl:['e2']});})();
+// hero loop: example openings with White and with Black, the principle behind each of my moves
+var LINES=[
+ {me:'w',m:[['c3','Bulletproof','c3 + d4, every game'],['d5'],['d4','Bulletproof','the setup is done'],['Nf6'],['Bg5','Bishop out','their knight is out: pin it'],['e6'],['e3','Close the door','bishop first, then e3'],['h6'],['Bxf6','Kicked by the h-pawn','take the knight'],['Qxf6'],['Nd2','Queenside plan','Nd2, a3, b4, Nc5']]},
+ {me:'b',m:[['e4'],['c6','Bulletproof','c6 first, then d5'],['d4'],['d5','Bulletproof','the setup is done'],['e5'],['Bf5','Bishop out','before ...e6'],['Nf3'],['e6','Close the door','bishop first, then ...e6'],['Be2'],['c5','Advance plan','hit d4 at once']]},
+ {me:'w',m:[['c3','Bulletproof','c3 + d4, every game'],['e5'],['d4','Bulletproof','the setup is done'],['exd4'],['cxd4','Take back','the plan waits one move'],['d5'],['Bf4','Bishop out','no knight on f6: Bf4'],['Nf6'],['e3','Close the door','bishop first, then e3']]},
+ {me:'b',m:[['e4'],['c6','Bulletproof','c6 first, then d5'],['Nf3'],['d5','Bulletproof','the setup is done'],['d3'],['dxe4','Take on e4','e4 + d3 + Nf3: take at once'],['dxe4'],['Qxd1+','Trade queens','their king loses castling'],['Kxd1'],['Bg4','Bishop out','their knight is out: pin it']]},
+ {me:'w',m:[['d4','Bulletproof','d4 + c3, either order'],['d5'],['c3','Bulletproof','the setup is done'],['Bf5'],['Bf4','Bishop out','no knight on f6: Bf4'],['e6'],['e3','Close the door','bishop first, then e3'],['Bd6'],['Bg3','Bishop meets bishop','drop back, recapture with h']]},
+ {me:'b',m:[['e4'],['c6','Bulletproof','c6 first, then d5'],['Nc3'],['d5','Bulletproof','the setup is done'],['Nf3'],['Bg4','Bishop out','their knight is out: pin it'],['h3'],['Bxf3','Kicked by the h-pawn','take the knight'],['Qxf3'],['e6','Close the door','bishop first, then ...e6']]},
+ {me:'w',m:[['c3','Bulletproof','c3 + d4, every game'],['d5'],['d4','Bulletproof','the setup is done'],['e5'],['dxe5','Take on e5','...d5 + ...e5: take first'],['Nc6'],['Nf3','Develop','hold the extra pawn']]}
+];
+var li=Math.floor(Math.random()*LINES.length),hI=0,hc=new Chess();
+function heroStep(){var L=LINES[li];if(hI>=L.m.length){li=(li+1)%LINES.length;L=LINES[li];hI=0;hc=new Chess();}
+  var flip=L.me==='b',h=L.m[hI++],m=hc.move(h[0]),hb=$('heroBoard');hb.innerHTML='';hb.appendChild(board(hc.fen(),{hl:m?[m.from,m.to]:[],flip:flip}));
+  $('heroCap').textContent='Example game as '+(flip?'Black':'White')+': the principle behind each of my moves.';
+  var tags=$('heroTags');if(h[1]&&m){var p=sq(m.to,flip),W=hb.clientWidth/480;tags.innerHTML='<div class="tag ok" style="left:'+Math.min(Math.max(p[0]*W-40,-10),hb.clientWidth-210)+'px;top:'+Math.max(p[1]*W-70,-14)+'px">'+h[1]+'<small>'+h[2]+'</small></div>';}
+  else tags.innerHTML='';setTimeout(heroStep,hI>=L.m.length?3200:h[1]?2000:800);}
+heroStep();
+function dayKey(t){return new Date(t*1000).toLocaleDateString('en-CA',{timeZone:TZ});}
+function fmtD(x){return x==null?'–':(x>0?'+':'')+x;}
+function cls(x){return x>0?'up':x<0?'down':'';}
+function getJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+var DRAWS=['agreed','repetition','stalemate','insufficient','50move','timevsinsufficient'];
+function firstMoves(pgn,n){var body=(pgn||'').split(/\n\n/).slice(1).join(' ').replace(/\{[^}]*\}/g,' ').replace(/\d+\.(\.\.)?/g,' ');return body.trim().split(/\s+/).filter(function(x){return x&&!/^(1-0|0-1|1\/2-1\/2|\*)$/.test(x);}).slice(0,n);}
+function slim(g){if(g.time_class!=='bullet'||g.rules!=='chess')return null;var w=g.white.username.toLowerCase()===USER,me=w?g.white:g.black,op=w?g.black:g.white;
+  var res=me.result==='win'?'w':DRAWS.indexOf(me.result)>=0?'d':'l';var mv=firstMoves(g.pgn,4),mine=w?[mv[0],mv[2]]:[mv[1],mv[3]],want=w?['c3','d4']:['c6','d5'];
+  return {t:g.end_time,url:g.url,w:w,r:me.rating,res:res,op:op.username,or:op.rating,bp:want.every(function(x){return mine.indexOf(x)>=0;}),rated:g.rated};}
+function month(url,current){var k='tqg2:'+url;if(!current){try{var c=localStorage.getItem(k);if(c)return Promise.resolve(JSON.parse(c));}catch(e){}}
+  return getJSON(url).then(function(j){var s=j.games.map(slim).filter(Boolean);if(!current){try{localStorage.setItem(k,JSON.stringify(s));}catch(e){}}return s;});}
+try{where(+localStorage.getItem('tqgNow')||1623,true);}catch(e){}   /* 1623 = rating on 25 Dec 2026, until a live value is stored */
+Promise.all([getJSON(API+'/stats'),getJSON(API+'/games/archives')]).then(function(a){
+  var st=a[0].chess_bullet||{},now=st.last&&st.last.rating,arch=a[1].archives||[];
+  if(now)where(now);
+  var l2=arch.slice(-2);return Promise.all(l2.map(function(u,i){return month(u,i===l2.length-1);})).then(function(ms){live([].concat.apply([],ms).sort(function(x,y){return x.t-y.t;}),now);});
+}).catch(function(e){$('err').style.display='block';$('err').textContent='Could not reach chess.com right now ('+e.message+'). Try again in a minute.';});
+var QBRAF=0;   /* ladder: still final frame from the last known rating, live animation once chess.com answers (25 Dec) */
+function where(now,still){var p=pct(now);$('hPct').textContent=ord(p);$('hRating').textContent=now;
+  var r1=function(v){return Math.round(v*10)/10;},SP=r1(pct(START)),GP=99.0,NP=Math.min(r1(p),GP),TOT=Math.round((GP-SP)*10),steps=[];
+  $('qnS').textContent=START;$('qnN').textContent=now;$('qnG').textContent=GOAL;
+  var PH=matchMedia('(max-width:640px)').matches,ST=PH?Math.max(1,Math.ceil(TOT/26)):1,N=Math.ceil(TOT/ST)+1;  /* phone: at most ~27 wider bars */
+  for(var i=0;i<N;i++)steps.push(i===N-1?GP:r1(SP+i*ST/10));
+  var cur=Math.max(0,Math.min(N-1,Math.round((NP-SP)*10/ST))),bars=$('qbBars'),labs=$('qbLabs'),B=[],ball=$('qbBall'),R=(ball.offsetWidth||15)/2;
+  cancelAnimationFrame(QBRAF);[].slice.call(bars.querySelectorAll('.qb-col')).forEach(function(e){e.remove();});labs.innerHTML='';
+  steps.forEach(function(q,i){var h=PH?18+105*i/Math.max(1,N-1):18+i*1.6,c=document.createElement('div');c.className='qb-col';
+    var b=document.createElement('div');b.className='qb-bar';b.style.height=h+'px';if(i===N-1)b.style.background='#f2c14e';c.appendChild(b);B.push(b);
+    if(i===0||i===cur||i===N-1){var col=i===cur?'#81b64c':i===N-1?'#f2c14e':'#9b9ba8',vc=i===cur?'#81b64c':i===N-1?'#f2c14e':'#b4b4c0';
+      var t=document.createElement('div');t.className='qb-tag';t.style.bottom=(h+(i===cur?30:8))+'px';if(i===cur&&i!==N-1){t.id='qbNow';t.style.transition='opacity .35s';}
+      t.innerHTML='<div class="nm" style="color:'+col+'">'+(i===0?'START':i===cur?'NOW':'GOAL')+'</div><div class="v" style="color:'+vc+';font-size:'+(i===0?14:18)+'px">'+(i===0?START:i===cur?now:GOAL)+'</div>';c.appendChild(t);}
+    bars.appendChild(c);
+    var l=document.createElement('div');l.className='qb-lab';var key=i===cur||i===N-1,show=key||(Math.round(q*10)%5===0&&Math.abs(i-cur)>2&&Math.abs(i-(N-1))>2);
+    l.textContent=show?q.toFixed(1):'';if(show&&!key)l.className+=' mid';if(key){l.style.color=i===cur?'#81b64c':'#f2c14e';l.style.fontWeight=800;}if(i===cur&&i!==N-1){l.id='qbNowLab';l.style.transition='opacity .35s';}labs.appendChild(l);});
+  function topOf(i){var br=bars.getBoundingClientRect(),r=B[i].getBoundingClientRect(),Z=(bars.offsetWidth&&br.width/bars.offsetWidth)||1;return {x:(r.left+r.width/2-br.left)/Z,y:(r.top-br.top)/Z};}   /* /Z: page zoom on big screens (25 Dec) */
+  function sq(sx,sy){ball.style.transform='scale('+sx+','+sy+')';}
+  ball.style.transformOrigin='50% 100%';
+  var HOP=0.24,CONTACT=0.28,AIR=15,PAUSE=1.8,FADE=0.45,T=cur*HOP+PAUSE+FADE,nowEls=[$('qbNow'),$('qbNowLab')].filter(Boolean);
+  function render(t){t=t%T;var k=Math.min(cur,Math.floor(t/HOP)),f=t/HOP-k;
+    B.forEach(function(b,i){if(i===N-1)return;b.style.background=i<=k?'#81b64c':'#2f2f39';b.style.boxShadow=(i===cur&&k===cur)?'0 0 14px rgba(129,182,76,.6)':'none';});
+    nowEls.forEach(function(e){e.style.opacity=k===cur?1:0;});
+    var x,y,op=1,a=topOf(k);
+    if(k<cur){var b=topOf(k+1);
+      if(f<CONTACT){var c=f/CONTACT;x=a.x;y=a.y;var s=c<0.5?0.78+0.22*(c/0.5)*0.4:0.87-0.17*((c-0.5)/0.5);sq(2-s,s);}
+      else{var g=(f-CONTACT)/(1-CONTACT);x=a.x+(b.x-a.x)*g;y=a.y+(b.y-a.y)*g-4*AIR*g*(1-g);var v=Math.abs(1-2*g);sq(1-0.12*v,1+0.16*v);}}
+    else{var tp=t-cur*HOP;x=a.x;var hh=12,d=0.42,tt=tp;while(tt>d&&hh>0.6){tt-=d;hh*=0.45;d*=0.67;}y=a.y-(hh>0.6?4*hh*(tt/d)*(1-tt/d):0);sq(1,1);op=tp>PAUSE?Math.max(0,1-(tp-PAUSE)/FADE):1;}
+    ball.style.left=(x-R)+'px';ball.style.top=(y-2*R)+'px';ball.style.opacity=op;}
+  if(still){render(cur*HOP);return;}
+  try{localStorage.setItem('tqgNow',now);}catch(e){}
+  var t0=performance.now()-cur*HOP*1000;(function loop(){render((performance.now()-t0)/1000);QBRAF=requestAnimationFrame(loop);})();}   /* starts on the final frame */
+function live(G,now){var tNow=Date.now()/1000,rated=G.filter(function(g){return g.rated;});
+  function ago(d){var c=tNow-d*86400,b=null;rated.forEach(function(g){if(g.t<c)b=g;});return b;}
+  var today=dayKey(tNow),gt=G.filter(function(g){return dayKey(g.t)===today;}),f=rated.filter(function(g){return dayKey(g.t)===today;})[0],before=f?rated[rated.indexOf(f)-1]:null;
+  $('last20').innerHTML=G.slice(-30).map(function(g){return '<span class="'+g.res+'"></span>';}).join('');
+  think();chart(rated.filter(function(g){return g.t>tNow-30*86400;}));days(G,tNow);
+  $('games').innerHTML=G.slice(-10).reverse().map(function(g){var c=g.res==='w'?'var(--acc)':g.res==='l'?'var(--bad)':'var(--draw)';
+    return '<tr><td><span class="res" style="background:'+c+'">'+g.res.toUpperCase()+'</span></td><td>'+(g.w?'White':'Black')+' vs <a href="'+g.url+'" target="_blank" rel="noopener">'+esc(g.op)+'</a> <span class="note">('+g.or+')</span></td><td class="r">'+g.r+'</td><td class="r">'+new Date(g.t*1000).toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</td></tr>';}).join('');
+  }
+try{think();}catch(e){}
+function think(){var D=[['premove',4.7],['under 1 s',5.2],['1 to 3 s',10],['3 to 6 s',15.5],['6 s or more',24]],W=Math.max(300,Math.min(1100,$('think').clientWidth||740)),H=200,L=W<500?92:110,mx=26;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%">';D.forEach(function(d,i){var y=10+i*38,w=(W-L-70)*d[1]/mx,col=i<3?'#81b64c':i<4?'#f2c14e':'#e5534b';
+    s+='<text x="0" y="'+(y+20)+'" fill="#ececf1" font-size="15">'+d[0]+'</text><rect x="'+L+'" y="'+(y+4)+'" width="'+w+'" height="24" rx="4" fill="'+col+'"/><text x="'+(L+w+8)+'" y="'+(y+21)+'" fill="#ececf1" font-size="15" font-weight="700">'+d[1]+'%</text>';});
+  $('think').innerHTML=s+'</svg>';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function chart(R){var W=Math.max(300,$('chart').clientWidth||740),H=W<500?200:240,P=36;if(R.length<2){$('chart').innerHTML='<div class="note">Not enough games yet.</div>';return;}
+  var lo=Math.min.apply(null,R.map(function(g){return g.r;})),hi=Math.max.apply(null,R.map(function(g){return g.r;}));lo=Math.floor((lo-10)/50)*50;hi=Math.ceil((hi+10)/50)*50;
+  var x=function(i){return P+i*(W-P-8)/(R.length-1);},y=function(r){return 8+(H-8-22)*(1-(r-lo)/(hi-lo));};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%"><defs><linearGradient id="gf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#81b64c" stop-opacity=".35"/><stop offset="1" stop-color="#81b64c" stop-opacity="0"/></linearGradient></defs>';
+  for(var v=lo;v<=hi;v+=50){s+='<line x1="'+P+'" x2="'+(W-8)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#30303a"/><text x="2" y="'+(y(v)+4)+'">'+v+'</text>';}
+  var d=R.map(function(g,i){return (i?'L':'M')+x(i).toFixed(1)+','+y(g.r).toFixed(1);}).join('');
+  s+='<path d="'+d+'L'+x(R.length-1)+','+(H-22)+'L'+P+','+(H-22)+'Z" fill="url(#gf)"/><path d="'+d+'" fill="none" stroke="#81b64c" stroke-width="2"/>';
+  var li=R.length-1;s+='<circle cx="'+x(li)+'" cy="'+y(R[li].r)+'" r="5" fill="#81b64c"/>';
+  var prev=null,lastX=-99;R.forEach(function(g,i){var k=dayKey(g.t);if(k!==prev){if(x(i)-lastX>44&&x(i)<W-30){s+='<text x="'+(x(i)+2)+'" y="'+(H-4)+'">'+k.slice(8)+'/'+k.slice(5,7)+'</text>';lastX=x(i);}prev=k;}});
+  $('chart').innerHTML=s+'</svg>';}
+function days(G,tNow){var out=[];for(var i=14;i>=0;i--){var k=dayKey(tNow-i*86400),gs=G.filter(function(g){return dayKey(g.t)===k;});out.push({k:k,n:gs.length,w:gs.filter(function(g){return g.res==='w';}).length});}
+  var mx=Math.max(10,Math.max.apply(null,out.map(function(o){return o.n;}))),W=340,H=150,bw=(W-10)/15,s='<svg viewBox="0 0 '+W+' '+H+'" width="100%">';
+  out.forEach(function(o,i){var h=(H-30)*o.n/mx,hw=(H-30)*o.w/mx,x=5+i*bw;s+='<rect x="'+(x+2)+'" y="'+(H-18-h)+'" width="'+(bw-4)+'" height="'+h+'" rx="2" fill="#e5534b" opacity=".7"><title>'+o.k+': '+o.n+' games, '+o.w+' won</title></rect><rect x="'+(x+2)+'" y="'+(H-18-hw)+'" width="'+(bw-4)+'" height="'+hw+'" rx="2" fill="#81b64c"/>';if(i%2===0)s+='<text x="'+(x+1)+'" y="'+(H-4)+'">'+o.k.slice(8)+'</text>';});
+  $('days').innerHTML=s+'</svg><div class="note"><span style="color:var(--acc)">■</span> won <span style="color:var(--bad)">■</span> lost or drawn</div>';}
+})();
+</script>
 </body>
 </html>
