@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TheQualifireGuy: top 1% in 1-minute chess</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="One opening every game, a fixed list of rules, every game checked. Follow a 1500 bullet player's live climb to the top 1% on chess.com, and practise the same rules yourself.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
@@ -55,6 +56,8 @@ section.alt{background:var(--bg2)}
 .qb-tag{position:absolute;white-space:nowrap;text-align:center}
 .qb-tag .nm{font-size:10px;letter-spacing:.1em}.qb-tag .v{font-family:Poppins,system-ui,sans-serif;font-weight:800}
 .qb-lab{flex:1;text-align:center;font-size:11px;color:#6c6c78;white-space:nowrap;margin-top:6px;min-width:0}
+.qleg{display:none;margin-top:10px;font-size:11px;color:var(--mut)}
+.qnums{display:none;justify-content:space-between;margin-bottom:14px}.qnums div{font-size:10px;letter-spacing:.1em;color:#9b9ba8}.qnums b{display:block;font:800 20px Poppins,system-ui,sans-serif;letter-spacing:0;margin-top:2px}
 #qbBall{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e4e4ec 45%,#a9a9b8);box-shadow:0 3px 8px rgba(0,0,0,.55);pointer-events:none;z-index:2}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
@@ -95,38 +98,47 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);fon
 @media(max-width:640px){
 /* phone: navigation moves to a bottom tab bar within thumb reach (Nathan, 22 Dec) */
 .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#121216}  /* a blurred parent would trap the fixed tab bar inside it */
-.top nav{position:fixed;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:rgba(18,18,22,.97);border-top:1px solid rgba(255,255,255,.08);padding-bottom:env(safe-area-inset-bottom);z-index:60}
+.top nav{position:fixed;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#121216;border-top:1px solid rgba(255,255,255,.08);padding-bottom:env(safe-area-inset-bottom);z-index:60}  /* solid: page text no longer shows through (Nathan, 23 Dec) */
 .top nav a{display:flex;align-items:center;justify-content:center;height:58px;border-radius:0;font-size:15px;border-top:2px solid transparent}
 .top nav a.on{background:none;border-top-color:var(--acc)}
 body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 .qb-lab.mid{visibility:hidden}
+/* phone Progress card (Nathan, 23 Dec): no axis column, fewer and wider bars, smaller ball and labels, less empty space */
+section.s{padding:48px 0}.ladder{padding:18px 14px 12px!important}
+.qg{grid-template-columns:minmax(0,1fr)!important}.qax{display:none}
+#qbBars,#qbLabs{gap:2px!important}.qb-bar{width:100%;border-radius:2px 2px 0 0}
+#qbBall{width:10px;height:10px}
+.qb-tag{display:none}.qb-lab{font-size:10px!important}
+.qleg,.qnums{display:flex}
 #games td .note{display:none}#games td.r{white-space:nowrap;font-size:13px}
 }
 @media(max-width:900px){.hero .wrap,.cards,.grid2,.join{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.qg{grid-template-columns:58px minmax(0,1fr)}.qax{font-size:9px}#qbBars,#qbLabs{gap:1px}.qb-lab{font-size:9px}.qb-tag .v{font-size:14px!important}.hero{min-height:auto}.ladder{padding:24px 18px}}
 </style>
-</head>
+<style id="bigscreen">/* Nathan 25 Dec 2026: scale the whole page up on big screens instead of leaving wide empty margins */@media (min-width:1600px){html{zoom:1.15}}@media (min-width:1900px){html{zoom:1.3}}@media (min-width:2300px){html{zoom:1.5}}@media (min-width:3000px){html{zoom:1.9}}@media (min-width:1600px){.hero{min-height:calc(100vh/1.15 - 58px)}}@media (min-width:1900px){.hero{min-height:calc(100vh/1.3 - 58px)}}@media (min-width:2300px){.hero{min-height:calc(100vh/1.5 - 58px)}}@media (min-width:3000px){.hero{min-height:calc(100vh/1.9 - 58px)}}</style><style>/* Nathan 25 Dec 2026: link back to the Qualifire app site; on phones it stays in the top bar (the menu moves to the bottom) */a.bk:hover{color:#ececf1!important;background:rgba(255,255,255,.05)}@media(max-width:640px){a.bk{margin-left:auto;padding:7px 4px!important}}</style><style id="skeleton">/* Nathan 25 Dec 2026: placeholders while the chess.com numbers load, so the page never looks empty */@keyframes qsk{0%{background-position:100% 0}100%{background-position:-100% 0}}#chart:empty,#days:empty,#last20:empty,#think:empty,#games:empty{display:block;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.04) 75%);background-size:200% 100%;animation:qsk 1.4s linear infinite}#chart:empty{height:240px}#days:empty{height:110px;margin-top:8px}#last20:empty{height:26px;margin-top:8px}#think:empty{height:200px;margin-top:10px}#games:empty{height:260px;width:100%}#err:empty{display:none}</style></head>
 <body>
-<div class="top"><div class="wrap"><a class="logo" href="#"><i></i>TheQualifireGuy</a>
-  <nav><a class="on" href="index.html">Journey</a><a href="principles.html">The rules</a><a href="practice.html">Practice</a></nav></div></div>
+<div class="top"><div class="wrap"><a class="logo" href="index.html"><img src="favicon.svg" alt="" width="24" height="24" style="display:block;border-radius:5px">Bulletproof</a>
+  <nav><a class="on" href="index.html">Journey</a><a href="principles.html">Principles</a><a href="practice.html">Practice</a></nav><a class="bk" href="https://thequalifireapp.github.io/" title="Back to the Qualifire app website" style="color:#9b9ba8;font-size:14px;text-decoration:none;padding:7px 12px;border-radius:8px;white-space:nowrap">&larr; Qualifire</a></div></div>
 
 <section class="hero"><div class="wrap">
   <div>
     <div class="kick">Follow my journey</div>
     <h1>Top 1% in<br>bullet chess.<em>With the same opening, every game.</em></h1>
-    <p class="lead">Chess doesn't have to be complicated. With one solid opening and a short set of rules, you can climb higher than you think. Practice makes perfect.</p>
+    <p class="lead">Chess doesn't have to be complicated. With one solid opening and a short set of principles, you can climb higher than you think. Practice makes perfect.</p>
     <div class="chips">
       <div class="chip live">Now: <b id="hPct">…</b> percentile</div>
       <div class="chip">Rating <b id="hRating">…</b></div>
       <div class="chip">Goal: <b style="color:var(--acc2)">top 1%</b></div>
     </div>
   </div>
-  <div class="boardcard"><div class="frame" id="heroBoard"></div><div id="heroTags"></div><div class="cap" id="heroCap">Example games: the rule behind each of my moves.</div></div>
+  <div class="boardcard"><div class="frame" id="heroBoard"></div><div id="heroTags"></div><div class="cap" id="heroCap">Example games: the principle behind each of my moves.</div></div>
 </div><div class="scroll">↓</div></section>
 
 <section class="s" id="where"><div class="wrap">
   <div class="kick" style="margin-bottom:16px">Progress</div>
   <div class="ladder">
+    <div class="qnums"><div>START<b id="qnS" style="color:#b4b4c0"></b></div><div style="text-align:center;color:#81b64c">NOW<b id="qnN" style="color:#81b64c"></b></div><div style="text-align:right;color:#f2c14e">GOAL<b id="qnG" style="color:#f2c14e"></b></div></div>
     <div class="qg"><div class="qax">RATING</div><div id="qbBars"><div id="qbBall"></div></div><div class="qax" style="margin-top:6px">PERCENTILE</div><div id="qbLabs"></div></div>
+    <div class="qleg">Bars: my chess.com bullet percentile, from my start to the goal (99th).</div>
   </div>
 </div></section>
 
@@ -138,9 +150,9 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
   <p class="sub">Join the challenge and see if you can improve your rating by playing the Bulletproof opening.</p>
   <div class="join">
     <a class="card" href="principles.html"><div class="ill"><div class="mini" id="m3"></div></div>
-      <div class="txt"><b>The rules</b><span>In bullet, every second counts. Simple opening rules mean you blunder less and never have to guess in the opening. Learn my principles here.</span><br><span class="go2">Read the rules →</span></div></a>
+      <div class="txt"><b>Principles</b><span>In bullet, every second counts. Simple opening rules mean you blunder less and never have to guess in the opening. Learn my principles here.</span><br><span class="go2">Read the principles →</span></div></a>
     <a class="card" href="practice.html"><div class="ill"><div class="mini" id="m4"></div></div>
-      <div class="txt"><b>Practice</b><span>Once you know the rules, practise them here before you try them in your own games.</span><br><span class="go2">Start practising →</span></div></a>
+      <div class="txt"><b>Practice</b><span>Once you know the principles, practise them here before you try them in your own games.</span><br><span class="go2">Start practising →</span></div></a>
   </div>
 </div></section>
 
@@ -1945,7 +1957,7 @@ function put(id,fen,opt){var n=$(id);n.innerHTML='';n.appendChild(board(fen,opt)
 (function(){var w=Math.min(250,window.innerWidth-120);['m3','m4'].forEach(function(id){$(id).style.width=w+'px';});
   put('m3',fenAfter('c3 d5 d4 e6 Bf4 Bd6'),{arrows:[['d6','f4','r'],['f4','g3']],hl:['d6']});
   put('m4',fenAfter('e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2'),{flip:true,arrows:[['c6','c5','y']],hl:['e2']});})();
-// hero loop: example openings with White and with Black, the rule behind each of my moves
+// hero loop: example openings with White and with Black, the principle behind each of my moves
 var LINES=[
  {me:'w',m:[['c3','Bulletproof','c3 + d4, every game'],['d5'],['d4','Bulletproof','the setup is done'],['Nf6'],['Bg5','Bishop out','their knight is out: pin it'],['e6'],['e3','Close the door','bishop first, then e3'],['h6'],['Bxf6','Kicked by the h-pawn','take the knight'],['Qxf6'],['Nd2','Queenside plan','Nd2, a3, b4, Nc5']]},
  {me:'b',m:[['e4'],['c6','Bulletproof','c6 first, then d5'],['d4'],['d5','Bulletproof','the setup is done'],['e5'],['Bf5','Bishop out','before ...e6'],['Nf3'],['e6','Close the door','bishop first, then ...e6'],['Be2'],['c5','Advance plan','hit d4 at once']]},
@@ -1958,7 +1970,7 @@ var LINES=[
 var li=Math.floor(Math.random()*LINES.length),hI=0,hc=new Chess();
 function heroStep(){var L=LINES[li];if(hI>=L.m.length){li=(li+1)%LINES.length;L=LINES[li];hI=0;hc=new Chess();}
   var flip=L.me==='b',h=L.m[hI++],m=hc.move(h[0]),hb=$('heroBoard');hb.innerHTML='';hb.appendChild(board(hc.fen(),{hl:m?[m.from,m.to]:[],flip:flip}));
-  $('heroCap').textContent='Example game as '+(flip?'Black':'White')+': the rule behind each of my moves.';
+  $('heroCap').textContent='Example game as '+(flip?'Black':'White')+': the principle behind each of my moves.';
   var tags=$('heroTags');if(h[1]&&m){var p=sq(m.to,flip),W=hb.clientWidth/480;tags.innerHTML='<div class="tag ok" style="left:'+Math.min(Math.max(p[0]*W-40,-10),hb.clientWidth-210)+'px;top:'+Math.max(p[1]*W-70,-14)+'px">'+h[1]+'<small>'+h[2]+'</small></div>';}
   else tags.innerHTML='';setTimeout(heroStep,hI>=L.m.length?3200:h[1]?2000:800);}
 heroStep();
@@ -1979,10 +1991,12 @@ Promise.all([getJSON(API+'/stats'),getJSON(API+'/games/archives')]).then(functio
   var l2=arch.slice(-2);return Promise.all(l2.map(function(u,i){return month(u,i===l2.length-1);})).then(function(ms){live([].concat.apply([],ms).sort(function(x,y){return x.t-y.t;}),now);});
 }).catch(function(e){$('err').style.display='block';$('err').textContent='Could not reach chess.com right now ('+e.message+'). Try again in a minute.';});
 function where(now){var p=pct(now);$('hPct').textContent=ord(p);$('hRating').textContent=now;
-  var r1=function(v){return Math.round(v*10)/10;},SP=r1(pct(START)),GP=99.0,NP=Math.min(r1(p),GP),N=Math.round((GP-SP)*10)+1,steps=[];
-  for(var i=0;i<N;i++)steps.push(r1(SP+i/10));
-  var cur=Math.max(0,Math.min(N-1,Math.round((NP-SP)*10))),bars=$('qbBars'),labs=$('qbLabs'),B=[],ball=$('qbBall'),R=7.5;
-  steps.forEach(function(q,i){var h=18+i*1.6,c=document.createElement('div');c.className='qb-col';
+  var r1=function(v){return Math.round(v*10)/10;},SP=r1(pct(START)),GP=99.0,NP=Math.min(r1(p),GP),TOT=Math.round((GP-SP)*10),steps=[];
+  $('qnS').textContent=START;$('qnN').textContent=now;$('qnG').textContent=GOAL;
+  var PH=matchMedia('(max-width:640px)').matches,ST=PH?Math.max(1,Math.ceil(TOT/26)):1,N=Math.ceil(TOT/ST)+1;  /* phone: at most ~27 wider bars */
+  for(var i=0;i<N;i++)steps.push(i===N-1?GP:r1(SP+i*ST/10));
+  var cur=Math.max(0,Math.min(N-1,Math.round((NP-SP)*10/ST))),bars=$('qbBars'),labs=$('qbLabs'),B=[],ball=$('qbBall'),R=(ball.offsetWidth||15)/2;
+  steps.forEach(function(q,i){var h=PH?18+105*i/Math.max(1,N-1):18+i*1.6,c=document.createElement('div');c.className='qb-col';
     var b=document.createElement('div');b.className='qb-bar';b.style.height=h+'px';if(i===N-1)b.style.background='#f2c14e';c.appendChild(b);B.push(b);
     if(i===0||i===cur||i===N-1){var col=i===cur?'#81b64c':i===N-1?'#f2c14e':'#9b9ba8',vc=i===cur?'#81b64c':i===N-1?'#f2c14e':'#b4b4c0';
       var t=document.createElement('div');t.className='qb-tag';t.style.bottom=(h+(i===cur?30:8))+'px';if(i===cur&&i!==N-1){t.id='qbNow';t.style.transition='opacity .35s';}
@@ -1990,7 +2004,7 @@ function where(now){var p=pct(now);$('hPct').textContent=ord(p);$('hRating').tex
     bars.appendChild(c);
     var l=document.createElement('div');l.className='qb-lab';var key=i===cur||i===N-1,show=key||(Math.round(q*10)%5===0&&Math.abs(i-cur)>2&&Math.abs(i-(N-1))>2);
     l.textContent=show?q.toFixed(1):'';if(show&&!key)l.className+=' mid';if(key){l.style.color=i===cur?'#81b64c':'#f2c14e';l.style.fontWeight=800;}if(i===cur&&i!==N-1){l.id='qbNowLab';l.style.transition='opacity .35s';}labs.appendChild(l);});
-  function topOf(i){var br=bars.getBoundingClientRect(),r=B[i].getBoundingClientRect();return {x:r.left+r.width/2-br.left,y:r.top-br.top};}
+  function topOf(i){var br=bars.getBoundingClientRect(),r=B[i].getBoundingClientRect(),Z=(bars.offsetWidth&&br.width/bars.offsetWidth)||1;return {x:(r.left+r.width/2-br.left)/Z,y:(r.top-br.top)/Z};}   /* /Z: page zoom on big screens (25 Dec) */
   function sq(sx,sy){ball.style.transform='scale('+sx+','+sy+')';}
   ball.style.transformOrigin='50% 100%';
   var HOP=0.24,CONTACT=0.28,AIR=15,PAUSE=1.8,FADE=0.45,T=cur*HOP+PAUSE+FADE,nowEls=[$('qbNow'),$('qbNowLab')].filter(Boolean);
@@ -2012,6 +2026,7 @@ function live(G,now){var tNow=Date.now()/1000,rated=G.filter(function(g){return 
   $('games').innerHTML=G.slice(-10).reverse().map(function(g){var c=g.res==='w'?'var(--acc)':g.res==='l'?'var(--bad)':'var(--draw)';
     return '<tr><td><span class="res" style="background:'+c+'">'+g.res.toUpperCase()+'</span></td><td>'+(g.w?'White':'Black')+' vs <a href="'+g.url+'" target="_blank" rel="noopener">'+esc(g.op)+'</a> <span class="note">('+g.or+')</span></td><td class="r">'+g.r+'</td><td class="r">'+new Date(g.t*1000).toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</td></tr>';}).join('');
   }
+try{think();}catch(e){}
 function think(){var D=[['premove',4.7],['under 1 s',5.2],['1 to 3 s',10],['3 to 6 s',15.5],['6 s or more',24]],W=Math.max(300,Math.min(1100,$('think').clientWidth||740)),H=200,L=W<500?92:110,mx=26;
   var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%">';D.forEach(function(d,i){var y=10+i*38,w=(W-L-70)*d[1]/mx,col=i<3?'#81b64c':i<4?'#f2c14e':'#e5534b';
     s+='<text x="0" y="'+(y+20)+'" fill="#ececf1" font-size="15">'+d[0]+'</text><rect x="'+L+'" y="'+(y+4)+'" width="'+w+'" height="24" rx="4" fill="'+col+'"/><text x="'+(L+w+8)+'" y="'+(y+21)+'" fill="#ececf1" font-size="15" font-weight="700">'+d[1]+'%</text>';});
