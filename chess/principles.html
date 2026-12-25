@@ -48,7 +48,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)
 .prac .pb{width:360px;max-width:100%;cursor:pointer;touch-action:manipulation;user-select:none}.prac .pb svg{width:100%;display:block;border-radius:6px}
 .prac .ps{flex:1;min-width:220px}.prac .pg{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .prac .pn{font-weight:700;font-size:16px;margin-bottom:8px}.prac .pm{min-height:66px;margin-bottom:10px}.prac .pm.ok{color:#51cf66}.prac .pm.no{color:#ff8787}
-.prac .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.prac .chips span{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--mut)}.prac .chips span.d{border-color:#2b8a3e;color:#51cf66}.prac .chips span.c{border-color:var(--ink);color:var(--ink)}
+.prac .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.prac .chips span{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--mut);cursor:pointer}.chips span:hover{border-color:#81b64c}.prac .chips span.d{border-color:#2b8a3e;color:#51cf66}.prac .chips span.c{border-color:var(--ink);color:var(--ink)}
 .prac button.s{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;margin-right:6px}.prac button.s:hover{border-color:var(--ink)}
 #pprog{font-size:13px;color:var(--mut);margin:4px 0 14px}#pprog b{color:#51cf66}
 @media(max-width:760px){.prac{grid-column:1;grid-row:auto}}
@@ -1884,7 +1884,7 @@ function practiceBox(r,cd,bo){
   var pb=box.querySelector('.pb'),chips=box.querySelector('.chips'),pn=box.querySelector('.pn'),pm=box.querySelector('.pm'),pa=box.querySelector('.pa');
   var gi=0,line=[],ply=0,sel=null,hint=null,busy=false,passed={},bi=5000+PRULES.length*10,c=null;
   function label(){btn.textContent=(PST[id]&&PST[id].done)?'Practise again':'Practise this principle';}
-  function chipsR(){chips.innerHTML='';G.forEach(function(g,k){var sp=document.createElement('span');sp.textContent=(passed[k]?'\u2713 ':'')+g.name;sp.className=passed[k]?'d':(k===gi?'c':'');chips.appendChild(sp);});}
+  function chipsR(){chips.innerHTML='';G.forEach(function(g,k){var sp=document.createElement('span');sp.textContent=(passed[k]?'\u2713 ':'')+g.name;sp.className=passed[k]?'d':(k===gi?'c':'');sp.setAttribute('role','button');sp.onclick=function(){if(k!==gi||over||ply>=line.length)start(k);};chips.appendChild(sp);});}   /* tap a case to practise it (Nathan, 26 Dec) */
   function btns(list){pa.innerHTML='';list.forEach(function(b){var x=document.createElement('button');x.className='s';x.textContent=b[0];x.onclick=b[1];pa.appendChild(x);});}
   function draw(){var g=G[gi],b={moves:line.slice(0,ply).join(' '),flip:g.side==='b',_i:bi,arrows:[],marks:[]};
     if(pre){b.hot=[pre.from,pre.to];}
@@ -1896,7 +1896,8 @@ function practiceBox(r,cd,bo){
   var pre=null,over=false;
   function cand(sq){if(c.turn()===G[gi].side)return c.moves({square:sq,verbose:true});var f=c.fen().split(' ');f[1]=G[gi].side;f[3]='-';var t=new Chess();if(!t.load(f.join(' ')))return [];return t.moves({square:sq,verbose:true});}
   function auto(){busy=true;setTimeout(function(){if(ply<line.length&&!myTurn()){c.move(line[ply]);ply++;draw();}busy=false;if(pre&&myTurn()){var q=pre;pre=null;if(!tryMove(q.from,q.to))draw();return;}if(ply<line.length&&!myTurn())auto();else if(ply>=line.length)done();else pm.textContent=pm.className==='pm no'?pm.textContent:'Your move.';},ply===0?350:550);}
-  function start(k){gi=k;busy=false;over=false;pre=null;var g=G[gi];line=g.lines[Math.floor(Math.random()*g.lines.length)].split(' ');ply=0;sel=null;hint=null;c=new Chess();
+  function toBoard(){try{if(document.body.classList.contains('pfocus')){cd.scrollTo({top:0,behavior:'smooth'});return;}var r=pb.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)pb.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}}   /* every new case brings the board back into view (Nathan, 26 Dec) */
+  function start(k){toBoard();gi=k;busy=false;over=false;pre=null;var g=G[gi];line=g.lines[Math.floor(Math.random()*g.lines.length)].split(' ');ply=0;sel=null;hint=null;c=new Chess();
     pn.textContent=g.name;pm.className='pm';pm.textContent=g.side==='w'?'You are White. Your move.':'You are Black. Wait for their move.';btns([[BK,close_]]);chipsR();draw();if(!myTurn())auto();}
   function done(){over=true;passed[gi]=true;chipsR();var left=G.map(function(g,k){return k;}).filter(function(k){return !passed[k];});
     pm.className='pm ok';
@@ -1948,7 +1949,7 @@ function practiceBox(r,cd,bo){
     if(to===d.from&&d.was){sel=null;}draw();}
   pb.addEventListener('pointerup',function(e){if(e.pointerType==='touch'){if(tp&&Math.abs(e.clientX-tp.x)+Math.abs(e.clientY-tp.y)<12){var sq=sqAt(e);if(sq)tap(sq);}tp=null;return;}endDrag(e,false);});
   pb.addEventListener('pointercancel',function(e){tp=null;endDrag(e,true);});
-  function open(){cd.classList.add('pr');if(PHN){document.body.classList.add('pfocus');cd.scrollTop=0;}passed={};start(0);}
+  function open(){cd.classList.add('pr');if(PHN){document.body.classList.add('pfocus');cd.scrollTop=0;}var nx=G.map(function(g,k){return k;}).filter(function(k){return !passed[k];});if(!nx.length){passed={};nx=[0];}start(nx[0]);}   /* keep done cases, start at the next one (Nathan, 26 Dec) */
   function close_(){cd.classList.remove('pr');if(document.body.classList.contains('pfocus')){document.body.classList.remove('pfocus');cd.scrollIntoView({block:'start'});}}
   btn.onclick=open;label();tk.textContent=(PST[id]&&PST[id].done)?'\u2713':'';  // card is not in the page yet, so set the tick directly
 }
