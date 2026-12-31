@@ -33,7 +33,7 @@
     var f=parseInt(q.get('f'),10);if(!(f>=1&&f<=6))f=1;
     arts.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-f')==String(f))});
     var on=document.getElementById('f'+f);
-    document.title=on.querySelector('h1').textContent+' | Qualifire';
+    if(/[?&]f=/.test(location.search))document.title=on.querySelector('h1').textContent+' | Qualifire';
   }
 
   var reduce=matchMedia('(prefers-reduced-motion: reduce)');
