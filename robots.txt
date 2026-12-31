@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thequalifireapp.github.io/sitemap.xml
+Sitemap: https://thequalifireapp.com/sitemap.xml
