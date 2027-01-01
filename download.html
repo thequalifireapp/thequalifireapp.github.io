@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Get the Qualifire app</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:#17171b;font:700 20px Poppins,system-ui,sans-serif}a{color:#17171b;background:#F5C542;padding:16px 28px;border-radius:12px;text-decoration:none;min-width:200px;text-align:center}[hidden]{display:none}</style></head>
+<body>
+<a id="ios" hidden>iPhone</a>
+<a id="android" hidden>Android</a>
+<a id="site" href="/">Qualifire website</a>
+<script>
+// Launch day: fill in the store addresses. Empty = that phone goes to the website.
+var STORE={ios:'',android:''};
+var ua=navigator.userAgent,p=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':null;
+if(p)location.replace(STORE[p]||'/');
+else if(!STORE.ios&&!STORE.android)location.replace('/');
+else for(var k in STORE)if(STORE[k]){var a=document.getElementById(k);a.href=STORE[k];a.hidden=false;}
+</script>
+</body></html>
