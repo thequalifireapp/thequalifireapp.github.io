@@ -1,7 +1,7 @@
 /* Live racing loop (key feature 1). Round3, 2026-11-07. No external requests.
    An endless conveyor: earlier activities (purple / green / yellow by rank, pills with the weekday) enter the card, cross it and leave,
    then come round again with a gap; the blue rider is faster and overtakes the pack on every lap, restarting as soon as it has left the card.
-   Settings = Nathan's choice in preview A (previews/A_live-racing-loop.html). Runs only while visible; reduced motion = one still frame. */
+   Settings = the choice in preview A (previews/A_live-racing-loop.html). Runs only while visible; reduced motion = one still frame. */
 (function(){
   var svgs=[].slice.call(document.querySelectorAll('svg.kf-live'));if(!svgs.length)return;
   var NS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)');

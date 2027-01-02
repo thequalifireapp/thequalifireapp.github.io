@@ -1,5 +1,5 @@
 /* Ranking loop (round3, 2026-11-07). The card and rows appear once (intro), then the seamless loop runs forever:
-   Yellow P7 -> Green P3 -> Purple P1 -> back down to Yellow P7, nothing fades out, nothing restarts. Settings = Nathan's choice in preview B
+   Yellow P7 -> Green P3 -> Purple P1 -> back down to Yellow P7, nothing fades out, nothing restarts. Settings = the choice in preview B
    (4 s per colour, slide x2, rows 2.4rem via CSS). Plain JS tween table, frame = pure function of t, no external requests.
    The clock advances only while visible; reduced motion = static final frame (purple P1). Source of the engine: previews/B_ranking-loop.html. */
 (function(){
@@ -69,7 +69,7 @@ function draw(X,t){
 }
 
   var BEAT=S.beat,LOOP=3*BEAT,FINAL=1.8*BEAT;
-  function show(el){draw(CYC,el%LOOP)} /* no intro: the table is simply there, the colours start straight away (Nathan, 2026-11-07) */
+  function show(el){draw(CYC,el%LOOP)} /* no intro: the table is simply there, the colours start straight away (2026-11-07) */
   build();measure();
   if(reduce){draw(CYC,FINAL);addEventListener('resize',function(){measure();draw(CYC,FINAL)});return}
   addEventListener('resize',measure);

@@ -143,7 +143,7 @@ html:not(.js) #built-in .fd{display:block;padding-top:8px;border-top:1px solid v
 #built-in .cE .a-ct text.on{fill:#0A0A0A}
 @media (prefers-reduced-motion:reduce){#built-in .cE *{transition:none}}
 
-/* round3 (2026-11-07): Live racing loop (card 1) + Ranking loop. Values = Nathan's settings from preview A/B, casing/gates as in the app (ROUTE-KIT.md). */
+/* round3 (2026-11-07): Live racing loop (card 1) + Ranking loop. Values = the settings from preview A/B, casing/gates as in the app (ROUTE-KIT.md). */
 #built-in svg.kf-live .r-c{stroke:#14120C !important;opacity:1 !important;stroke-width:9px !important;stroke-linecap:round;stroke-linejoin:round}
 #built-in svg.kf-live .r-g{stroke:var(--yellow) !important;opacity:1 !important;stroke-width:6px !important;stroke-linecap:round;stroke-linejoin:round}
 #built-in svg.kf-live .gt-c{stroke:#14120C;stroke-width:7px !important;stroke-linecap:round;fill:none}
