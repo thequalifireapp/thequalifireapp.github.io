@@ -1,7 +1,3 @@
-/* Live racing loop (key feature 1). Round3, 2026-11-07. No external requests.
-   An endless conveyor: earlier activities (purple / green / yellow by rank, pills with the weekday) enter the card, cross it and leave,
-   then come round again with a gap; the blue rider is faster and overtakes the pack on every lap, restarting as soon as it has left the card.
-   Settings = the choice in preview A (previews/A_live-racing-loop.html). Runs only while visible; reduced motion = one still frame. */
 (function(){
   var svgs=[].slice.call(document.querySelectorAll('svg.kf-live'));if(!svgs.length)return;
   var NS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,7 +9,7 @@
     for(var i=0;i<=N;i++){var p=route.getPointAtLength(Math.min(i*STEP,L));PX[i]=p.x;PY[i]=p.y}
     function pt(s){s=Math.max(0,Math.min(L,s));var f=s/STEP,i=Math.floor(f),t=f-i,j=Math.min(i+1,N);return [PX[i]+(PX[j]-PX[i])*t,PY[i]+(PY[j]-PY[i])*t]}
     var VIS0=0,VIS1=L;
-    function vis(){ /* the part of the route that is on screen (the picture is cropped to the card): the blue dot restarts as soon as it has left it */
+    function vis(){
       var r=svg.getBoundingClientRect(),w=r.width||360,h=r.height||270,s=Math.max(w/1120,h/625),hx=w/(2*s),hy=h/(2*s),x0=560-hx-20,x1=560+hx+20,y0=312.5-hy-20,y1=312.5+hy+20,a=null,b=null;
       for(var q=0;q<=L;q+=2){var p=pt(q);if(p[0]>x0&&p[0]<x1&&p[1]>y0&&p[1]<y1){if(a===null)a=q;b=q}}
       if(a!==null){VIS0=Math.max(0,a-60);VIS1=b+60}
@@ -33,7 +29,6 @@
         if(s>L||s<0){o.g.style.display='none';continue}
         var q=pt(s);o.g.style.display='';o.g.setAttribute('transform','translate('+q[0].toFixed(1)+','+q[1].toFixed(1)+')');ord.push([s,o.g])}
       var rs=VIS0+((CFG.rspeed*D)%(VIS1-VIS0+CFG.rwait)),q2=pt(rs);rg.setAttribute('transform','translate('+q2[0].toFixed(1)+','+q2[1].toFixed(1)+')');ord.push([rs,rg]);
-      /* stacking like the app: the dot further along the route is on top, until the one behind overtakes it */
       ord.sort(function(a,b){return a[0]-b[0]});
       var cur=g.childNodes,chg=false;for(var n=0;n<ord.length;n++){if(cur[n]!==ord[n][1]){chg=true;break}}
       if(chg)for(var m=0;m<ord.length;m++)g.appendChild(ord[m][1]);

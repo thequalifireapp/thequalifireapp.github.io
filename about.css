@@ -1,7 +1,5 @@
-/* About section (#about-m1): Behind Qualifire, the moving Q, facts list. Phone: small Q floated right with the text wrapping round it. */
 section#about-m1{padding-top:64px;padding-bottom:64px}
 @media (max-width:700px){section#about-m1{padding-top:48px;padding-bottom:48px}}
-/* about: small Q floated right, text wraps round it (like the big 14 in Testers) */
 @media (max-width:760px){
 body .ns .ab{display:block}
 body .ns .ab>.vis{float:right;display:block;width:128px;height:128px;margin:4px 0 6px 14px;shape-outside:circle(50%);transform:none!important;font-size:inherit!important}

@@ -1,7 +1,3 @@
-/* Ranking loop (round3, 2026-11-07). The card and rows appear once (intro), then the seamless loop runs forever:
-   Yellow P7 -> Green P3 -> Purple P1 -> back down to Yellow P7, nothing fades out, nothing restarts. Settings = the choice in preview B
-   (4 s per colour, slide x2, rows 2.4rem via CSS). Plain JS tween table, frame = pure function of t, no external requests.
-   The clock advances only while visible; reduced motion = static final frame (purple P1). Source of the engine: previews/B_ranking-loop.html. */
 (function(){
   var card=document.getElementById('rk-card');
   if(!card)return;
@@ -33,7 +29,6 @@ function beat(X,t0,toY,tier,rise,c,B){
 var INTRO,CYC,T1;
 function build(){
   var B=S.beat,m=S.mv;
-  /* intro: card + rows appear, today rises from below to yellow P7 (as on the current site) */
   var X=mkSet(true);
   add(X.cardO,.3,.4,1,p1out);add(X.avgO,2.2,1.2,1,p1out);
   for(var r=0;r<10;r++){add(X.R[r].o,.8+r*.15,.35,1,p2out);add(X.R[r].x,.8+r*.15,.35,0,p2out)}
@@ -42,7 +37,6 @@ function build(){
   step(X,10,10,4.05);add(X.R[9].o,4.05,.3,0,p1in);
   step(X,9,9,4.15);step(X,8,8,4.27);step(X,7,7,4.45);
   INTRO=X;T1=4.0+B;
-  /* cycle: green P3 -> purple P1 -> back down to yellow P7 (same state as where it started) */
   var Y=mkSet(false);
   add(Y.tTv,0,0,2);beat(Y,0,2,2,.7*m,Y.C[1],B);
   add(Y.avgO,.15,.15,.35,lin);add(Y.avgO,.30,.15,1,lin);
@@ -69,7 +63,7 @@ function draw(X,t){
 }
 
   var BEAT=S.beat,LOOP=3*BEAT,FINAL=1.8*BEAT;
-  function show(el){draw(CYC,el%LOOP)} /* no intro: the table is simply there, the colours start straight away (2026-11-07) */
+  function show(el){draw(CYC,el%LOOP)}
   build();measure();
   if(reduce){draw(CYC,FINAL);addEventListener('resize',function(){measure();draw(CYC,FINAL)});return}
   addEventListener('resize',measure);
@@ -90,6 +84,4 @@ function draw(X,t){
       en.forEach(function(x){inView=x.isIntersecting;if(inView)kick()});
     },{rootMargin:'100px 0px'}).observe($('rk'));
   }else{inView=true;kick()}
-  /* test hook (no effect on the page): window.__rk(t) draws frame t (t counts from the start, intro first) and stops the loop */
-  window.__rk=function(t){inView=false;if(raf!==null){cancelAnimationFrame(raf);raf=null}show(t)};
 })();

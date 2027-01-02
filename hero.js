@@ -1,4 +1,3 @@
-/* hero v2 (round3): site map + mini race on the route. Generated from previews/C_hero-ideas.html by apply-hero2-to-site.py. Profiles at the top. */
 (function(){
 var vis=true;
 var DESK={rx:230,ry:-50,rz:100,cw:8,kw:5,gw:3,dr:5},PHONE={rx:0,ry:10,rz:70,cw:7,kw:4,gw:2,dr:5};
@@ -7,7 +6,6 @@ var NS='http://www.w3.org/2000/svg',svg=document.getElementById('sr');
 function mk(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
 var rt=mk('g',{transform:'translate(640,360)'},svg),cas=mk('path',{class:'sc',d:D},rt),gry=mk('path',{class:'sg',d:D},rt),cas2=mk('path',{class:'sc sc2',d:D},rt),yel=mk('path',{class:'sy',d:D},rt);
 var tc=[],tk=[];TK.forEach(function(t){var a={x1:t[0],y1:t[1],x2:t[2],y2:t[3]};tc.push(mk('line',Object.assign({class:'tc'},a),rt));tk.push(mk('line',Object.assign({class:'tk'},a),rt))});
-/* app style: the line behind the rider is coloured per sector (between gates): purple / green / yellow, as in the app. Demo colours. */
 var SEC=['#F5C542','var(--green)','var(--purple)','#F5C542'],ss=[],ga=[];
 (function(){var pts=[],Lt=gry.getTotalLength();for(var l=0;l<=Lt;l+=3){var p=gry.getPointAtLength(l);pts.push([l,p.x,p.y])}
  TK.forEach(function(t){var cx=(t[0]+t[2])/2,cy=(t[1]+t[3])/2,bd=1e9,bl=0;pts.forEach(function(q){var d=(q[1]-cx)*(q[1]-cx)+(q[2]-cy)*(q[2]-cy);if(d<bd){bd=d;bl=q[0]}});ga.push(bl)});
@@ -25,15 +23,13 @@ function draw(t){
   var ord=[];
   GH.forEach(function(d){var f=((t/(d.T/C.rs))+d.f)%1;at(d.g,f,edge(f));d.g.firstChild.style.display=d.pt.style.display=C.lab?'':'none';ord.push([f,d.g])});
   var rf=((t/(RD.T/C.rs/C.pace))+RD.f)%1;at(rg,rf,edge(rf));ord.push([rf,rg]);
-  /* stacking like the app: whoever is further along the route is on top, until the one behind overtakes it */
   ord.sort(function(x,y){return x[0]-y[0]});
   var cur=race.childNodes,chg=false;for(var i=0;i<ord.length;i++){if(cur[i]!==ord[i][1]){chg=true;break}}
   if(chg)ord.forEach(function(o){race.appendChild(o[1])});
   yel.setAttribute('stroke-dasharray',(rf*L).toFixed(1)+' '+(L*2).toFixed(1));yel.style.opacity=edge(rf);cas2.setAttribute('stroke-dasharray',(rf*L).toFixed(1)+' '+(L*2).toFixed(1));cas2.style.opacity=edge(rf);
-  ss.forEach(function(e,i){var a=ga[i],b=ga[i+1],v=b-a;/* a sector only gets its colour once the rider has crossed its end gate */if(rf*L<b){e.style.visibility='hidden';return}e.style.visibility='';e.setAttribute('stroke-dasharray',v.toFixed(1)+' '+(L*3).toFixed(1));e.setAttribute('stroke-dashoffset',(-a).toFixed(1));e.style.opacity=edge(rf)});
+  ss.forEach(function(e,i){var a=ga[i],b=ga[i+1],v=b-a;if(rf*L<b){e.style.visibility='hidden';return}e.style.visibility='';e.setAttribute('stroke-dasharray',v.toFixed(1)+' '+(L*3).toFixed(1));e.setAttribute('stroke-dashoffset',(-a).toFixed(1));e.style.opacity=edge(rf)});
 }
 function layout(){
-  /* the map picture is shown whole (3200x1800 at the old 1920 scale), not cropped to the hero's shape, so it can be moved over its full extent */
   var hero=document.getElementById('hero'),hw=hero.clientWidth,hh=hero.clientHeight,k0=Math.max(hw/1920,hh/1080)||1,swe=document.getElementById('sw');
   if(swe){swe.style.width=(3200*k0)+'px';swe.style.height=(1800*k0)+'px';swe.style.left=((hw-3200*k0)/2)+'px';swe.style.top=((hh-1800*k0)/2)+'px'}
   var r={width:svg.clientWidth,height:svg.clientHeight},s=Math.max(r.width/3200,r.height/1800)||1;u=1/(s*C.rz);
@@ -48,8 +44,6 @@ var still=/[?&]still/.test(location.search)||matchMedia('(prefers-reduced-motion
 function loop(ts){raf=null;if(document.hidden||!vis){last=null;raf=requestAnimationFrame(loop);return}
   if(last===null)last=ts;t0+=Math.min((ts-last)/1000,.1);last=ts;draw(t0);raf=requestAnimationFrame(loop)}
 addEventListener('resize',function(){layout();draw(t0)});
-window.__sr=function(t){still=true;t0=t;layout();draw(t)};
-/* profiles: laptop numbers above 700 px, phone numbers up to 700 px (same break point as the CSS) */
 var mq=matchMedia('(max-width:700px)');
 function go(){var p=mq.matches?PHONE:DESK;window.raceApply({rx:p.rx,ry:p.ry,rz:p.rz,cw:p.cw,kw:p.kw,gw:p.gw,dr:p.dr,pace:125,rs:100,lab:'1',dots:'app'})}
 if(mq.addEventListener)mq.addEventListener('change',go);else mq.addListener(go);

@@ -68,8 +68,6 @@ section.block{padding:96px 0}
 .hero,.hero *,.rk,.rk *{animation:none !important;transition:none !important}
 html{scroll-behavior:auto}
 }
-
-/* ranking tower (tower.js) */
 .rk{display:grid;gap:24px;align-items:center;max-width:960px;margin:0 auto}
 .rk-card{--rh:2.5rem;position:relative;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px 16px 18px;width:100%;max-width:520px;opacity:0}
 .rk-hdr{font-size:.75rem;letter-spacing:.14em;color:var(--dim);font-weight:700;margin-bottom:10px}
@@ -92,7 +90,6 @@ html{scroll-behavior:auto}
 .rk-cap span{display:block;font-size:1.2rem;color:var(--text2);margin-top:6px}
 .rk-cap.t1{--tc:var(--ytier)}.rk-cap.t2{--tc:var(--green)}.rk-cap.t3{--tc:var(--purple)}
 .rk-side .note{margin:12px 0 0}
-/* ways placeholder */
 .ways{max-width:760px;margin:0 auto}
 .ways svg{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--border);border-radius:16px}
 .ways .w{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
@@ -102,9 +99,6 @@ html{scroll-behavior:auto}
 .ways .pin{fill:var(--yellow);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 .ways .pin-dot{fill:var(--race)}
 @media (min-width:900px){.rk{grid-template-columns:minmax(0,520px) 1fr;gap:56px}.rk-caps{min-height:9rem}}
-
-/* round2: ranking table restyled like the real app (cycle 27 round6 02_ranking): no phone frame.
-   Same markup ids and animation (tower.js unchanged). Tier tint = tier colour 18% over the card, solid bar kept. */
 .rk-card{--rh:3.1rem;--pad:20px;--line:rgba(255,255,255,.09);padding:20px 0 0;border-radius:22px;overflow:hidden;max-width:540px;border:1px solid var(--border)}
 :root[data-theme="light"] .rk-card{--line:rgba(0,0,0,.09)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .rk-card{--line:rgba(0,0,0,.09)}}
@@ -123,8 +117,6 @@ html{scroll-behavior:auto}
 .rk-row.today .rk-time{color:var(--ink);font-weight:700}
 .rk-row.today:not([data-tier="1"]):not([data-tier="2"]):not([data-tier="3"]){background:none;box-shadow:none}
 .rk-avg{left:var(--pad);right:var(--pad);top:calc(var(--rh)*5 - 1px);z-index:1}
-
-/* phones block (03_phones round3, shipped 2026-10-24): final store cards (cycle 27 round6/cards) as the phones block. Cards are fixed art; day/night only changes the page. */
 #screens{padding:56px 0}
 #screens .wrap{max-width:1360px}
 .phrow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:start}
@@ -138,7 +130,6 @@ html{scroll-behavior:auto}
  .ph{flex:0 0 78%;max-width:330px;scroll-snap-align:center;--y:0px}
  .phrow::-webkit-scrollbar{display:none}.phrow{scrollbar-width:none}
  }
-/* status + minimal footer (05_status-footer round3) */
 #status{padding:72px 0 64px}
 #status h2{margin:0 0 .35em}
 #status .st-lead{max-width:60ch;color:var(--text2);font-size:1.05rem;line-height:1.5;margin:0 0 20px}
@@ -180,8 +171,6 @@ html{scroll-behavior:auto}
 #socials .soc a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #socials .soc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #socials .soc svg .dot,#socials .soc svg .fill{fill:currentColor;stroke:none}
-
-/* ===== round3 hero v2 (2026-11-08): site map + mini race on the route. Laptop numbers by default, phone numbers up to 700 px. ===== */
 @font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url('assets/fonts/Poppins-Bold.woff') format('woff')}
 @font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url('assets/fonts/Poppins-Medium.woff') format('woff')}
 @font-face{font-family:'Lato';font-weight:700;font-display:swap;src:url('assets/fonts/Lato-Bold.woff') format('woff')}
@@ -214,10 +203,6 @@ html{scroll-behavior:auto}
 .hero2.in .txt p{animation:h2rise .9s cubic-bezier(.2,.7,.2,1) .45s both}
 @keyframes h2rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hero2 .txt h1,.hero2 .txt p{animation:none !important}}
-
-/* hero text higher on phone */
 @media (max-width:700px){body .hero2{--ty:8}}
-/* ranking caption centred when stacked */
 @media (max-width:899px){body .rk-side{text-align:center}body .rk-cap{align-items:center;text-align:center}}
-/* round4: the mockup row must not scroll vertically by itself (first swipe was swallowed) */
 @media (max-width:899px){#screens .phrow{overflow-y:hidden}}

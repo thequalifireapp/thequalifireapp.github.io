@@ -1,15 +1,9 @@
-/* Key features (final, round7 / C25). No external requests.
-   - each card is a plain link to feature.html?f=N (same tab). Laptop: mouse hover or keyboard focus shows a text preview over the picture;
-     click/Enter goes to the detail page; Esc closes the preview. The preview is switched off below 640 px (CSS), so a phone tap goes straight to the detail page.
-   - card 2 pill row: the yellow highlight steps through all pills in DOM order (1 s each), loops forever, pauses when the row is off screen or the tab is hidden,
-     static (highlight stays on "Fast walk") under prefers-reduced-motion. Test hook: ?pill=1..7 freezes the highlight on that pill.
-   - detail page: shows the article chosen by ?f=1..6 (default 1). Without JS all six are listed (CSS). */
 (function(){
   var root=document.getElementById('built-in');if(!root)return;
   var q=new URLSearchParams(location.search);
 
   var cards=[].slice.call(root.querySelectorAll('.fc'));
-  var lap=matchMedia('(hover:hover) and (min-width:640px)'); /* laptop: no detail page, the hover preview is the whole card */
+  var lap=matchMedia('(hover:hover) and (min-width:640px)');
   function set(c,on){c.classList.toggle('open',on)}
   cards.forEach(function(c){
     var a=c.querySelector('.fc-btn');
@@ -44,7 +38,7 @@
     var fixed=parseInt(q.get('pill'),10);
     if(fixed>=1&&fixed<=pills.length){show(fixed-1);return}
     var i=-1,timer=null,inView=false;
-    function tick(){var n;do{n=Math.floor(Math.random()*pills.length)}while(n===i);i=n;show(i)} /* random pick, never the same twice in a row */
+    function tick(){var n;do{n=Math.floor(Math.random()*pills.length)}while(n===i);i=n;show(i)}
     function update(){
       var run=inView&&!document.hidden&&!reduce.matches;
       if(run&&!timer){tick();timer=setInterval(tick,1000)}
@@ -58,8 +52,6 @@
     update();
   });
 })();
-
-/* cards 1 and 5: the SVG animations (race, maze) stop under reduced motion and while off screen or the tab is hidden */
 (function(){
   var svgs=[].slice.call(document.querySelectorAll('#built-in svg.sp-ov,#built-in svg.sp-art'));if(!svgs.length||!svgs[0].pauseAnimations)return;
   var rm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -75,9 +67,6 @@
     upd();
   });
 })();
-
-/* card 4: "Recent you": the window of recent activities rolls on every 2.8 s (oldest fades out, yesterday turns grey, a new bar for today grows).
-   Stays still under reduced motion, off screen or in a hidden tab. Without script the static bars in the page stay. */
 (function(){
   var NS='http://www.w3.org/2000/svg',BASE=180,rm=matchMedia('(prefers-reduced-motion: reduce)');
   [].slice.call(document.querySelectorAll('#built-in .roll')).forEach(function(g){
@@ -102,8 +91,6 @@
     upd();setTimeout(function(){if(!rm.matches&&!timer)return;if(!rm.matches)step()},700);
   });
 })();
-
-/* card 6: a random way (Sunny, Calm, Fast) lights up every 1.8 s, never the same twice in a row. Still under reduced motion, off screen or in a hidden tab. */
 (function(){
   var rm=matchMedia('(prefers-reduced-motion: reduce)');
   [].slice.call(document.querySelectorAll('#built-in .cE')).forEach(function(svg){
@@ -118,7 +105,6 @@
     upd();
   });
 })();
-/* Sheet-style cards: text layer that slides up over the picture, and press-and-hold on phone. */
 (function(){
 function build(){document.querySelectorAll('#built-in .fc').forEach(function(c){
  var btn=c.querySelector('.fc-btn');if(!btn||btn.querySelector('.fc-ov2'))return;
@@ -128,13 +114,12 @@ function build(){document.querySelectorAll('#built-in .fc').forEach(function(c){
  btn.appendChild(o)})}
 function rt(){document.querySelectorAll('#built-in .fc').forEach(function(c){var b=c.querySelector('.fc-btn'),sp=c.querySelector('.sp-body');if(!b||!sp)return;
  var r=Math.max(0,Math.round(sp.getBoundingClientRect().top-b.getBoundingClientRect().top));c.style.setProperty('--rt',r+'px');
- var o=c.querySelector('.fc-ov2'),ln=o&&o.querySelector('.fc-lines');if(ln){var cs=getComputedStyle(o); /* fitted sheet height = padding + text + 24px that tucks behind the title block, never taller than the picture */
+ var o=c.querySelector('.fc-ov2'),ln=o&&o.querySelector('.fc-lines');if(ln){var cs=getComputedStyle(o);
   c.style.setProperty('--sh',Math.min(Math.round(parseFloat(cs.paddingTop)+ln.offsetHeight+parseFloat(cs.paddingBottom)+24),r+24)+'px')}})}
 function go(){build();rt()}
 go();addEventListener('load',go);addEventListener('resize',rt);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rt);
 })();
-/* phone: while a finger is on a Key features card its text sheet shows (also while scrolling); lifting the finger shows the picture again. No delay. */
 (function(){var mq=matchMedia('(max-width:639px)'),open=null;
 function close(){if(open){open.classList.remove('open');open=null}}
 function card(e){return mq.matches&&e.target.closest?e.target.closest('#built-in .fc'):null}

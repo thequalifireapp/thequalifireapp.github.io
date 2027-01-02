@@ -1,5 +1,3 @@
-/* Status section: "Apply to join the testing" button opens the form; answers are posted to a Google Apps Script web app
-   (data-endpoint on the form) that appends them to a Google Sheet. No endpoint set = the form says it is not live yet. */
 (function(){
   var btn=document.getElementById('apply-btn'),form=document.getElementById('apply-form');
   if(!btn||!form)return;

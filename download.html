@@ -6,9 +6,7 @@
 <a id="ios" hidden>iPhone</a>
 <a id="android" hidden>Android</a>
 <a id="site" href="/">Qualifire website</a>
-<script>
-// Launch day: fill in the store addresses. Empty = that phone goes to the website.
-var STORE={ios:'',android:''};
+<script>var STORE={ios:'',android:''};
 var ua=navigator.userAgent,p=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':null;
 if(p)location.replace(STORE[p]||'/');
 else if(!STORE.ios&&!STORE.android)location.replace('/');
