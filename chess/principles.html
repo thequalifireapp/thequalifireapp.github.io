@@ -53,7 +53,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)
 #pprog{font-size:13px;color:var(--mut);margin:4px 0 14px}#pprog b{color:#51cf66}
 @media(max-width:760px){.prac{grid-column:1;grid-row:auto}}
 @media(max-width:640px){
-/* phone layout (Nathan, 22 Dec): one column, example boards swipe sideways, big tap targets */
+/* phone layout (22 Dec): one column, example boards swipe sideways, big tap targets */
 header{padding:10px 14px;flex-wrap:wrap;gap:4px 10px}header .u{display:none}
 nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}nav::-webkit-scrollbar{display:none}
 nav a{flex:none;font-size:14px;padding:7px 13px;border-radius:16px}
@@ -62,9 +62,9 @@ main{padding:8px 12px 40px}
 .boards{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -14px 0;padding:0 14px 6px;scrollbar-width:none}.boards::-webkit-scrollbar{display:none}
 .boards .bd{flex:0 0 84%;width:auto;scroll-snap-align:center}.boards .bd svg{width:100%;height:auto;display:block}
 .boards .story{flex:0 0 100%}
-.bd .hv{top:50%;left:50%;right:auto;width:64px;height:64px;line-height:64px;font-size:24px;padding-left:4px;box-sizing:border-box;transform:translate(-50%,-50%);background:rgba(18,18,22,.6)}   /* phone: play button in the middle (Nathan, 26 Dec) */
+.bd .hv{top:50%;left:50%;right:auto;width:64px;height:64px;line-height:64px;font-size:24px;padding-left:4px;box-sizing:border-box;transform:translate(-50%,-50%);background:rgba(18,18,22,.6)}   /* phone: play button in the middle (26 Dec) */
 .pbtn{width:100%;min-height:48px;font-size:15px;margin-top:10px}
-/* phone: watch the boards first, then the practise button (Nathan, 25 Dec) */
+/* phone: watch the boards first, then the practise button (25 Dec) */
 .card{display:flex;flex-direction:column}.card>.body{display:contents}.card .pbtn{order:1;margin-top:14px}.card .fq{align-self:flex-start}body.pfocus{overflow:hidden}body.pfocus .card.pr{position:fixed;inset:0;z-index:80;overflow:auto;border-radius:0;border:0;margin:0;padding:16px 14px 40px}body.pfocus .card.pr .txt,body.pfocus .card.pr .fq,body.pfocus .card.pr .pbtn,body.pfocus .card.pr .dat{display:none}body.pfocus .card.pr .prac{flex-direction:column;align-items:stretch}body.pfocus .card.pr .prac .pb{width:100%}.card>.body>h3{margin-bottom:6px}.card>.body>.fq{margin-bottom:8px}
 .card.pr .prac{display:flex;flex-direction:column;gap:12px;margin-top:12px}.prac .pb{width:100%}.prac .ps{min-width:0;width:100%}
 .prac .pm{min-height:0}.prac button.s{min-height:44px;padding:9px 14px;margin:0 6px 6px 0}
@@ -1865,7 +1865,7 @@ function board(b,lim){
 }
 
 
-// practice a rule on the page: opponent moves play themselves, you play the rule's moves (Nathan, 22 Dec)
+// practice a rule on the page: opponent moves play themselves, you play the rule's moves (22 Dec)
 var PKEY='bpPractice',PST={};try{PST=JSON.parse(localStorage.getItem(PKEY)||'{}')||{};}catch(e){PST={};}
 function psave(){try{localStorage.setItem(PKEY,JSON.stringify(PST));}catch(e){}}
 var PRULES=[];
@@ -1874,7 +1874,7 @@ function prog(){var e=document.getElementById('pprog');if(!e)return;var n=PRULES
 function tick(id){document.querySelectorAll('[data-tick="'+id+'"]').forEach(function(t){t.textContent=(PST[id]&&PST[id].done)?'\u2713':'';});}
 function practiceBox(r,cd,bo){
   var id=r.id,G=r.practice;PRULES.push(id);
-  /* phone: this principle's own short practice opens full screen, with a way back (Nathan, 25 Dec) */
+  /* phone: this principle's own short practice opens full screen, with a way back (25 Dec) */
   var PHN=matchMedia('(max-width:640px)').matches,BK=PHN?'\u2190 Back to principles':'Back to examples';
   var btn=document.createElement('button');btn.className='pbtn';bo.appendChild(btn);
   var tk=document.createElement('span');tk.className='ptick';tk.setAttribute('data-tick',id);bo.querySelector('h3').appendChild(tk);
@@ -1884,7 +1884,7 @@ function practiceBox(r,cd,bo){
   var pb=box.querySelector('.pb'),chips=box.querySelector('.chips'),pn=box.querySelector('.pn'),pm=box.querySelector('.pm'),pa=box.querySelector('.pa');
   var gi=0,line=[],ply=0,sel=null,hint=null,busy=false,passed={},bi=5000+PRULES.length*10,c=null;
   function label(){btn.textContent=(PST[id]&&PST[id].done)?'Practise again':'Practise this principle';}
-  function chipsR(){chips.innerHTML='';G.forEach(function(g,k){var sp=document.createElement('span');sp.textContent=(passed[k]?'\u2713 ':'')+g.name;sp.className=passed[k]?'d':(k===gi?'c':'');sp.setAttribute('role','button');sp.onclick=function(){if(k!==gi||over||ply>=line.length)start(k);};chips.appendChild(sp);});}   /* tap a case to practise it (Nathan, 26 Dec) */
+  function chipsR(){chips.innerHTML='';G.forEach(function(g,k){var sp=document.createElement('span');sp.textContent=(passed[k]?'\u2713 ':'')+g.name;sp.className=passed[k]?'d':(k===gi?'c':'');sp.setAttribute('role','button');sp.onclick=function(){if(k!==gi||over||ply>=line.length)start(k);};chips.appendChild(sp);});}   /* tap a case to practise it (26 Dec) */
   function btns(list){pa.innerHTML='';list.forEach(function(b){var x=document.createElement('button');x.className='s';x.textContent=b[0];x.onclick=b[1];pa.appendChild(x);});}
   function draw(){var g=G[gi],b={moves:line.slice(0,ply).join(' '),flip:g.side==='b',_i:bi,arrows:[],marks:[]};
     if(pre){b.hot=[pre.from,pre.to];}
@@ -1892,18 +1892,18 @@ function practiceBox(r,cd,bo){
     if(hint)b.arrows=[[hint.from,hint.to,'g']];
     pb.innerHTML='';pb.appendChild(board(b));}
   function myTurn(){return ply<line.length&&c.turn()===G[gi].side;}
-  // your piece's moves even while they are to move: pick it up early and premove, like on chess.com (Nathan, 22 Dec)
+  // your piece's moves even while they are to move: pick it up early and premove, like on chess.com (22 Dec)
   var pre=null,over=false;
   function cand(sq){if(c.turn()===G[gi].side)return c.moves({square:sq,verbose:true});var f=c.fen().split(' ');f[1]=G[gi].side;f[3]='-';var t=new Chess();if(!t.load(f.join(' ')))return [];return t.moves({square:sq,verbose:true});}
   function auto(){busy=true;setTimeout(function(){if(ply<line.length&&!myTurn()){c.move(line[ply]);ply++;draw();}busy=false;if(pre&&myTurn()){var q=pre;pre=null;if(!tryMove(q.from,q.to))draw();return;}if(ply<line.length&&!myTurn())auto();else if(ply>=line.length)done();else pm.textContent=pm.className==='pm no'?pm.textContent:'Your move.';},ply===0?350:550);}
-  function toBoard(){try{if(document.body.classList.contains('pfocus')){cd.scrollTo({top:0,behavior:'smooth'});return;}var r=pb.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)pb.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}}   /* every new case brings the board back into view (Nathan, 26 Dec) */
+  function toBoard(){try{if(document.body.classList.contains('pfocus')){cd.scrollTo({top:0,behavior:'smooth'});return;}var r=pb.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)pb.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}}   /* every new case brings the board back into view (26 Dec) */
   function start(k){toBoard();gi=k;busy=false;over=false;pre=null;var g=G[gi];line=g.lines[Math.floor(Math.random()*g.lines.length)].split(' ');ply=0;sel=null;hint=null;c=new Chess();
     pn.textContent=g.name;pm.className='pm';pm.textContent=g.side==='w'?'You are White. Your move.':'You are Black. Wait for their move.';btns([[BK,close_]]);chipsR();draw();if(!myTurn())auto();}
   function done(){over=true;passed[gi]=true;chipsR();var left=G.map(function(g,k){return k;}).filter(function(k){return !passed[k];});
     pm.className='pm ok';
     if(!left.length){PST[id]={done:true};psave();tick(id);prog();label();pm.textContent='\u2713 Principle done. You played it right in every case.';btns([['Practise again',function(){passed={};start(0);}],[BK,close_]]);return;}
     pm.textContent='\u2713 Correct.';var nx=left[0];btns([['Next: '+G[nx].name,function(){start(nx);}],[BK,close_]]);}
-  /* judge a move that is not the stored one by the principle behind it (Nathan, 25 Dec): the queen's bishop pins their king's knight when it is out,
+  /* judge a move that is not the stored one by the principle behind it (25 Dec): the queen's bishop pins their king's knight when it is out,
      and stops one square short when it isn't. Returns {ok:true,msg} for a move that is just as right, else {msg} saying what was wrong with it. */
   function judge(m,em,pos){var me=G[gi].side,W=me==='w',kn=pos.get(W?'f6':'f3'),out=!!(kn&&kn.type==='n'&&kn.color!==me);
     var pin=W?'g5':'g4',shortSq=W?'f4':'f5',home=W?'c1':'c8',n=function(x){return x.san.replace(/[+#]/g,'');};
@@ -1915,7 +1915,7 @@ function practiceBox(r,cd,bo){
       if(m.to===shortSq&&out)return {msg:'Their knight is out: attack it ('+(W?'Bg5':'Bg4')+').'};
       if(expBishop)return {msg:'Your bishop goes '+(out?'to the pin, '+(W?'Bg5':'Bg4'):'one square short, '+(W?'Bf4':'Bf5'))+'.'};}
     if(expBishop&&!bishopDev)return {msg:'Bishop out first ('+n(em)+'), before anything else.'};
-    if(bishopDev&&em.piece==='n'){var cp=pos.get(W?'c5':'c4'),dp=pos.get(W?'d4':'d5'),hit=cp&&cp.type==='p'&&cp.color!==me&&dp&&dp.type==='p'&&dp.color===me;   /* Flank: knight before bishop (Nathan, 27 Dec) */
+    if(bishopDev&&em.piece==='n'){var cp=pos.get(W?'c5':'c4'),dp=pos.get(W?'d4':'d5'),hit=cp&&cp.type==='p'&&cp.color!==me&&dp&&dp.type==='p'&&dp.color===me;   /* Flank: knight before bishop (27 Dec) */
       return {msg:(hit?'Their c-pawn hits your centre pawn: bring your king\u2019s knight out first ('+n(em)+'). Your bishop comes after.':'Knight out first ('+n(em)+'), then your bishop.')};}
     if(em.captured&&!m.captured)return {msg:'Take it: '+n(em)+'.'};
     if(m.captured&&!em.captured)return {msg:'Don\u2019t take here. Play '+n(em)+'.'};
@@ -1925,7 +1925,7 @@ function practiceBox(r,cd,bo){
   function wrong(m,msg){var c2=new Chess();line.slice(0,ply).forEach(function(x){c2.move(x);});hint=c2.move(line[ply]);c.undo();sel=null;draw();
     pm.className='pm no';pm.textContent=msg+' The green arrow shows it.';
     btns([['Try again',function(){start(gi);}],[BK,close_]]);busy=true;over=true;}
-  // move by click-click or by dragging the piece (Nathan, 22 Dec)
+  // move by click-click or by dragging the piece (22 Dec)
   function sqAt(e){var rc=pb.querySelector('svg').getBoundingClientRect();var f=Math.floor((e.clientX-rc.left)/rc.width*8),rk=7-Math.floor((e.clientY-rc.top)/rc.height*8);
     if(f<0||f>7||rk<0||rk>7)return null;if(G[gi].side==='b'){f=7-f;rk=7-rk;}return F[f]+(rk+1);}
   function tryMove(from,to){if(!myTurn()||busy){if(cand(from).some(function(x){return x.to===to;})){pre={from:from,to:to};sel=null;draw();return true;}return false;}
@@ -1933,7 +1933,7 @@ function practiceBox(r,cd,bo){
     var exp=new Chess();line.slice(0,ply).forEach(function(x){exp.move(x);});var em=exp.move(line[ply]);
     sel=null;if(em.from===m.from&&em.to===m.to){ply++;pm.className='pm';draw();if(ply>=line.length)done();else auto();}
     else{var j=judge(m,em,exp);if(j.ok){ply=line.length;draw();done();if(pm.textContent==='\u2713 Correct.')pm.textContent=j.msg;}else wrong(m,j.msg);}return true;}
-  var drag=null,tp=null;   /* touch: tap a piece, tap a square; a swipe scrolls the page (Nathan, 25 Dec) */
+  var drag=null,tp=null;   /* touch: tap a piece, tap a square; a swipe scrolls the page (25 Dec) */
   function tap(sq){if(over||ply>=line.length)return;var p=c.get(sq),me=G[gi].side;
     if(sel&&sel!==sq&&!(p&&p.color===me)){tryMove(sel,sq)||(sel=null,draw());return;}
     pre=null;if(!(p&&p.color===me)){sel=null;draw();return;}sel=sel===sq?null:sq;draw();}
@@ -1951,7 +1951,7 @@ function practiceBox(r,cd,bo){
     if(to===d.from&&d.was){sel=null;}draw();}
   pb.addEventListener('pointerup',function(e){if(e.pointerType==='touch'){if(tp&&Math.abs(e.clientX-tp.x)+Math.abs(e.clientY-tp.y)<12){var sq=sqAt(e);if(sq)tap(sq);}tp=null;return;}endDrag(e,false);});
   pb.addEventListener('pointercancel',function(e){tp=null;endDrag(e,true);});
-  function open(){cd.classList.add('pr');if(PHN){document.body.classList.add('pfocus');cd.scrollTop=0;}var nx=G.map(function(g,k){return k;}).filter(function(k){return !passed[k];});if(!nx.length){passed={};nx=[0];}start(nx[0]);}   /* keep done cases, start at the next one (Nathan, 26 Dec) */
+  function open(){cd.classList.add('pr');if(PHN){document.body.classList.add('pfocus');cd.scrollTop=0;}var nx=G.map(function(g,k){return k;}).filter(function(k){return !passed[k];});if(!nx.length){passed={};nx=[0];}start(nx[0]);}   /* keep done cases, start at the next one (26 Dec) */
   function close_(){cd.classList.remove('pr');if(document.body.classList.contains('pfocus')){document.body.classList.remove('pfocus');cd.scrollIntoView({block:'start'});}}
   btn.onclick=open;label();tk.textContent=(PST[id]&&PST[id].done)?'\u2713':'';  // card is not in the page yet, so set the tick directly
 }
@@ -1959,10 +1959,10 @@ function practiceBox(r,cd,bo){
 function storyBox(b){var box=document.createElement('div');box.className='story';var bw=document.createElement('div');bw.className='sb';var sp=document.createElement('div');sp.className='sp';
   sp.innerHTML='<div class="sn"></div><div class="st2"></div><div class="sx"></div><div class="dots"></div>';box.appendChild(bw);box.appendChild(sp);
   var S=b.story,i=0,timer=null,playing=true,dots=sp.querySelector('.dots');
-  // each step plays its own moves one by one (twice), then the story moves on (Nathan, 23 Dec)
+  // each step plays its own moves one by one (twice), then the story moves on (23 Dec)
   function plies(f){return f.moves?f.moves.split(' '):[];}
   function base(k){var m=plies(S[k]),best=0;for(var j=0;j<k;j++){var p=plies(S[j]);if(p.length<m.length&&p.length>best&&p.join(' ')===m.slice(0,p.length).join(' '))best=p.length;}return best;}
-  S.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){if(timer){clearTimeout(timer);timer=null;}playing=true;bt.textContent='\u23F8';run(k);};  /* a dot jumps there and keeps playing (Nathan, 23 Dec) */dots.appendChild(d);});
+  S.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){if(timer){clearTimeout(timer);timer=null;}playing=true;bt.textContent='\u23F8';run(k);};  /* a dot jumps there and keeps playing (23 Dec) */dots.appendChild(d);});
   var bt=document.createElement('button');bt.textContent='\u23F8';bt.onclick=function(){if(playing)pause();else{playing=true;bt.textContent='\u23F8';run(i);}};dots.appendChild(bt);
   function pause(){playing=false;bt.textContent='\u25B6';if(timer){clearTimeout(timer);timer=null;}}
   function show(f,lim){bw.innerHTML='';bw.appendChild(board({moves:f.moves||'',arrows:f.arrows||[],hot:f.hot,marks:f.marks,flip:!!f.flip,_i:'s'+i},lim));}
@@ -1971,15 +1971,15 @@ function storyBox(b){var box=document.createElement('div');box.className='story'
     var sx=sp.querySelector('.sx');sx.innerHTML='<p class="do"></p><p class="why"></p>';sx.querySelector('.do').textContent=f.say||'';sx.querySelector('.why').textContent=f.why||'';if(!f.why)sx.querySelector('.why').remove();
     [].forEach.call(dots.querySelectorAll('i'),function(d,j){d.className=j===k?'on':'';});}
   function run(k){go(k);var f=S[k],b0=base(k),seq=[];
-    // a step plays twice; an "ideas" step plays each of its lines once, from the same position (Nathan, 23 Dec)
-    var vs=f.alts?f.alts.map(function(a){return Object.assign({flip:f.flip},a);}):[f,f];  /* alts: the White version, then the Black version (Nathan, 23 Dec) */
+    // a step plays twice; an "ideas" step plays each of its lines once, from the same position (23 Dec)
+    var vs=f.alts?f.alts.map(function(a){return Object.assign({flip:f.flip},a);}):[f,f];  /* alts: the White version, then the Black version (23 Dec) */
     vs.forEach(function(v){var n=plies(v).length,b1=v.frm!=null?v.frm:b0;seq.push([v,b1,900]);for(var p=b1+1;p<=n;p++)seq.push([v,p,p===n?2600:1100]);});
     var q=0;(function step(){if(!playing)return;if(q>=seq.length){run((k+1)%S.length);return;}var it=seq[q++],n=plies(it[0]).length;show(it[0],it[1]>=n?null:it[1]);timer=setTimeout(step,it[2]);})();}
   run(0);return box;}
 function frameBoard(b,i){var f=b.frames[i];return board({moves:f.moves,arrows:f.arrows||[],hot:f.hot,flip:b.flip,_i:b._i,fixed:true});}
 function hoverable(w,b){if(b.frames){ // a scripted sequence: play line, show threat, step back, show the other try
     var tg=document.createElement('div');tg.className='hv';tg.textContent='\u25B6';w.appendChild(tg);var tf=null,j=0,N=b.frames.length;
-    var sh=function(k){var old=w.querySelector('svg');old.parentNode.replaceChild(frameBoard(b,k),old);var f=b.frames[k],cp=w.querySelector('.cap');if(cp&&f.note)cp.textContent=f.note;};  /* per-frame caption + per-frame ms (Nathan, 23 Dec) */
+    var sh=function(k){var old=w.querySelector('svg');old.parentNode.replaceChild(frameBoard(b,k),old);var f=b.frames[k],cp=w.querySelector('.cap');if(cp&&f.note)cp.textContent=f.note;};  /* per-frame caption + per-frame ms (23 Dec) */
     var go=function(){if(tf)return;j=0;sh(0);tg.style.opacity=0;var st=function(){j++;if(j>=N){tf=null;return;}sh(j);tf=j>=N-1?null:setTimeout(st,b.frames[j].ms||800);};tf=setTimeout(st,b.frames[0].ms||800);};
     var rs=function(){if(tf){clearTimeout(tf);tf=null;}sh(N-1);var cp=w.querySelector('.cap');if(cp&&b.caption!=null)cp.textContent=b.caption;tg.style.opacity='';};
     w.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')go();});w.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')rs();});w.addEventListener('click',function(e){e.stopPropagation();if(tf)rs();else go();});return;}
@@ -2021,7 +2021,7 @@ document.addEventListener('keydown',function(e){if(!cur)return;if(e.key==='Arrow
 document.getElementById('t').textContent=DATA.title;document.getElementById('u').textContent='updated '+DATA.updated;
 var m=document.getElementById('m'),nav=document.getElementById('nav'),n=0;
 if(DATA.public){var pp=document.createElement('div');pp.id='pprog';m.appendChild(pp);}
-function pill(id,label){var a=document.createElement('a');a.href='#'+id;a.textContent=label;a.onclick=function(e){e.preventDefault();var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});};nav.appendChild(a);}  /* scroll, never navigate: in My chess.html a link opened a copy of the page (Nathan, 23 Dec) */
+function pill(id,label){var a=document.createElement('a');a.href='#'+id;a.textContent=label;a.onclick=function(e){e.preventDefault();var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});};nav.appendChild(a);}  /* scroll, never navigate: in My chess.html a link opened a copy of the page (23 Dec) */
 DATA.sections.forEach(function(sec,si){
   var h=document.createElement('h2');h.textContent=sec.name;h.id='sec'+si;m.appendChild(h);if(DATA.secNav)pill('sec'+si,sec.nav||sec.name);  /* my page: one pill per section */
   sec.rules.forEach(function(r){

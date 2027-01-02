@@ -18,8 +18,8 @@ header{padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:14p
 #mid{display:flex;flex-direction:column;gap:6px;width:calc(var(--bs) + 22px)}
 #bubble{height:86px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
 #bubble.intro{display:flex;gap:12px;align-items:center;border-color:#5a5a66}#bubble.intro .it{flex:1;min-width:0}#bubble.intro .go{flex:none;font-size:15px;padding:9px 16px}
-/* public site: board big and central, no session/comment boxes (those were for Nathan's own feedback loop) */
-body.pub #sesbox,body.pub #cmtbox,body.pub #pzr,body.pub #pzbox,body.pub #left>.box:first-child{display:none}  /* public site: drills only, no puzzles (Nathan, 23 Dec) */
+/* public site: board big and central, no session/comment boxes (those were for the private feedback loop) */
+body.pub #sesbox,body.pub #cmtbox,body.pub #pzr,body.pub #pzbox,body.pub #left>.box:first-child{display:none}  /* public site: drills only, no puzzles (23 Dec) */
 body.pub{background:#161619}body.pub>header{display:none}
 body.pub #wrap{grid-template-columns:300px auto minmax(300px,1fr);gap:20px;justify-content:center}
 body.pub #bubble{height:auto;min-height:86px;font-size:14px}body.pub #bubble.intro{flex-direction:column;align-items:stretch}body.pub #bubble.intro .go{align-self:flex-start;margin-top:4px}
@@ -36,7 +36,7 @@ body.pub #bubble{height:auto;min-height:86px;font-size:14px}body.pub #bubble.int
 #sum .big{font-size:20px;font-weight:700;margin:4px 0}#sum .row{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
 .note{color:var(--mut);font-size:12px}
 @media(max-width:640px){
-/* phone layout (Nathan, 22 Dec): drill picker as a swipe row on top, board full width, panels below */
+/* phone layout (22 Dec): drill picker as a swipe row on top, board full width, panels below */
 :root{--bs:calc(100vw - 52px)}
 #wrap{display:flex;flex-direction:column;height:auto;overflow:visible;padding:8px 10px;gap:10px}
 #left,#right{overflow:visible}#mid{width:100%}
@@ -1842,7 +1842,7 @@ function enginePlay(fen,skill){return job(['setoption name Skill Level value '+s
 var NS='http://www.w3.org/2000/svg',F='abcdefgh',COL={g:'#2f9e44',r:'#e03131',b:'#1c7ed6'};
 function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 var S={c:new Chess(),me:'w',flip:false,sel:null,arrows:[],lock:true,last:null,pre:null};
-// your piece's moves even while the opponent is to move, so you can pick it up early and premove (Nathan, 22 Dec)
+// your piece's moves even while the opponent is to move, so you can pick it up early and premove (22 Dec)
 function cand(sq){var c=S.c;if(c.turn()===S.me)return c.moves({square:sq,verbose:true});var f=c.fen().split(' ');f[1]=S.me;f[3]='-';var t=new Chess();if(!t.load(f.join(' ')))return [];return t.moves({square:sq,verbose:true});}
 function firePre(){if(!S.pre)return;var pm=S.pre;S.pre=null;if(S.c.turn()===S.me&&S.c.moves({square:pm.from,verbose:true}).some(function(m){return m.to===pm.to;}))userMove({from:pm.from,to:pm.to,promotion:'q'});else draw();}
 function xy(sq){var f=F.indexOf(sq[0]),r=+sq[1]-1;if(S.flip){f=7-f;r=7-r;}return [f*60+30,(7-r)*60+30];}
@@ -1858,7 +1858,7 @@ function draw(){var s=el('svg',{viewBox:'0 0 480 480'}),c=S.c;
   var defs=el('defs',{},s);Object.keys(COL).forEach(function(k){var mk=el('marker',{id:'h'+k,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:3,markerHeight:3,orient:'auto'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:COL[k]},mk);});
   S.arrows.forEach(function(a){var p=xy(a[0]),q=xy(a[1]),dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(!L)return;var k=(L-18)/L;el('line',{x1:p[0],y1:p[1],x2:p[0]+dx*k,y2:p[1]+dy*k,stroke:COL[a[2]],'stroke-width':11,'stroke-linecap':'round',opacity:.85,'marker-end':'url(#h'+a[2]+')'},s);});
   var b=document.getElementById('board');b.innerHTML='';b.appendChild(s);}
-// move by click-click or by dragging the piece (Nathan, 22 Dec); one handler on the board box, which survives redraws
+// move by click-click or by dragging the piece (22 Dec); one handler on the board box, which survives redraws
 function sqFromEv(e){var sv=document.querySelector('#board svg');if(!sv)return null;var r=sv.getBoundingClientRect(),x=(e.clientX-r.left)*480/r.width,y=(e.clientY-r.top)*480/r.height;return sqAt(x,y);}
 function tapTo(sq){var p=S.c.get(sq),wait=S.lock||S.c.turn()!==S.me;
   if(S.sel&&sq!==S.sel&&cand(S.sel).some(function(m){return m.to===sq;})){var from=S.sel;S.sel=null;
@@ -1927,14 +1927,14 @@ function policy0(c){var me=S.me,op=me==='w'?'b':'w',hist=c.history({verbose:true
   var r4=null;if(is(M('g5'),'b',me)&&is(M('f6'),'n',op))r4={stay:M('g5'),rule:'Trade bishop',why:'Your bishop is at their knight and no pawn attacks it: it stays. Keep developing.'};
   // R15: White, ...d5 + ...e5 hits d4: take first
   if(me==='w'&&is('d4','p','w')&&is('c3','p','w')&&is('d5','p','b')&&is('e5','p','b')){var o15=L('dxe5');if(o15.length)return {ok:o15,rule:'O3.1',why:'...d5 + ...e5 against your c3 + d4: take on e5 first.'};}
-  // R5 (public): they hit your centre pawn with their c-pawn: knight out first, don't take (Nathan, 22 Dec)
-  if(me==='w'&&is('d4','p','w')&&(is('c3','p','w')&&is('c5','p','b')||!c.get('c2')&&!c.get('c3')&&!is('c7','p','b')&&!is('c6','p','b')&&!is('c5','p','b'))&&is('g1','n','w')&&is('c1','b','w')){  /* also after the c-pawns were traded: d4 is then guarded by the queen only (Nathan, 22 Dec) */
+  // R5 (public): they hit your centre pawn with their c-pawn: knight out first, don't take (22 Dec)
+  if(me==='w'&&is('d4','p','w')&&(is('c3','p','w')&&is('c5','p','b')||!c.get('c2')&&!c.get('c3')&&!is('c7','p','b')&&!is('c6','p','b')&&!is('c5','p','b'))&&is('g1','n','w')&&is('c1','b','w')){  /* also after the c-pawns were traded: d4 is then guarded by the queen only (22 Dec) */
   var o16=L('Nf3');if(o16.length)return {ok:o16,rule:'O2',why:'Their c-pawn hits your centre pawn: don\'t take, bring your knight out first (Nf3).'};}
   if(me==='b'&&is('d5','p','b')&&(is('c6','p','b')&&is('c4','p','w')||!c.get('c7')&&!c.get('c6')&&!is('c2','p','w')&&!is('c3','p','w')&&!is('c4','p','w'))&&is('g8','n','b')&&is('c8','b','b')){
   var o17=L('Nf6');if(o17.length)return {ok:o17,rule:'O2',why:'Their c-pawn hits your centre pawn: don\'t take, bring your knight out first (...Nf6).'};}
   // R2 bishop out
   if(is(M('c1'),'b',me)&&is(M('e2'),'p',me)){var pin=is(M('f6'),'n',op);var o9=L(mirror(pin?'Bg5':'Bf4'));if(me==='b'&&pin&&!is('c2','p','w')&&!is('c3','p','w'))o9=o9.concat(L('Bf5'));
-    // both bishop squares attacked (their queen came out early): knight first, bishop later (Nathan, 22 Dec)
+    // both bishop squares attacked (their queen came out early): knight first, bishop later (22 Dec)
     var safe=o9.filter(function(x){return !hangs(c.fen(),x);});
     if(o9.length&&!safe.length&&is(M('g1'),'n',me)){var kn=L(mirror('Nf3')).filter(function(x){return !hangs(c.fen(),x);});if(kn.length)return {ok:kn,rule:'O1',why:'Both bishop squares are attacked: bring the knight out first, the bishop comes later.'};}if(o9.length)return {ok:o9,rule:'O1',why:pin?'Their knight is on '+M('f6')+': bishop goes at it ('+o9[0]+').':'No knight on '+M('f6')+': bishop to '+M('f4')+'.'};}
   // R2 door
@@ -2020,9 +2020,9 @@ function bubble(cls,h,t){var b=document.getElementById('bubble');b.className=cls
 var tStart=0,tTimer=null;
 function startClock(){tStart=performance.now();clearInterval(tTimer);var f=document.getElementById('tfill');tTimer=setInterval(function(){var s=(performance.now()-tStart)/1000;f.style.width=Math.min(100,100*s/3)+'%';f.style.background=s>3?'#e5534b':'#81b64c';},50);}
 function stopClock(){clearInterval(tTimer);return (performance.now()-tStart)/1000;}
-// picking a drill first shows what it is; the clock only starts on "Start practice" (Nathan, 22 Dec)
+// picking a drill first shows what it is; the clock only starts on "Start practice" (22 Dec)
 var PICK=null;
-// Mix (Nathan, 23 Dec): a random drill each time, so every Bulletproof rule comes up in random order
+// Mix (23 Dec): a random drill each time, so every Bulletproof rule comes up in random order
 var MIX=false;
 function mixPick(){var L=DR.filter(function(d){return !R||d!==R.d;});return L[Math.floor(rnd()*L.length)]||DR[0];}
 function introMix(){clearInterval(tTimer);document.getElementById('tfill').style.width='0';R=null;PICK=null;MIX=true;
@@ -2096,15 +2096,15 @@ function startPuzzle(){R={mode:'puzzle',tries:0};R.run={type:'puzzle',started:no
 function gradePuzzle(m,fenB,t){R.tries++;var good=m.san===PZ.best;var fin=function(ok,why,ar){R.over=true;setTimeout(navHint,0);var cm=/costs ([\d.]+)/.exec(why);R.run.attempts.push({san:m.san,ok:ok,time:Math.round(t*100)/100,cost:cm?+cm[1]:0});sesPersist();logRow(m.san,ok?'eok':'ebad',why,t);S.arrows=ar;draw();showEval();bubble(ok?'ok':'bad',(ok?'\u2713 ':'\u2717 ')+m.san,why+' Press Next puzzle.');};
   var t2=new Chess(fenB),bm=t2.move(PZ.best);var ar=[[bm.from,bm.to,'g']];
   if(good){fin(true,'Exactly: '+PZ.best+'. '+PZ.title+'. '+PZ.text,ar);return;}
-  var pol=null;try{pol=policy(new Chess(fenB));}catch(e){}  // a rule move always counts, even if the game answer was another move (Nathan, 23 Dec)
+  var pol=null;try{pol=policy(new Chess(fenB));}catch(e){}  // a rule move always counts, even if the game answer was another move (23 Dec)
   if(pol&&pol.ok&&pol.ok.indexOf(m.san)>=0){fin(true,'Rule move: '+pol.why+' The game answer was '+PZ.best+'.',ar);return;}
-  var tb=new Chess(fenB);tb.move(PZ.best);  // compare with the puzzle's answer, not with the engine's own top move (Nathan, 23 Dec)
+  var tb=new Chess(fenB);tb.move(PZ.best);  // compare with the puzzle's answer, not with the engine's own top move (23 Dec)
   Promise.all([analyse(tb.fen(),14),analyse(S.c.fen(),14)]).then(function(a){var drop=(a[1].sc-a[0].sc)/100;
     if(drop<0.3)fin(true,'Good too (engine: within '+Math.max(0,drop).toFixed(1)+'). The suggested move was '+PZ.best+'. In the game: '+PZ.played+', '+PZ.title+'.',ar);
     else fin(false,'The engine says that is '+drop.toFixed(1)+' worse than '+PZ.best+' (green). In the game you played '+PZ.played+': '+PZ.text,ar.concat([[m.from,m.to,'r']]));});}
 // ---------------- wiring
 document.getElementById('mDr').onclick=function(){MIX=false;this.className='on';document.getElementById('mPz').className='';document.getElementById('drills').style.display='';document.getElementById('pzbox').style.display='none';};
-document.getElementById('mPz').onclick=function(){this.className='on';document.getElementById('mDr').className='';document.getElementById('drills').style.display='';document.getElementById('pzbox').style.display='none';introMix();};  /* Mix replaces general puzzles (Nathan, 23 Dec) */
+document.getElementById('mPz').onclick=function(){this.className='on';document.getElementById('mDr').className='';document.getElementById('drills').style.display='';document.getElementById('pzbox').style.display='none';introMix();};  /* Mix replaces general puzzles (23 Dec) */
 document.getElementById('pzgo').onclick=nextPuzzle;
 document.getElementById('again').onclick=function(){if(R&&R.mode==='puzzle'){startPuzzle();}else if(R){var sc=(R.opp||[]).slice();startDrill(R.d);R.script=sc;}else if(PICK){var d=PICK;PICK=null;startDrill(d);}};
 document.getElementById('nextb').onclick=function(){if(R&&R.mode==='puzzle'){nextPuzzle();}else if(MIX)startDrill(mixPick());else if(R)startDrill(R.d);else if(PICK){var d=PICK;PICK=null;startDrill(d);}};
